@@ -24,41 +24,24 @@ soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzi
 
 ---
 
-## Lavoro da due PC (albergo + casa)
+## Lavoro da più dispositivi
 
-Il progetto viene modificato da due computer, sincronizzati solo tramite GitHub.
+Il progetto viene modificato da più posti: PC di casa, PC dell'albergo, sessioni cloud (claude.ai/code o app Claude su telefono/tablet). L'unico punto di sincronizzazione è GitHub; la memoria di Claude non è condivisa tra dispositivi, questo file sì.
 
 - **A inizio sessione, prima di qualsiasi modifica:** `git pull --rebase origin master`
-- **A fine lavoro:** sempre commit + push, così l'altro PC trova la versione aggiornata
+- **A fine lavoro:** sempre commit + push su `master`, così gli altri dispositivi trovano la versione aggiornata
 - Conflitto su `CACHE_VERSION` in `sw.js`: usare il valore più alto tra i due + 1
+- **Il sito si aggiorna solo da `master`.** Le sessioni cloud lavorano su un ramo `claude/...`: a fine lavoro portare le modifiche su `master` con `git fetch origin && git rebase origin/master && git push origin HEAD:master`. Se il push su `master` viene rifiutato, aprire una pull request verso `master` e dire all'utente che va unita (su GitHub: "Merge pull request"), altrimenti le modifiche non arrivano mai online.
 
 ---
 
 ## Deploy
 
 ```bash
-# 1. Modifica i file
-# 2. Rebuild standalone HTML
-python -c "
-import base64, re
-with open('js/data-translations.js','r',encoding='utf-8') as f: js_t=f.read()
-with open('js/data-poi.js','r',encoding='utf-8') as f: js_p=f.read()
-with open('js/data-transit.js','r',encoding='utf-8') as f: js_tr=f.read()
-with open('js/app.js','r',encoding='utf-8') as f: js_a=f.read()
-with open('css/style.css','r',encoding='utf-8') as f: css=f.read()
-with open('img/logo-hotel.png','rb') as f: logo=base64.b64encode(f.read()).decode()
-with open('index.html','r',encoding='utf-8') as f: html=f.read()
-html=re.sub(r'<link rel=\"stylesheet\" href=\"css/style\.css\" />','<style>'+css+'</style>',html)
-html=html.replace('src=\"img/logo-hotel.png\"','src=\"data:image/png;base64,'+logo+'\"')
-combined=js_t+'\n\n'+js_p+'\n\n'+js_tr+'\n\n'+js_a
-for tag in ['<script src=\"js/data-translations.js\"></script>','<script src=\"js/data-poi.js\"></script>','<script src=\"js/data-transit.js\"></script>']:
-    html=html.replace(tag,'')
-html=html.replace('<script src=\"js/app.js\"></script>','<script>'+combined+'</script>')
-html=re.sub(r'<script>\s*// Registra il Service Worker.*?</script>','',html,flags=re.DOTALL)
-with open('soul-art-hotel-guide.html','w',encoding='utf-8') as f: f.write(html)
-print('Done.',len(html),'bytes')
-"
-# 3. Commit e push
+# 1. Modifica i file (e bumpa CACHE_VERSION in sw.js se tocchi JS o CSS)
+# 2. Ricostruisci il file standalone — funziona su Windows, Mac, Linux e cloud
+python build.py        # oppure: python3 build.py
+# 3. Commit e push (i file .zip sono esclusi da .gitignore)
 git add -A && git commit -m "descrizione" && git push origin master
 ```
 

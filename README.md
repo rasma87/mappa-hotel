@@ -7,6 +7,7 @@ Realizzata con HTML, CSS e JavaScript vanilla + [Leaflet.js](https://leafletjs.c
 
 ```
 ├── index.html       → struttura HTML della pagina
+├── build.py         → crea soul-art-hotel-guide.html (tutto in un file)
 ├── css/
 │   └── style.css    → tutti gli stili (desktop + responsive mobile)
 └── js/
