@@ -128,17 +128,51 @@ const hotelIcon = L.divIcon({
 const hotelMarker = L.marker(HOTEL.coor, { icon:hotelIcon }).addTo(map);
 
 // ── ANIMAZIONE DI APERTURA ────────────────────────────────────────────────────
+// Il logo dello splash si rimpicciolisce e vola sul segnaposto dell'hotel, che compare
+// all'arrivo; poi gli altri luoghi si accendono intorno. Tempi in ms dall'apertura della pagina.
+const INTRO_FLIGHT_START = 1050;
+const INTRO_FLIGHT_MS = 950;
+const INTRO_LANDING = 1850;
+const INTRO_HOTEL_PANEL = 3000;
+const introPlaying = document.documentElement.classList.contains("intro");
+let introInteracted = false;
+
 (function () {
     const root = document.documentElement;
-    if (!root.classList.contains("intro")) return;
-    // Lo splash sfuma a 1.8s dall'apertura; se il codice parte tardi (rete lenta) l'entrata non aspetta oltre
-    const base = Math.max(0, 1900 - performance.now());
+    if (!introPlaying) return;
+    // Se il codice parte tardi (rete lenta) l'entrata non aspetta oltre
+    const base = Math.max(0, INTRO_LANDING - performance.now());
     root.style.setProperty("--intro-base", Math.round(base) + "ms");
     const end = () => root.classList.remove("intro");
     setTimeout(end, base + 2000);
     // Al primo tocco l'app deve rispondere subito, senza contenuti ancora in attesa di comparire
-    ["pointerdown", "keydown", "wheel"].forEach(type => window.addEventListener(type, end, { once:true, passive:true }));
+    ["pointerdown", "keydown", "wheel"].forEach(type => window.addEventListener(type, () => {
+        introInteracted = true;
+        end();
+    }, { once:true, passive:true }));
+    setTimeout(flyLogoToHotel, Math.max(0, INTRO_FLIGHT_START - performance.now()));
+    const splash = document.getElementById("splash");
+    setTimeout(() => { splash.style.display = "none"; }, Math.max(0, 2600 - performance.now()));
 })();
+
+function flyLogoToHotel() {
+    const logo = document.querySelector("#splash img");
+    const late = performance.now() > INTRO_FLIGHT_START + 250;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Senza volo resta la dissolvenza del logo definita nel CSS
+    if (!logo || !logo.animate || late || reduceMotion || introInteracted) return;
+    // offsetLeft/Top ignorano la trasformazione della comparsa: danno il centro reale del logo
+    const mapBox = document.getElementById("map").getBoundingClientRect();
+    const hotel = map.latLngToContainerPoint(HOTEL.coor);
+    const dx = mapBox.left + hotel.x - (logo.offsetLeft + logo.offsetWidth / 2);
+    const dy = mapBox.top + hotel.y - (logo.offsetTop + logo.offsetHeight / 2);
+    const landed = "translate(" + dx + "px, " + dy + "px) scale(" + (44 / logo.offsetWidth) + ")";
+    logo.animate([
+        { transform: "none", opacity: 1 },
+        { transform: landed, opacity: 1, offset: 0.85 },
+        { transform: landed, opacity: 0 }
+    ], { duration: INTRO_FLIGHT_MS, easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "forwards" });
+}
 
 // ── BUILD LIST & MARKERS ──────────────────────────────────────────────────────
 const listEl = document.getElementById("poi-list");
@@ -728,6 +762,15 @@ setInterval(refreshWeatherIfDue, 5 * 60 * 1000);
 hotelMarker.bindPopup('<b style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif">Soul Art Hotel</b><br><small style="color:#888">' + T.it.youAreHere + '</small>');
 switchTab('places');
 setLang("it");
-mobileTab('hotel');
+if (introPlaying && window.innerWidth <= 680) {
+    // Su telefono il pannello Hotel coprirebbe la mappa: sale dopo che il logo si è posato,
+    // e solo se l'ospite non ha già toccato qualcosa
+    mobileTab('map');
+    setTimeout(() => {
+        if (!introInteracted && currentMobileTab === 'map') mobileTab('hotel');
+    }, Math.max(0, INTRO_HOTEL_PANEL - performance.now()));
+} else {
+    mobileTab('hotel');
+}
 loadWeather();
 

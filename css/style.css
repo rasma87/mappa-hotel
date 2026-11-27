@@ -250,55 +250,51 @@
         }
 
         /* ── Splash screen ───────────────────────────────────────────── */
-        @keyframes splashLogoIn  { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-        @keyframes splashTagIn   { from { opacity:0; } to { opacity:1; } }
-        @keyframes splashOut     { from { opacity:1; } to { opacity:0; pointer-events:none; } }
+        /* Il fondo bianco (::before) sfuma per conto suo, così il logo resta visibile mentre
+           app.js lo fa volare sul segnaposto dell'hotel. La dissolvenza finale del logo qui
+           sotto serve solo quando il volo non parte (codice in ritardo, "riduci movimento"). */
+        @keyframes splashBg   { 0%, 55% { opacity:1; } 100% { opacity:0; } }
+        @keyframes splashLogo { 0% { opacity:0; transform:translateY(8px); } 25% { opacity:1; transform:none; } 75% { opacity:1; } 100% { opacity:0; } }
+        @keyframes splashTag  { 0%, 35% { opacity:0; } 50%, 70% { opacity:1; } 100% { opacity:0; } }
 
         #splash {
             position: fixed; inset: 0; z-index: 99999;
-            background: #ffffff;
             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-            animation: splashOut 0.6s ease 1.8s forwards;
             pointer-events: none;
         }
+        #splash::before { content: ""; position: absolute; inset: 0; background: #ffffff; animation: splashBg 1.8s linear forwards; }
         #splash img {
-            width: 160px; height: auto;
-            animation: splashLogoIn 0.7s ease 0.1s both;
+            position: relative; width: 160px; height: auto;
+            animation: splashLogo 2.4s ease both;
         }
         #splash-tagline {
+            position: relative;
             font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase;
-            color: var(--gold); opacity: 0;
-            animation: splashTagIn 0.5s ease 0.6s forwards;
+            color: var(--gold);
+            animation: splashTag 1.5s ease both;
         }
 
         /* ── Entrata dell'app dopo lo splash ─────────────────────────── */
-        /* Solo quando c'è lo splash (classe .intro su <html>). Gli elementi creati da
-           app.js partono da --intro-base, che app.js allinea all'apertura della pagina. */
+        /* Solo quando c'è lo splash (classe .intro su <html>). --intro-base è il momento in cui
+           il logo arriva sull'hotel, che app.js calcola rispetto all'apertura della pagina. */
         @keyframes introFade { from { opacity:0; } to { opacity:1; } }
         @keyframes introUp   { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
         @keyframes introLeft { from { opacity:0; transform:translateX(-28px); } to { opacity:1; transform:none; } }
         @keyframes introPop  { 0% { opacity:0; transform:scale(0.2); } 70% { opacity:1; transform:scale(1.15); } 100% { opacity:1; transform:scale(1); } }
         @media (prefers-reduced-motion: no-preference) {
-            .intro #panel             { animation: introLeft 0.6s ease 1.8s both; }
-            .intro #mobile-tabs       { animation: introUp 0.5s ease 1.8s both; }
+            .intro #panel             { animation: introLeft 0.6s ease 1.3s both; }
+            .intro #mobile-tabs       { animation: introUp 0.5s ease 1.3s both; }
             .intro #mobile-header,
-            .intro #mobile-lang       { animation: introFade 0.6s ease 2s both; }
-            .intro #weather-chip      { animation: introFade 0.6s ease var(--intro-base, 2s) both; }
-            .intro .hotel-marker-wrap { animation: introPop 0.5s ease var(--intro-base, 1.9s) both; }
+            .intro #mobile-lang       { animation: introFade 0.6s ease 1.4s both; }
+            .intro #weather-chip      { animation: introFade 0.6s ease var(--intro-base, 1.85s) both; }
+            .intro .hotel-marker-wrap { animation: introPop 0.5s ease var(--intro-base, 1.85s) both; }
             .intro .custom-marker,
-            .intro .poi-item,
-            .intro #mobile-panel-inner > * {
+            .intro .poi-item {
                 animation-duration: 0.45s; animation-timing-function: ease; animation-fill-mode: both;
-                animation-delay: calc(var(--intro-base, 1.9s) + 0.2s + var(--i, 0) * var(--step));
+                animation-delay: calc(var(--intro-base, 1.85s) + 0.2s + var(--i, 0) * var(--step));
             }
             .intro .custom-marker     { animation-name: introPop; --step: 35ms; }
             .intro .poi-item          { animation-name: introUp;  --step: 45ms; }
-            .intro #mobile-panel-inner > *               { animation-name: introUp; --step: 90ms; }
-            .intro #mobile-panel-inner > :nth-child(2)   { --i: 1; }
-            .intro #mobile-panel-inner > :nth-child(3)   { --i: 2; }
-            .intro #mobile-panel-inner > :nth-child(4)   { --i: 3; }
-            .intro #mobile-panel-inner > :nth-child(5)   { --i: 4; }
-            .intro #mobile-panel-inner > :nth-child(n+6) { --i: 5; }
         }
 
         /* ── Meteo ───────────────────────────────────────────────────── */

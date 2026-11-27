@@ -18,7 +18,7 @@ css/
 img/
 └── logo-hotel.png
 index.html                 — carica i 4 JS in ordine
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 37)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 38)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -55,7 +55,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 37;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 38;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -149,6 +149,17 @@ Coordinate: `[40.844445798762386, 14.2496106966444]` (in `js/app.js` → `const 
 - Il SW usa network-first per `api.met.no`, con `ignoreVary`: offline mostra l'ultimo dato salvato.
 - Se non ci sono dati, o sono più vecchi di 6 ore (`WEATHER_MAX_AGE_MS`), il tasto meteo resta nascosto.
 - Testi in `WEATHER_UI`; simboli MET → tipo con `weatherType()`, tipo → icona in `WEATHER_TYPES`.
+
+---
+
+## Animazione di apertura ("il logo si posa sull'hotel")
+
+- Solo alla prima apertura di ogni sessione: lo script in cima a `index.html` mostra lo splash e mette la classe `intro` su `<html>` (`sessionStorage`).
+- Il logo dello splash vola e si rimpicciolisce sul segnaposto dell'hotel: `flyLogoToHotel()` in `app.js` (sezione ANIMAZIONE DI APERTURA) calcola il punto reale sulla mappa. Tempi nelle costanti `INTRO_*`, in ms dall'apertura della pagina.
+- All'arrivo compare il segnaposto dell'hotel, poi gli altri luoghi dal più vicino al più lontano (CSS `.intro …` con `--intro-base`).
+- Su telefono il pannello Hotel sale dopo l'atterraggio (`INTRO_HOTEL_PANEL`), solo se l'ospite non ha già toccato nulla.
+- Il primo tocco interrompe l'entrata. Con "riduci movimento" o con il codice in ritardo il logo non vola: sfuma e basta.
+- Le animazioni CSS non avanzano se la finestra del browser non è visibile: per misurare i tempi usare una finestra visibile o Chrome headless.
 
 ---
 

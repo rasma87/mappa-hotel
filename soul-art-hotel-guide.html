@@ -267,55 +267,51 @@
         }
 
         /* ── Splash screen ───────────────────────────────────────────── */
-        @keyframes splashLogoIn  { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-        @keyframes splashTagIn   { from { opacity:0; } to { opacity:1; } }
-        @keyframes splashOut     { from { opacity:1; } to { opacity:0; pointer-events:none; } }
+        /* Il fondo bianco (::before) sfuma per conto suo, così il logo resta visibile mentre
+           app.js lo fa volare sul segnaposto dell'hotel. La dissolvenza finale del logo qui
+           sotto serve solo quando il volo non parte (codice in ritardo, "riduci movimento"). */
+        @keyframes splashBg   { 0%, 55% { opacity:1; } 100% { opacity:0; } }
+        @keyframes splashLogo { 0% { opacity:0; transform:translateY(8px); } 25% { opacity:1; transform:none; } 75% { opacity:1; } 100% { opacity:0; } }
+        @keyframes splashTag  { 0%, 35% { opacity:0; } 50%, 70% { opacity:1; } 100% { opacity:0; } }
 
         #splash {
             position: fixed; inset: 0; z-index: 99999;
-            background: #ffffff;
             display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-            animation: splashOut 0.6s ease 1.8s forwards;
             pointer-events: none;
         }
+        #splash::before { content: ""; position: absolute; inset: 0; background: #ffffff; animation: splashBg 1.8s linear forwards; }
         #splash img {
-            width: 160px; height: auto;
-            animation: splashLogoIn 0.7s ease 0.1s both;
+            position: relative; width: 160px; height: auto;
+            animation: splashLogo 2.4s ease both;
         }
         #splash-tagline {
+            position: relative;
             font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase;
-            color: var(--gold); opacity: 0;
-            animation: splashTagIn 0.5s ease 0.6s forwards;
+            color: var(--gold);
+            animation: splashTag 1.5s ease both;
         }
 
         /* ── Entrata dell'app dopo lo splash ─────────────────────────── */
-        /* Solo quando c'è lo splash (classe .intro su <html>). Gli elementi creati da
-           app.js partono da --intro-base, che app.js allinea all'apertura della pagina. */
+        /* Solo quando c'è lo splash (classe .intro su <html>). --intro-base è il momento in cui
+           il logo arriva sull'hotel, che app.js calcola rispetto all'apertura della pagina. */
         @keyframes introFade { from { opacity:0; } to { opacity:1; } }
         @keyframes introUp   { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
         @keyframes introLeft { from { opacity:0; transform:translateX(-28px); } to { opacity:1; transform:none; } }
         @keyframes introPop  { 0% { opacity:0; transform:scale(0.2); } 70% { opacity:1; transform:scale(1.15); } 100% { opacity:1; transform:scale(1); } }
         @media (prefers-reduced-motion: no-preference) {
-            .intro #panel             { animation: introLeft 0.6s ease 1.8s both; }
-            .intro #mobile-tabs       { animation: introUp 0.5s ease 1.8s both; }
+            .intro #panel             { animation: introLeft 0.6s ease 1.3s both; }
+            .intro #mobile-tabs       { animation: introUp 0.5s ease 1.3s both; }
             .intro #mobile-header,
-            .intro #mobile-lang       { animation: introFade 0.6s ease 2s both; }
-            .intro #weather-chip      { animation: introFade 0.6s ease var(--intro-base, 2s) both; }
-            .intro .hotel-marker-wrap { animation: introPop 0.5s ease var(--intro-base, 1.9s) both; }
+            .intro #mobile-lang       { animation: introFade 0.6s ease 1.4s both; }
+            .intro #weather-chip      { animation: introFade 0.6s ease var(--intro-base, 1.85s) both; }
+            .intro .hotel-marker-wrap { animation: introPop 0.5s ease var(--intro-base, 1.85s) both; }
             .intro .custom-marker,
-            .intro .poi-item,
-            .intro #mobile-panel-inner > * {
+            .intro .poi-item {
                 animation-duration: 0.45s; animation-timing-function: ease; animation-fill-mode: both;
-                animation-delay: calc(var(--intro-base, 1.9s) + 0.2s + var(--i, 0) * var(--step));
+                animation-delay: calc(var(--intro-base, 1.85s) + 0.2s + var(--i, 0) * var(--step));
             }
             .intro .custom-marker     { animation-name: introPop; --step: 35ms; }
             .intro .poi-item          { animation-name: introUp;  --step: 45ms; }
-            .intro #mobile-panel-inner > *               { animation-name: introUp; --step: 90ms; }
-            .intro #mobile-panel-inner > :nth-child(2)   { --i: 1; }
-            .intro #mobile-panel-inner > :nth-child(3)   { --i: 2; }
-            .intro #mobile-panel-inner > :nth-child(4)   { --i: 3; }
-            .intro #mobile-panel-inner > :nth-child(5)   { --i: 4; }
-            .intro #mobile-panel-inner > :nth-child(n+6) { --i: 5; }
         }
 
         /* ── Meteo ───────────────────────────────────────────────────── */
@@ -1842,17 +1838,51 @@ const hotelIcon = L.divIcon({
 const hotelMarker = L.marker(HOTEL.coor, { icon:hotelIcon }).addTo(map);
 
 // ── ANIMAZIONE DI APERTURA ────────────────────────────────────────────────────
+// Il logo dello splash si rimpicciolisce e vola sul segnaposto dell'hotel, che compare
+// all'arrivo; poi gli altri luoghi si accendono intorno. Tempi in ms dall'apertura della pagina.
+const INTRO_FLIGHT_START = 1050;
+const INTRO_FLIGHT_MS = 950;
+const INTRO_LANDING = 1850;
+const INTRO_HOTEL_PANEL = 3000;
+const introPlaying = document.documentElement.classList.contains("intro");
+let introInteracted = false;
+
 (function () {
     const root = document.documentElement;
-    if (!root.classList.contains("intro")) return;
-    // Lo splash sfuma a 1.8s dall'apertura; se il codice parte tardi (rete lenta) l'entrata non aspetta oltre
-    const base = Math.max(0, 1900 - performance.now());
+    if (!introPlaying) return;
+    // Se il codice parte tardi (rete lenta) l'entrata non aspetta oltre
+    const base = Math.max(0, INTRO_LANDING - performance.now());
     root.style.setProperty("--intro-base", Math.round(base) + "ms");
     const end = () => root.classList.remove("intro");
     setTimeout(end, base + 2000);
     // Al primo tocco l'app deve rispondere subito, senza contenuti ancora in attesa di comparire
-    ["pointerdown", "keydown", "wheel"].forEach(type => window.addEventListener(type, end, { once:true, passive:true }));
+    ["pointerdown", "keydown", "wheel"].forEach(type => window.addEventListener(type, () => {
+        introInteracted = true;
+        end();
+    }, { once:true, passive:true }));
+    setTimeout(flyLogoToHotel, Math.max(0, INTRO_FLIGHT_START - performance.now()));
+    const splash = document.getElementById("splash");
+    setTimeout(() => { splash.style.display = "none"; }, Math.max(0, 2600 - performance.now()));
 })();
+
+function flyLogoToHotel() {
+    const logo = document.querySelector("#splash img");
+    const late = performance.now() > INTRO_FLIGHT_START + 250;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Senza volo resta la dissolvenza del logo definita nel CSS
+    if (!logo || !logo.animate || late || reduceMotion || introInteracted) return;
+    // offsetLeft/Top ignorano la trasformazione della comparsa: danno il centro reale del logo
+    const mapBox = document.getElementById("map").getBoundingClientRect();
+    const hotel = map.latLngToContainerPoint(HOTEL.coor);
+    const dx = mapBox.left + hotel.x - (logo.offsetLeft + logo.offsetWidth / 2);
+    const dy = mapBox.top + hotel.y - (logo.offsetTop + logo.offsetHeight / 2);
+    const landed = "translate(" + dx + "px, " + dy + "px) scale(" + (44 / logo.offsetWidth) + ")";
+    logo.animate([
+        { transform: "none", opacity: 1 },
+        { transform: landed, opacity: 1, offset: 0.85 },
+        { transform: landed, opacity: 0 }
+    ], { duration: INTRO_FLIGHT_MS, easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "forwards" });
+}
 
 // ── BUILD LIST & MARKERS ──────────────────────────────────────────────────────
 const listEl = document.getElementById("poi-list");
@@ -2442,7 +2472,16 @@ setInterval(refreshWeatherIfDue, 5 * 60 * 1000);
 hotelMarker.bindPopup('<b style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif">Soul Art Hotel</b><br><small style="color:#888">' + T.it.youAreHere + '</small>');
 switchTab('places');
 setLang("it");
-mobileTab('hotel');
+if (introPlaying && window.innerWidth <= 680) {
+    // Su telefono il pannello Hotel coprirebbe la mappa: sale dopo che il logo si è posato,
+    // e solo se l'ospite non ha già toccato qualcosa
+    mobileTab('map');
+    setTimeout(() => {
+        if (!introInteracted && currentMobileTab === 'map') mobileTab('hotel');
+    }, Math.max(0, INTRO_HOTEL_PANEL - performance.now()));
+} else {
+    mobileTab('hotel');
+}
 loadWeather();
 
 </script>
