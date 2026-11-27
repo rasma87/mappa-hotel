@@ -23,7 +23,7 @@
     <img src="img/logo-hotel.png" alt="Soul Art Hotel">
     <span id="splash-tagline">Guest Guide</span>
 </div>
-<script>if(sessionStorage.getItem('splashed')){document.getElementById('splash').style.display='none';}else{sessionStorage.setItem('splashed','1');}</script>
+<script>if(sessionStorage.getItem('splashed')){document.getElementById('splash').style.display='none';}else{sessionStorage.setItem('splashed','1');document.documentElement.classList.add('intro');}</script>
 
 <div id="panel">
     <div id="panel-header">

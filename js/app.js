@@ -127,14 +127,33 @@ const hotelIcon = L.divIcon({
 });
 const hotelMarker = L.marker(HOTEL.coor, { icon:hotelIcon }).addTo(map);
 
+// ── ANIMAZIONE DI APERTURA ────────────────────────────────────────────────────
+(function () {
+    const root = document.documentElement;
+    if (!root.classList.contains("intro")) return;
+    // Lo splash sfuma a 1.8s dall'apertura; se il codice parte tardi (rete lenta) l'entrata non aspetta oltre
+    const base = Math.max(0, 1900 - performance.now());
+    root.style.setProperty("--intro-base", Math.round(base) + "ms");
+    const end = () => root.classList.remove("intro");
+    setTimeout(end, base + 2000);
+    // Al primo tocco l'app deve rispondere subito, senza contenuti ancora in attesa di comparire
+    ["pointerdown", "keydown", "wheel"].forEach(type => window.addEventListener(type, end, { once:true, passive:true }));
+})();
+
 // ── BUILD LIST & MARKERS ──────────────────────────────────────────────────────
 const listEl = document.getElementById("poi-list");
 const poiMarkers = {};
 
-POI_DATA.forEach(poi => {
+// Nell'animazione di apertura i segnaposto compaiono dal più vicino all'hotel al più lontano
+const introRank = {};
+POI_DATA.slice()
+    .sort((a, b) => map.distance(HOTEL.coor, a.coor) - map.distance(HOTEL.coor, b.coor))
+    .forEach((poi, i) => { introRank[poi.id] = Math.min(i, 30); });
+
+POI_DATA.forEach((poi, index) => {
     const cat = CATEGORIE[poi.cat];
     const icon = L.divIcon({
-        html:'<div class="custom-marker" style="background:' + cat.color + '">' + cat.emoji + '</div>',
+        html:'<div class="custom-marker" style="background:' + cat.color + ';--i:' + introRank[poi.id] + '">' + cat.emoji + '</div>',
         className:"", iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-18]
     });
     const marker = L.marker(poi.coor, { icon }).addTo(map);
@@ -143,6 +162,7 @@ POI_DATA.forEach(poi => {
 
     const item = document.createElement("div");
     item.className = "poi-item";
+    item.style.setProperty("--i", Math.min(index, 14));
     item.dataset.cat = poi.cat;
     item.dataset.id = poi.id;
     item.innerHTML = '<div class="poi-dot" style="background:' + cat.color + '"></div><div class="poi-info"><h3 class="poi-name">' + poi.nome.en + '</h3><span>' + cat.emoji + ' <span class="poi-cat-label">Monument</span></span></div>';
