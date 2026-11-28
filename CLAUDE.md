@@ -18,7 +18,7 @@ css/
 img/
 └── logo-hotel.png
 index.html                 — carica i 4 JS in ordine
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 38)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 39)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -55,7 +55,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 38;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 39;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -82,6 +82,14 @@ Ogni POI può avere:
 **`WIKI_PAGES`** mappa `nome[currentLang]` → nome articolo Wikipedia en.
 Le chiavi devono corrispondere ESATTAMENTE ai valori di `poi.nome[lang]`.
 
+### Foto dei segnaposto (miniature)
+
+- Ogni segnaposto mostra una foto rotonda 40 px con il pallino del colore della categoria; le stesse miniature sono nella lista dei luoghi.
+- File: `img/thumbs/<id>.jpg`, JPEG 96×96 (ritaglio quadrato centrale, qualità ~80, circa 3-4 KB).
+- Una foto si mostra solo se il luogo ha una voce in `PHOTO_CREDITS` (`data-poi.js`): `author`, `license`, `page` (pagina Commons), `licenseUrl`. Senza voce compare il disegno della categoria (`CATEGORIE[cat].icon`); oggi è così solo per il Museo dell'Acqua, che non ha foto libere.
+- **Solo foto libere** (Wikimedia Commons) o dell'hotel: niente foto di giornali, TripAdvisor o Google. Le licenze CC BY chiedono di citare autore e licenza: i crediti compaiono in fondo alla scheda Hotel (`photoCreditsHtml()` in `data-translations.js`).
+- Nel file unico `build.py` incorpora le miniature (`THUMBS_INLINE`).
+
 ---
 
 ## Aggiungere un POI
@@ -104,6 +112,8 @@ In `js/data-poi.js`, aggiungere un oggetto a `POI_DATA`:
 ```
 
 Aggiungere la chiave nome.en (e varianti linguistiche) a `WIKI_PAGES` se esiste articolo Wikipedia.
+
+Per la foto del segnaposto: creare `img/thumbs/<id>.jpg` e aggiungere la voce in `PHOTO_CREDITS` (vedi "Foto dei segnaposto").
 
 ---
 

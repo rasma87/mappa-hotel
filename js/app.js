@@ -83,9 +83,8 @@ function renderMobilePlaces() {
 
     const pois = mobileCatFilter === 'all' ? POI_DATA : POI_DATA.filter(p => p.cat === mobileCatFilter);
     const list = pois.map(poi => {
-        const cat = CATEGORIE[poi.cat];
-        return '<div onclick="mobilePoi(\'' + poi.id + '\')" style="padding:13px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer">' +
-            '<div style="width:10px;height:10px;border-radius:50%;background:' + cat.color + ';flex-shrink:0"></div>' +
+        return '<div onclick="mobilePoi(\'' + poi.id + '\')" style="padding:10px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer">' +
+            poiBadgeHtml(poi, "poi-thumb") +
             '<div><div style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:1rem;font-weight:600;color:var(--dark)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
             '<div style="font-size:0.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">' + t.catLabel[poi.cat] + '</div></div></div>';
     }).join('');
@@ -178,6 +177,18 @@ function flyLogoToHotel() {
 const listEl = document.getElementById("poi-list");
 const poiMarkers = {};
 
+// Foto rotonda del luogo con il pallino della categoria; senza foto, il disegno della categoria.
+// THUMBS_INLINE esiste solo nel file unico creato da build.py, che incorpora le miniature.
+function poiBadgeHtml(poi, cls, extraStyle) {
+    const cat = CATEGORIE[poi.cat];
+    const style = "--c:" + cat.color + (extraStyle || "");
+    if (PHOTO_CREDITS[poi.id]) {
+        const src = (typeof THUMBS_INLINE !== "undefined" && THUMBS_INLINE[poi.id]) || "img/thumbs/" + poi.id + ".jpg";
+        return '<div class="' + cls + ' photo" style="' + style + ';background-image:url(' + src + ')"><i></i></div>';
+    }
+    return '<div class="' + cls + '" style="' + style + ';background:' + cat.color + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + cat.icon + '</svg></div>';
+}
+
 // Nell'animazione di apertura i segnaposto compaiono dal più vicino all'hotel al più lontano
 const introRank = {};
 POI_DATA.slice()
@@ -185,10 +196,10 @@ POI_DATA.slice()
     .forEach((poi, i) => { introRank[poi.id] = Math.min(i, 30); });
 
 POI_DATA.forEach((poi, index) => {
-    const cat = CATEGORIE[poi.cat];
+    const size = PHOTO_CREDITS[poi.id] ? 40 : 32;
     const icon = L.divIcon({
-        html:'<div class="custom-marker" style="background:' + cat.color + ';--i:' + introRank[poi.id] + '">' + cat.emoji + '</div>',
-        className:"", iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-18]
+        html: poiBadgeHtml(poi, "custom-marker", ";--i:" + introRank[poi.id]),
+        className:"", iconSize:[size,size], iconAnchor:[size / 2, size / 2], popupAnchor:[0, -(size / 2 + 2)]
     });
     const marker = L.marker(poi.coor, { icon }).addTo(map);
     marker.on("click", () => { map.setView(poi.coor, 16, {animate:true}); openDetail(poi); });
@@ -199,7 +210,7 @@ POI_DATA.forEach((poi, index) => {
     item.style.setProperty("--i", Math.min(index, 14));
     item.dataset.cat = poi.cat;
     item.dataset.id = poi.id;
-    item.innerHTML = '<div class="poi-dot" style="background:' + cat.color + '"></div><div class="poi-info"><h3 class="poi-name">' + poi.nome.en + '</h3><span>' + cat.emoji + ' <span class="poi-cat-label">Monument</span></span></div>';
+    item.innerHTML = poiBadgeHtml(poi, "poi-thumb") + '<div class="poi-info"><h3 class="poi-name">' + poi.nome.en + '</h3><span class="poi-cat-label">Monument</span></div>';
     item.addEventListener("click", () => {
         map.setView(poi.coor, 16, {animate:true});
         openDetail(poi);
@@ -270,7 +281,9 @@ function openDetail(poi) {
     const t  = T[currentLang];
     const cat = CATEGORIE[poi.cat];
 
-    document.getElementById("detail-category").textContent = cat.emoji + "  " + t.catLabel[poi.cat];
+    const catEl = document.getElementById("detail-category");
+    catEl.textContent = t.catLabel[poi.cat];
+    catEl.style.setProperty("--c", cat.color);
     document.getElementById("detail-name").textContent = poi.nome[currentLang] || poi.nome.en;
     document.getElementById("detail-desc").textContent = poi.desc[currentLang] || poi.desc.en;
     loadImage(poi);

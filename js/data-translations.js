@@ -25,7 +25,9 @@ const HOTEL_STRINGS = {
         wifi_title: "Wi-Fi",
         wifi_desc: "Free Wi-Fi throughout the hotel. Ask at reception for the password.",
         checkin_title: "Check-in / Check-out",
-        checkin_desc: "Check-in from 14:00 \u2022 Check-out by 11:00"
+        checkin_desc: "Check-in from 14:00 \u2022 Check-out by 11:00",
+        credits_title: "Photo credits",
+        credits_intro: "Map photos from Wikimedia Commons. Tap a place to see the original."
     },
     it: {
         reception_title: "Reception",
@@ -41,7 +43,9 @@ const HOTEL_STRINGS = {
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuito in tutto l\u2019hotel. Chiedere la password in reception.",
         checkin_title: "Check-in / Check-out",
-        checkin_desc: "Check-in dalle 14:00 \u2022 Check-out entro le 11:00"
+        checkin_desc: "Check-in dalle 14:00 \u2022 Check-out entro le 11:00",
+        credits_title: "Crediti foto",
+        credits_intro: "Foto dei segnaposto da Wikimedia Commons. Tocca un luogo per vedere l\u2019originale."
     },
     fr: {
         reception_title: "R\u00E9ception",
@@ -57,7 +61,9 @@ const HOTEL_STRINGS = {
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuit dans tout l\u2019h\u00F4tel. Demandez le mot de passe \u00E0 la r\u00E9ception.",
         checkin_title: "Check-in / Check-out",
-        checkin_desc: "Check-in \u00E0 partir de 14h00 \u2022 Check-out avant 11h00"
+        checkin_desc: "Check-in \u00E0 partir de 14h00 \u2022 Check-out avant 11h00",
+        credits_title: "Cr\u00E9dits photo",
+        credits_intro: "Photos des rep\u00E8res\u00A0: Wikimedia Commons. Touchez un lieu pour voir l\u2019original."
     },
     es: {
         reception_title: "Recepci\u00F3n",
@@ -73,7 +79,9 @@ const HOTEL_STRINGS = {
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuito en todo el hotel. Pide la contrase\u00F1a en recepci\u00F3n.",
         checkin_title: "Check-in / Check-out",
-        checkin_desc: "Check-in desde las 14:00 \u2022 Check-out antes de las 11:00"
+        checkin_desc: "Check-in desde las 14:00 \u2022 Check-out antes de las 11:00",
+        credits_title: "Cr\u00e9ditos de las fotos",
+        credits_intro: "Fotos de los marcadores: Wikimedia Commons. Toca un lugar para ver el original."
     }
 };
 
@@ -189,7 +197,24 @@ function renderHotelInfo(lang) {
                     </div>
                 </div>
             </div>
-        </div>`;
+        </div>
+
+        <details class="hotel-credits">
+            <summary>${s.credits_title}</summary>
+            <p>${s.credits_intro}</p>
+            <ul>${photoCreditsHtml(lang)}</ul>
+        </details>`;
+}
+
+function photoCreditsHtml(lang) {
+    const esc = text => String(text).replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[ch]);
+    return POI_DATA.filter(poi => PHOTO_CREDITS[poi.id]).map(poi => {
+        const c = PHOTO_CREDITS[poi.id];
+        const license = c.licenseUrl
+            ? '<a href="' + esc(c.licenseUrl) + '" target="_blank" rel="noopener">' + esc(c.license) + '</a>'
+            : esc(c.license);
+        return '<li><a href="' + esc(c.page) + '" target="_blank" rel="noopener">' + esc(poi.nome[lang] || poi.nome.en) + '</a> — ' + esc(c.author) + ', ' + license + '</li>';
+    }).join("");
 }
 
 // ── TRANSLATIONS ──────────────────────────────────────────────────────────────

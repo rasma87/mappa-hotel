@@ -1,5 +1,5 @@
 // ── Soul Art Hotel – POI DATA ───────────────────────────────────────────────
-// POI_DATA · WIKI_PAGES · CATEGORIE
+// POI_DATA · WIKI_PAGES · PHOTO_CREDITS · CATEGORIE
 
 // ── POI DATA (multilingual) ───────────────────────────────────────────────────
 const POI_DATA = [
@@ -275,7 +275,7 @@ const POI_DATA = [
     {
         id: "lungomare", cat: "nature", coor: [40.8247, 14.2209],
         nome: { en:"Lungomare Caracciolo", it:"Lungomare Caracciolo", fr:"Promenade Caracciolo", es:"Paseo Mar\u00EDtimo Caracciolo" },
-	img: "https://naplespompeii.com/images/what-to-do-in-naples.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/2/28/Napoli13.jpg",
         desc: {
             en: "The most beautiful seafront promenade in Southern Italy, with views of Vesuvius and the islands of the gulf. At sunset it bursts into colour. Perfect for a morning run or an evening aperitivo.",
             it: "La passeggiata a mare pi\u00F9 bella del Mezzogiorno, con vista sul Vesuvio e sulle isole del golfo. Al tramonto diventa un\u2019esplosione di colori. Perfetta per una corsa mattutina o un aperitivo serale.",
@@ -758,9 +758,6 @@ const WIKI_PAGES = {
     "Stazione Napoli Centrale": "Naples_Central_Station",
     "Gare Centrale de Naples": "Naples_Central_Station",
     "Estaci\u00F3n Central de N\u00E1poles": "Naples_Central_Station",
-    "Lungomare Caracciolo": "Via_Francesco_Caracciolo,_Naples",
-    "Promenade Caracciolo": "Via_Francesco_Caracciolo,_Naples",
-    "Paseo Mar\u00EDtimo Caracciolo": "Via_Francesco_Caracciolo,_Naples",
     "Teatro San Carlo": "Teatro_di_San_Carlo",
     "Th\u00E9\u00E2tre San Carlo": "Teatro_di_San_Carlo",
     "Fontanelle Cemetery": "Cimitero_delle_Fontanelle",
@@ -813,10 +810,50 @@ const WIKI_PAGES = {
     "Monte Echia": "Monte_Echia"
 };
 
+// ── FOTO DEI SEGNAPOSTO ──────────────────────────────────────────────────────
+// Miniature 96×96 in img/thumbs/<id>.jpg, da Wikimedia Commons. Le licenze CC BY
+// chiedono di citare autore e licenza: i crediti sono in fondo alla scheda Hotel.
+// Un luogo senza voce qui mostra il disegno della sua categoria.
+const PHOTO_CREDITS = {
+    plebiscito: { author:"Ra Boe", license:"CC BY-SA 3.0 de", page:"https://commons.wikimedia.org/wiki/File:Napoli_2019_-Royal_Palace_-_San_Francesco_di_Paola-_by-RaBoe_074.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" },
+    castelovo: { author:"Paestum", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Castel_dell%27_Ovo.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    angioino: { author:"Little john", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Municip.jpg" },
+    galleria: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Inside_of_Galleria_Umberto_I_-_Naples_2013-05-16_14-11-46_1_DxO.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0" },
+    museo: { author:"Jeffmatt", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Natmuseumnaples.jpg" },
+    sansevero: { author:"Hohenloh", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Cappellaentrance.jpg" },
+    sangregorio: { author:"Armando Mancini", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Gregorio_Armeno.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0" },
+    sotterranea: { author:"Photo2023", license:"CC BY 4.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_Sotterranea_1.jpg", licenseUrl:"https://creativecommons.org/licenses/by/4.0" },
+    duomo: { author:"Marco Ober", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Naples_Cathedral_-_Duomo_di_Napoli,_Fa%C3%A7ade_(5315-Pan).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    santelmo: { author:"Wolfgang Moroder", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Castel_Sant_Elmo_Napoli_lato_ingresso.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0" },
+    beverello: { author:"Lance Mountain", license:"CC BY 2.0", page:"https://commons.wikimedia.org/wiki/File:Napoli-porto01.jpg", licenseUrl:"https://creativecommons.org/licenses/by/2.0" },
+    stazione: { author:"Mint0ri", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Napoli_Centrale_Station_-_Piazza_Garibaldi_Entrance_01.jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en" },
+    lungomare: { author:"vick1111", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Napoli13.jpg", licenseUrl:"http://creativecommons.org/licenses/by-sa/3.0/" },
+    teatrosancarlo: { author:"Diego Delso", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Teatro_de_San_Carlos,_N%C3%A1poles,_Italia,_2023-03-25,_DD_184-186_HDR.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    maradona: { author:"Evvemoscia", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Placca_del_Largo_Diego_Armando_Maradona,_Napoli.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    fontanelle: { author:"Dominik Matus", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Cimitero_delle_Fontanelle_-_DM_-_001.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    jago: { author:"August Dominus", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Chiesa_di_Sant%27Aspreno_ai_Crociferi.jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en" },
+    santachiara: { author:"José Luiz", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Tile_decorated_columns_-_Cloister_of_Santa_Chiara_-_Naples_-Italy_2015_(3).JPG", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    gesunuovo: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Facciata_della_chiesa_del_Ges%C3%B9_Nuovo_(Napoli)_-_BW_2013-05-16.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0" },
+    tunnelborbonico: { author:"Associazione Culturale Borbonica Sotterranea", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Galleria_borbonica_-_War_refuge_(Naples).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    capodimonte: { author:"IlSistemone", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:ReggiaCapodimonte.JPG", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0" },
+    madre: { author:"Amedeo Benestante", license:"CC BY 4.0", page:"https://commons.wikimedia.org/wiki/File:Museo_Madre,.jpg", licenseUrl:"https://creativecommons.org/licenses/by/4.0" },
+    sanmartino: { author:"Armando Mancini", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_-_Museo_e_Certosa_di_San_Martino5.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0" },
+    spagnolo: { author:"Silvio Gaudenti", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Palazzo_dello_Spagnuolo_(2).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0" },
+    monteechia: { author:"MentNFG", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Monte_Echia_25_001.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    catacombegennaro: { author:"Dominik Matus", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Catacombe_di_San_Gennaro_021.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    piomonte: { author:"Caravaggio", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Caravaggio_-_Sette_opere_di_Misericordia_(1607,_Naples).jpg" },
+    pompei: { author:"Commonists", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    ercolano: { author:"Diego Delso", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Antigua_ciudad_de_Herculano,_Italia,_2023-03-27,_DD_135-138_PAN.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    capri: { author:"Abxbay", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Faraglioni_in_Capri_15.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
+    ischia: { author:"Dudva", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Castello_Aragonese_(Ischia).jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en" },
+    procida: { author:"Ekrem Canli", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Corricella_2016,_Procida_(2).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" }
+};
+
+// icon: disegno 24\u00D724 a tratto, usato quando un luogo non ha la foto
 const CATEGORIE = {
-    monument: { color:"#C9A84C", emoji:"\u{1F3DB}\uFE0F" },
-    museum:   { color:"#7B6FA0", emoji:"\u{1F3A8}" },
-    transport:{ color:"#4A7BC4", emoji:"\u{1F6A2}" },
-    nature:   { color:"#5A9E6A", emoji:"\u{1F305}" },
-    daytrip:  { color:"#E07B54", emoji:"\u26F5" }
+    monument: { color:"#C9A84C", emoji:"\u{1F3DB}\uFE0F", icon:'<path d="M3 11 12 4l9 7z"/><path d="M6 11v7M10 11v7M14 11v7M18 11v7M4 18h16M3 21h18"/>' },
+    museum:   { color:"#7B6FA0", emoji:"\u{1F3A8}", icon:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="m4 17 5-5 4 4 2.5-2.5L20 18"/><circle cx="15.5" cy="8.5" r="1.5"/>' },
+    transport:{ color:"#4A7BC4", emoji:"\u{1F6A2}", icon:'<path d="M2 20c2 1.3 3.5 1.3 5 0s3-1.3 5 0 3 1.3 5 0 3-1.3 5 0"/><path d="M4 16.5 3 12h18l-1.5 4.5"/><path d="M7 12V8h10v4"/><path d="M12 5v3"/>' },
+    nature:   { color:"#5A9E6A", emoji:"\u{1F305}", icon:'<path d="M3 17h18M6 21h12"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 5v3M5.6 8.6l1.5 1.5M18.4 8.6l-1.5 1.5"/>' },
+    daytrip:  { color:"#E07B54", emoji:"\u26F5", icon:'<path d="M3 17h18l-2.5 4h-13z"/><path d="M12 3v14"/><path d="M12 4l6 10h-6"/><path d="M11 7l-4.5 7H11"/>' }
 };
