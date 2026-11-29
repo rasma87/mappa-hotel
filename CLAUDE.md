@@ -18,7 +18,7 @@ css/
 img/
 └── logo-hotel.png
 index.html                 — carica i 4 JS in ordine
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 40)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 41)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -55,7 +55,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 40;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 41;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -103,6 +103,8 @@ In `js/data-poi.js`, aggiungere un oggetto a `POI_DATA`:
     coor: [40.xxx, 14.xxx],
     img: "https://...",       // fallback immagine
     dirTo: [40.xxx, 14.xxx],  // opzionale: destinazione indicazioni (default: coor del POI)
+    url: "https://...",       // opzionale: tasto "Sito web" nella scheda
+    urlLabel: { en:"...", it:"...", fr:"...", es:"..." }, // opzionale: nome del tasto se il link non è il sito ufficiale (es. "Orari traghetti")
     nome: { en:"Name", it:"Nome", fr:"Nom", es:"Nombre" },
     desc: { en:"...", it:"...", fr:"...", es:"..." },
     distanza: { en:"10 min walk", it:"10 min a piedi", fr:"10 min à pied", es:"10 min a pie" },

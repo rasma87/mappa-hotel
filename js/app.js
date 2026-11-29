@@ -332,7 +332,7 @@ function openDetail(poi) {
         "https://www.google.com/maps/dir/?api=1&origin=" + HOTEL.coor[0] + "," + HOTEL.coor[1] + "&destination=" + dest[0] + "," + dest[1] + "&travelmode=walking";
     const wsEl = document.getElementById("detail-website");
     if (wsEl) {
-        document.getElementById("web-label").textContent = t.website;
+        document.getElementById("web-label").textContent = poi.urlLabel ? (poi.urlLabel[currentLang] || poi.urlLabel.en) : t.website;
         if (poi.url) { wsEl.href = poi.url; wsEl.style.display = "inline-flex"; }
         else { wsEl.style.display = "none"; }
     }
