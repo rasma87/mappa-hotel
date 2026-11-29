@@ -95,7 +95,7 @@ const POI_DATA = [
     },
     {
         id: "museo", cat: "museum", coor: [40.8534, 14.2505],
-        url: "https://mann-napoli.it/",
+        url: "https://www.museoarcheologiconapoli.it/",
         img: "https://upload.wikimedia.org/wikipedia/commons/9/91/Natmuseumnaples.jpg",
         nome: { en:"Museo Archeologico Nazionale", it:"Museo Archeologico Nazionale", fr:"Mus\u00E9e Arch\u00E9ologique National", es:"Museo Arqueol\u00F3gico Nacional" },
         desc: {
