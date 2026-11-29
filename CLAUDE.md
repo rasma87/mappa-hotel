@@ -10,7 +10,7 @@ PWA interattiva per ospiti dell'hotel: mappa Leaflet di Napoli con POI, trasport
 ```
 js/
 ├── data-translations.js   — MOBILE_TAB_LABELS · HOTEL_STRINGS · T · WEATHER_UI (stringhe multilingua)
-├── data-poi.js            — POI_DATA · WIKI_PAGES · CATEGORIE
+├── data-poi.js            — POI_DATA · WIKI_PAGES · PHOTO_CREDITS · CATEGORIE
 ├── data-transit.js        — TRANSIT · TRANSIT_UI · TRANSIT_STATIONS · STATION_STYLE
 └── app.js                 — tutta la logica (mappa, UI, rendering, init)
 tools/
@@ -18,8 +18,10 @@ tools/
 css/
 └── style.css
 img/
-└── logo-hotel.png
+├── logo-hotel.png
+└── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
+build.py                   — crea soul-art-hotel-guide.html (python build.py)
 sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 41)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
