@@ -13,6 +13,8 @@ js/
 ├── data-poi.js            — POI_DATA · WIKI_PAGES · CATEGORIE
 ├── data-transit.js        — TRANSIT · TRANSIT_UI · TRANSIT_STATIONS · STATION_STYLE
 └── app.js                 — tutta la logica (mappa, UI, rendering, init)
+tools/
+└── smoke-test.mjs         — prova automatica in Chrome headless (node tools/smoke-test.mjs)
 css/
 └── style.css
 img/
@@ -31,7 +33,14 @@ Il progetto viene modificato da più posti: PC di casa, PC dell'albergo, session
 - **A inizio sessione, prima di qualsiasi modifica:** `git pull --rebase origin master`
 - **A fine lavoro:** sempre commit + push su `master`, così gli altri dispositivi trovano la versione aggiornata
 - Conflitto su `CACHE_VERSION` in `sw.js`: usare il valore più alto tra i due + 1
-- **Il sito si aggiorna solo da `master`.** Le sessioni cloud lavorano su un ramo `claude/...`: a fine lavoro portare le modifiche su `master` con `git fetch origin && git rebase origin/master && git push origin HEAD:master`. Se il push su `master` viene rifiutato, aprire una pull request verso `master` e dire all'utente che va unita (su GitHub: "Merge pull request"), altrimenti le modifiche non arrivano mai online.
+- **Il sito si aggiorna solo da `master`.** Le sessioni cloud lavorano su un ramo `claude/...`: a fine lavoro portare le modifiche su `master` con `git fetch origin && git rebase origin/master && git push origin HEAD:master` (il proxy GitHub delle sessioni cloud lo permette; `master` non è protetto). Se il push su `master` viene rifiutato, aprire una pull request verso `master` e dire all'utente che va unita (su GitHub: "Merge pull request"), altrimenti le modifiche non arrivano mai online.
+
+### Sessioni cloud (lavoro con il PC spento)
+
+- L'utente le apre dall'app Claude (sezione **Code**) o da claude.ai/code, scegliendo il repository `rasma87/mappa-hotel`.
+- Non c'è un'anteprima da guardare: **prima di pubblicare eseguire `node tools/smoke-test.mjs`**, che apre la guida in Chrome headless (`CHROME_PATH`) e controlla segnaposto, foto, schede, lingue, pannelli e file unico. Deve finire con "TUTTO OK".
+- Se il test dice che Leaflet non si carica, la rete dell'ambiente blocca unpkg.com: dirlo all'utente invece di pubblicare alla cieca.
+- Le animazioni CSS non avanzano in una scheda non visibile: le prove sui tempi si fanno in Chrome headless, non nel riquadro del browser.
 
 ---
 
@@ -41,11 +50,13 @@ Il progetto viene modificato da più posti: PC di casa, PC dell'albergo, session
 # 1. Modifica i file (e bumpa CACHE_VERSION in sw.js se tocchi JS o CSS)
 # 2. Ricostruisci il file standalone — funziona su Windows, Mac, Linux e cloud
 python build.py        # oppure: python3 build.py
-# 3. Commit e push (i file .zip sono esclusi da .gitignore)
+# 3. Prova automatica: deve finire con "TUTTO OK"
+node tools/smoke-test.mjs
+# 4. Commit e push (i file .zip sono esclusi da .gitignore)
 git add -A && git commit -m "descrizione" && git push origin master
 ```
 
-**GitHub Pages** aggiorna in ~1 min dopo il push.
+**GitHub Pages** aggiorna in ~1 min dopo il push. Per verificare che sia online: `curl -s https://rasma87.github.io/mappa-hotel/sw.js | grep CACHE_VERSION`.
 
 ---
 
