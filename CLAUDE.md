@@ -22,7 +22,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 41)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 42)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -68,7 +68,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 41;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 42;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -79,6 +79,10 @@ Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e ria
 
 Ogni POI può avere:
 
+Oggi ogni luogo prende la foto grande della scheda da `PHOTO_CREDITS[id].photo`: è la stessa foto libera della miniatura, a 960 px su upload.wikimedia.org. Niente foto di giornali, TripAdvisor o Google.
+
+I campi seguenti servono solo a un luogo nuovo che non ha ancora la voce in `PHOTO_CREDITS`:
+
 | Campo | Comportamento |
 |-------|---------------|
 | `imgForce: "url"` | Usa questa URL direttamente, bypassa Wikipedia |
@@ -86,6 +90,7 @@ Ogni POI può avere:
 | (nessuno) | Solo Wikipedia API |
 
 **Priorità in `loadImage()`:**
+0. `PHOTO_CREDITS[poi.id].photo` → usa direttamente
 1. `imgForce` → usa direttamente
 2. `imgCache[poi.id]` → se già scaricata in sessione
 3. `WIKI_PAGES[nome]` → chiama Wikipedia API (network-only, non cachata dal SW)
@@ -99,7 +104,8 @@ Le chiavi devono corrispondere ESATTAMENTE ai valori di `poi.nome[lang]`.
 
 - Ogni segnaposto mostra una foto rotonda 40 px con il pallino del colore della categoria; le stesse miniature sono nella lista dei luoghi.
 - File: `img/thumbs/<id>.jpg`, JPEG 96×96 (ritaglio quadrato centrale, qualità ~80, circa 3-4 KB).
-- Una foto si mostra solo se il luogo ha una voce in `PHOTO_CREDITS` (`data-poi.js`): `author`, `license`, `page` (pagina Commons), `licenseUrl`. Senza voce compare il disegno della categoria (`CATEGORIE[cat].icon`); oggi è così solo per il Museo dell'Acqua, che non ha foto libere.
+- Una foto si mostra solo se il luogo ha una voce in `PHOTO_CREDITS` (`data-poi.js`): `author`, `license`, `page` (pagina Commons), `licenseUrl`, `photo` (foto grande della scheda, 960 px). Senza voce compare il disegno della categoria (`CATEGORIE[cat].icon`); oggi tutti i luoghi hanno la foto (il Museo dell'Acqua usa la facciata della Pietrasanta, dove si trova).
+- Per scaricare da Commons dalle sessioni cloud serve l'ambiente "mappa-hotel", che permette upload.wikimedia.org e commons.wikimedia.org. Le API Commons a volte rispondono 429 (troppe richieste): riprovare dopo qualche secondo.
 - **Solo foto libere** (Wikimedia Commons) o dell'hotel: niente foto di giornali, TripAdvisor o Google. Le licenze CC BY chiedono di citare autore e licenza: i crediti compaiono in fondo alla scheda Hotel (`photoCreditsHtml()` in `data-translations.js`).
 - Nel file unico `build.py` incorpora le miniature (`THUMBS_INLINE`).
 
@@ -129,6 +135,12 @@ In `js/data-poi.js`, aggiungere un oggetto a `POI_DATA`:
 Aggiungere la chiave nome.en (e varianti linguistiche) a `WIKI_PAGES` se esiste articolo Wikipedia.
 
 Per la foto del segnaposto: creare `img/thumbs/<id>.jpg` e aggiungere la voce in `PHOTO_CREDITS` (vedi "Foto dei segnaposto").
+
+### Raggruppamento dei segnaposto
+
+- I luoghi vicini che si sovrapporrebbero diventano un cerchio scuro con il numero (plugin Leaflet.markercluster 1.5.3 da unpkg, in `index.html` e nella cache del SW). Toccandolo la mappa si avvicina.
+- Da zoom 16 (`POI_CLUSTER_OFF_ZOOM` in `app.js`) i luoghi sono sempre separati; aprire una scheda o toccare un luogo nella lista porta almeno a quello zoom.
+- I segnaposto stanno in `poiLayer`, non direttamente sulla mappa.
 
 ---
 

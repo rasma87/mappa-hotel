@@ -6,7 +6,6 @@ const POI_DATA = [
     {
         id: "plebiscito", cat: "monument", coor: [40.8359, 14.2488],
         url: "https://www.palazzorealenapoli.it/",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/P.Plebiscito_Napoli.jpg/1280px-P.Plebiscito_Napoli.jpg",
         nome: {
             en: "Royal Palace of Naples",
             it: "Palazzo Reale di Napoli",
@@ -37,7 +36,6 @@ const POI_DATA = [
     },
     {
         id: "castelovo", cat: "monument", coor: [40.828453680805055, 14.247582938971487],
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Castel_dell%27_Ovo.jpg/1280px-Castel_dell%27_Ovo.jpg",
         nome: { en:"Castel dell'Ovo", it:"Castel dell'Ovo", fr:"Castel dell'Ovo", es:"Castel dell'Ovo" },
         desc: {
             en: "Naples\u2019 oldest castle, perched on a small island by the sea. Legend has it that the poet Virgil hid a magic egg in its foundations. Breathtaking panoramic views over the gulf.",
@@ -58,7 +56,6 @@ const POI_DATA = [
     },
     {
         id: "angioino", cat: "monument", coor: [40.8384, 14.2525],
-        img: "https://upload.wikimedia.org/wikipedia/commons/1/14/Municip.jpg",
         nome: { en:"Maschio Angioino", it:"Maschio Angioino", fr:"Maschio Angioino", es:"Maschio Angioino" },
         desc: {
             en: "An imposing medieval fortress built in 1279, with five mighty cylindrical towers. Houses the Civic Museum with frescoes and sculptures from the Aragonese period.",
@@ -82,7 +79,6 @@ const POI_DATA = [
     },
     {
         id: "galleria", cat: "monument", coor: [40.8386, 14.2494],
-        img: "https://upload.wikimedia.org/wikipedia/commons/4/41/Inside_of_Galleria_Umberto_I_-_Naples_2013-05-16_14-11-46_1_DxO.jpg",
         nome: { en:"Galleria Umberto I", it:"Galleria Umberto I", fr:"Galerie Umberto I", es:"Galer\u00EDa Umberto I" },
         desc: {
             en: "A cathedral of iron and glass built in 1890. The most elegant covered gallery in Southern Italy, with its cross-shaped dome inspired by the Galleria Vittorio Emanuele II in Milan.",
@@ -96,7 +92,6 @@ const POI_DATA = [
     {
         id: "museo", cat: "museum", coor: [40.8534, 14.2505],
         url: "https://www.museoarcheologiconapoli.it/",
-        img: "https://upload.wikimedia.org/wikipedia/commons/9/91/Natmuseumnaples.jpg",
         nome: { en:"Museo Archeologico Nazionale", it:"Museo Archeologico Nazionale", fr:"Mus\u00E9e Arch\u00E9ologique National", es:"Museo Arqueol\u00F3gico Nacional" },
         desc: {
             en: "One of the world\u2019s most important museums for Greco-Roman antiquity. Houses treasures from Pompeii and Herculaneum: extraordinary mosaics, frescoes, the Farnese Collection and the famous Secret Cabinet.",
@@ -122,7 +117,6 @@ const POI_DATA = [
     {
         id: "sansevero", cat: "museum", coor: [40.8494, 14.2549],
         url: "https://www.museosansevero.it/",
-        img: "https://back.museosansevero.it/uploads/statua-cristo-velato-napoli.jpg",
         nome: { en:"Cappella Sansevero & Cristo Velato", it:"Cappella Sansevero e Cristo Velato", fr:"Chapelle Sansevero & Christ Voil\u00E9", es:"Capilla Sansevero & Cristo Velado" },
         desc: {
             en: "An absolute masterpiece of 18th-century Neapolitan art. Giuseppe Sanmartino\u2019s Veiled Christ is considered one of the most extraordinary marble sculptures ever created \u2014 the veil looks like real fabric.",
@@ -146,7 +140,6 @@ const POI_DATA = [
     },
     {
         id: "sangregorio", cat: "monument", coor: [40.8502, 14.2578],
-        img: "https://www.laneapolissotterrata.it/Images/san-gregorio-armeno-.jpg",
         nome: { en:"San Gregorio Armeno", it:"San Gregorio Armeno", fr:"San Gregorio Armeno", es:"San Gregorio Armeno" },
         desc: {
             en: "The famous street of shepherds and the Neapolitan nativity scene, busy all year round. Artisan workshops where sacred figures sit alongside satirical reproductions of contemporary celebrities.",
@@ -160,7 +153,6 @@ const POI_DATA = [
     {
         id: "sotterranea", cat: "monument", coor: [40.8511, 14.2568],
         url: "https://www.napolisotterranea.org/",
-        img: "https://www.finestresullarte.info/rivista/immagini/2022/fn/catacombe-di-san-gennaro.jpg",
         nome: { en:"Napoli Sotterranea", it:"Napoli Sotterranea", fr:"Naples Souterraine", es:"N\u00E1poles Subterr\u00E1nea" },
         desc: {
             en: "A labyrinth of galleries, cisterns and tunnels carved into volcanic tuff, some dating back to the 4th century BC. A city beneath the city, also used as an air-raid shelter during World War II.",
@@ -181,7 +173,6 @@ const POI_DATA = [
     },
     {
         id: "duomo", cat: "monument", coor: [40.852770097801915, 14.259266853001233],
-        img: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Naples_Cathedral_-_Duomo_di_Napoli%2C_Fa%C3%A7ade_%285315-Pan%29.jpg",
         nome: { en:"Naples Cathedral", it:"Duomo di Napoli", fr:"Cath\u00E9drale de Naples", es:"Catedral de N\u00E1poles" },
         desc: {
             en: "The cathedral dedicated to San Gennaro, patron saint of Naples. Three times a year the miracle of the liquefaction of the saint\u2019s blood takes place here. The Treasury Chapel is a baroque masterpiece.",
@@ -205,7 +196,6 @@ const POI_DATA = [
     },
     {
         id: "santelmo", cat: "nature", coor: [40.84457321478196, 14.238862910672024],
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Castel_Sant_Elmo_Napoli_lato_ingresso.jpg/1280px-Castel_Sant_Elmo_Napoli_lato_ingresso.jpg",
         nome: { en:"Castel Sant'Elmo", it:"Castel Sant'Elmo", fr:"Castel Sant'Elmo", es:"Castel Sant'Elmo" },
         desc: {
             en: "A star-shaped 16th-century fortress perched on the Vomero hill. Offers the most complete panorama over Naples, Vesuvius and the gulf. Reachable by the Chiaia funicular.",
@@ -230,7 +220,6 @@ const POI_DATA = [
     },
     {
         id: "beverello", cat: "transport", coor: [40.8384, 14.2550],
-        img: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Napoli-porto01.jpg",
         nome: { en:"Molo Beverello", it:"Molo Beverello", fr:"Embarcad\u00E8re Beverello", es:"Muelle Beverello" },
         desc: {
             en: "Naples\u2019 main port for hydrofoils and ferries to Capri, Ischia, Procida and the Amalfi Coast. Departures also for the Aeolian Islands and Sicily.",
@@ -252,7 +241,6 @@ const POI_DATA = [
     },
     {
         id: "stazione", cat: "transport", coor: [40.8529, 14.2726],
-	img: "https://www.napolivillage.com/wp-content/uploads/2023/06/Stazione-Napoli-Centrale-scaled.jpg",
         nome: { en:"Naples Central Station", it:"Stazione Napoli Centrale", fr:"Gare Centrale de Naples", es:"Estaci\u00F3n Central de N\u00E1poles" },
         desc: {
             en: "The main railway hub: high-speed trains to Rome (1h 10m) and Milan. Also hub for the Circumvesuviana line to Pompeii, Herculaneum and Sorrento.",
@@ -275,7 +263,6 @@ const POI_DATA = [
     {
         id: "lungomare", cat: "nature", coor: [40.8247, 14.2209],
         nome: { en:"Lungomare Caracciolo", it:"Lungomare Caracciolo", fr:"Promenade Caracciolo", es:"Paseo Mar\u00EDtimo Caracciolo" },
-        img: "https://upload.wikimedia.org/wikipedia/commons/2/28/Napoli13.jpg",
         desc: {
             en: "The most beautiful seafront promenade in Southern Italy, with views of Vesuvius and the islands of the gulf. At sunset it bursts into colour. Perfect for a morning run or an evening aperitivo.",
             it: "La passeggiata a mare pi\u00F9 bella del Mezzogiorno, con vista sul Vesuvio e sulle isole del golfo. Al tramonto diventa un\u2019esplosione di colori. Perfetta per una corsa mattutina o un aperitivo serale.",
@@ -288,7 +275,6 @@ const POI_DATA = [
     {
         id: "teatrosancarlo", cat: "museum", coor: [40.8376226617232, 14.249680712520334],
         url: "https://www.teatrosancarlo.it/",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Teatro_de_San_Carlos%2C_N%C3%A1poles%2C_Italia%2C_2023-03-25%2C_DD_184-186_HDR.jpg/1280px-Teatro_de_San_Carlos%2C_N%C3%A1poles%2C_Italia%2C_2023-03-25%2C_DD_184-186_HDR.jpg",
         nome: { en:"Teatro San Carlo", it:"Teatro San Carlo", fr:"Théâtre San Carlo", es:"Teatro San Carlo" },
         desc: {
             en: "One of the oldest and most prestigious opera houses in the world, built in 1737 — even older than La Scala in Milan. Its sumptuous auditorium seats over 1,300 spectators and is a UNESCO World Heritage Site.",
@@ -313,7 +299,6 @@ const POI_DATA = [
     },
     {
         id: "maradona", cat: "monument", coor: [40.8414159495332, 14.245237310587731],
-        img: "https://dimages2.corriereobjects.it/files/image_1200_900/files/fp/uploads/2024/09/03/66d733d42b9b4.r_d.426-147-0.jpeg",
         nome: { en:"Maradona Mural", it:"Murale di Maradona", fr:"Mural de Maradona", es:"Mural de Maradona" },
         desc: {
             en: "The iconic mural of Diego Armando Maradona in the Quartieri Spagnoli, a pilgrimage site for football fans from around the world. The legend who won two Serie A titles with Napoli (1987, 1990) is worshipped here as a deity.",
@@ -326,7 +311,6 @@ const POI_DATA = [
     },
     {
         id: "fontanelle", cat: "museum", coor: [40.85878287417965, 14.238719368343455],
-        img: "https://www.fondazioneconilsud.it/wp-content/uploads/2026/04/foto-cimitero-2-scaled.jpg",
         nome: { en:"Fontanelle Cemetery", it:"Cimitero delle Fontanelle", fr:"Cimetière des Fontanelle", es:"Cementerio de las Fontanelle" },
         desc: {
             en: "A hypogeum carved into the tuff of the Materdei hill, housing the bones of around 40,000 victims of plague and famine. A place of deep popular devotion, where Neapolitans traditionally ‘adopted’ skulls of the anonymous dead.",
@@ -344,7 +328,6 @@ const POI_DATA = [
     },
     {
         id: "jago", cat: "museum", coor: [40.856483211135995, 14.255901024165945],
-        imgForce: "https://catacombedinapoli.it/wp-content/themes/catacombedinapoli/media/sant-aspreno/intro.jpg",
         nome: { en:"Museo Jago", it:"Museo di Jago", fr:"Musée Jago", es:"Museo Jago" },
         desc: {
             en: "A free museum dedicated to Jacopo Cardillo, known as Jago, a contemporary sculptor who has redefined hyperrealistic marble carving. His works — including the famous ‘The First Baby’ — are displayed in the deconsecrated church of Sant’Aspreno.",
@@ -366,7 +349,6 @@ const POI_DATA = [
     {
         id: "acqua", cat: "museum", coor: [40.850464769811744, 14.25456832649659],
         url: "https://www.lapismuseum.com/",
-	img: "https://www.lapismuseum.com/wp-content/uploads/2022/04/P1270249-1240x930.jpg",
         nome: { en:"Museo dell’Acqua", it:"Museo dell’Acqua", fr:"Musée de l’Eau", es:"Museo del Agua" },
         desc: {
             en: "A hidden gem inside a 19th-century water treatment plant. The museum traces Naples’ ancient water system, from Greek cisterns to the modern aqueduct, through original machinery, tunnels and evocative underground spaces.",
@@ -387,7 +369,6 @@ const POI_DATA = [
     },
     {
         id: "santachiara", cat: "monument", coor: [40.84730350255232, 14.252659630051257],
-        img: "https://www.10cose.it/wp-content/uploads/2015/12/maioliche-chiostro-santa-chiara-napoli.jpg",
         nome: { en:"Santa Chiara Basilica & Cloister", it:"Basilica e Chiostro di Santa Chiara", fr:"Basilique et Cloître de Santa Chiara", es:"Basílica y Claustro de Santa Chiara" },
         desc: {
             en: "A jewel of Neapolitan Gothic architecture, built in the 14th century. The stunning cloister of the Clarisse nuns, decorated with colourful majolica tiles depicting scenes of everyday life, is one of the most charming corners of Naples.",
@@ -411,7 +392,6 @@ const POI_DATA = [
     },
     {
         id: "gesunuovo", cat: "monument", coor: [40.8476102070297, 14.251990700524747],
-        img: "https://upload.wikimedia.org/wikipedia/commons/8/82/Chiesa_del_Gesu_Nuovo.jpg",
         nome: { en:"Gesù Nuovo Church", it:"Chiesa del Gesù Nuovo", fr:"Église du Gesù Nuovo", es:"Iglesia del Gesú Nuevo" },
         desc: {
             en: "An extraordinary Baroque church whose facade is covered in diamond-shaped piperno stone — a unique sight in world architecture. Inside, magnificent frescoes and the chapel of San Giuseppe Moscati, a doctor canonised in 1987.",
@@ -433,7 +413,6 @@ const POI_DATA = [
     {
         id: "tunnelborbonico", cat: "museum", coor: [40.83295939410339, 14.243427386383743],
         url: "https://www.galleriaborbonica.com/",
-        img: "https://www.galleriaborbonica.com/images/bg.jpg",
         nome: { en:"Bourbon Tunnel", it:"Tunnel Borbonico", fr:"Tunnel Bourbon", es:"Túnel Borbónico" },
         desc: {
             en: "A secret escape route built in 1853 by King Ferdinand II to connect the Royal Palace to the barracks. Rediscovered in 1999, it reveals a time capsule: WWII air-raid shelters, vintage cars, Vespa scooters and ancient cisterns.",
@@ -455,7 +434,6 @@ const POI_DATA = [
     {
         id: "capodimonte", cat: "museum", coor: [40.86716898102535, 14.251104579435037],
         url: "https://capodimonte.cultura.gov.it/",
-        img: "https://campaniateatrofestival.it/wp-content/uploads/2020/06/capodimonte.jpeg",
         nome: { en:"Capodimonte Museum & Park", it:"Museo e Bosco di Capodimonte", fr:"Musée et Parc de Capodimonte", es:"Museo y Parque de Capodimonte" },
         desc: {
             en: "A Bourbon royal palace turned world-class art museum, housing masterpieces by Caravaggio, Titian, Raphael and El Greco. Surrounded by a vast 130-hectare park — the largest green lung in Naples — with panoramic views over the city.",
@@ -481,7 +459,6 @@ const POI_DATA = [
     {
         id: "madre", cat: "museum", coor: [40.85526768020886, 14.258543599027554],
         url: "https://www.madrenapoli.it/",
-        img: "https://upload.wikimedia.org/wikipedia/commons/6/65/Museo_Madre%2C.jpg",
         nome: { en:"MADRE Museum", it:"Museo Madre", fr:"Musée MADRE", es:"Museo MADRE" },
         desc: {
             en: "The Museum of Contemporary Art Donnaregina (MADRE) is Naples’ leading contemporary art museum. Housed in a 19th-century palazzo, it features a permanent collection of international giants — Jeff Koons, Damien Hirst, Richard Serra — alongside rotating exhibitions.",
@@ -506,7 +483,6 @@ const POI_DATA = [
     },
     {
         id: "sanmartino", cat: "nature", coor: [40.844199867634934, 14.240761914556685],
-        img: "https://www.napolitoday.it/~media/horizontal-hi/22804218395165/belvedere-san-martino.jpg",
         nome: { en:"Castel Sant’Elmo & Piazza San Martino", it:"Castel Sant’Elmo e P.za San Martino", fr:"Castel Sant’Elmo & Place San Martino", es:"Castel Sant’Elmo y Plaza San Martino" },
         desc: {
             en: "The hilltop piazza between the star fortress and the Certosa di San Martino monastery offers the most iconic panorama of Naples. The Certosa museum houses remarkable Baroque art, Christmas cribs and a historic ship collection.",
@@ -531,7 +507,6 @@ const POI_DATA = [
     },
     {
         id: "spagnolo", cat: "monument", coor: [40.85686314801832, 14.254399327863053],
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnkzIHhTqd3b4tDhhtwkE5ODW642sufO9Nlw&s",
         nome: { en:"Palazzo dello Spagnolo", it:"Palazzo dello Spagnolo", fr:"Palazzo dello Spagnolo", es:"Palazzo dello Spagnolo" },
         desc: {
             en: "A Baroque palace built in 1738 by the architect Ferdinando Sanfelice, famous for its breathtaking ‘star staircase’ (scala a ’naca) — a double-ramp external stairway with dramatic arched wings. A masterpiece of Neapolitan civil architecture.",
@@ -544,7 +519,6 @@ const POI_DATA = [
     },
     {
         id: "monteechia", cat: "nature", coor: [40.830966614123085, 14.248118799978041],
-        img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/21/45/48/caption.jpg?w=900&h=500&s=1",
         nome: { en:"Monte Echia", it:"Monte Echia", fr:"Monte Echia", es:"Monte Echia" },
         desc: {
             en: "The oldest inhabited hill in Naples, where the Greek colony of Parthenope was founded in the 7th century BC. Today it offers one of the most spectacular and lesser-known panoramic terraces over the gulf, the Castel dell'Ovo and the Vesuvius.",
@@ -558,7 +532,6 @@ const POI_DATA = [
     {
         id: "catacombegennaro", cat: "museum", coor: [40.86175, 14.24985],
         url: "https://www.catacombedinapoli.it/",
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Catacombe_di_San_Gennaro_-_panoramio.jpg/1280px-Catacombe_di_San_Gennaro_-_panoramio.jpg",
         nome: { en:"Catacombs of San Gennaro", it:"Catacombe di San Gennaro", fr:"Catacombes de San Gennaro", es:"Catacumbas de San Genaro" },
         desc: {
             en: "The largest and most important early Christian catacombs in Southern Italy, dating back to the 2nd century AD. Carved into the tuff of the Rione Sanit\u00E0 hill, they hold extraordinary frescoes, mosaics and tombs of bishops and martyrs. A guided tour lasting about 45 minutes reveals 2000 years of Neapolitan history underground.",
@@ -581,7 +554,6 @@ const POI_DATA = [
     {
         id: "piomonte", cat: "museum", coor: [40.85098, 14.25786],
         url: "https://www.piomontedellamisericordia.it/",
-        imgForce: "https://www.repstatic.it/content/localirep/img/rep-napoli/2024/05/11/100629280-fce13049-072e-42df-a1ba-b01e505c5ec7.jpg",
         nome: { en:"Pio Monte della Misericordia", it:"Pio Monte della Misericordia", fr:"Pio Monte della Misericordia", es:"Pio Monte della Misericordia" },
         desc: {
             en: "A hidden gem of Naples: a small Baroque church that houses one of the most important paintings of the 17th century \u2014 Caravaggio's 'Seven Acts of Mercy' (1607), painted for this very chapel. The dramatic chiaroscuro and emotional intensity of this single canvas are breathtaking. The upper gallery also contains works by Luca Giordano and Jusepe de Ribera.",
@@ -608,7 +580,6 @@ const POI_DATA = [
         url: "https://pompeiisites.org/",
         dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
         travelTip: { en:"🚉 From Napoli Centrale take the Circumvesuviana (direction Sorrento) to 'Pompei Scavi – Villa dei Misteri' — about 35 min, €2.80 each way.", it:"🚉 Da Napoli Centrale prendi la Circumvesuviana (dir. Sorrento) fino a 'Pompei Scavi – Villa dei Misteri' — circa 35 min, €2,80 a/r.", fr:"🚉 Depuis Napoli Centrale, prenez la Circumvésuvienne (dir. Sorrento) jusqu'à 'Pompei Scavi – Villa dei Misteri' — environ 35 min, 2,80 € l'aller.", es:"🚉 Desde Napoli Centrale toma la Circumvesuviana (dir. Sorrento) hasta 'Pompei Scavi – Villa dei Misteri' — unos 35 min, 2,80 € ida." },
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Pompeii_-_Osteria_della_Via_di_Mercurio_-_Landscape.jpg/1280px-Pompeii_-_Osteria_della_Via_di_Mercurio_-_Landscape.jpg",
         nome: { en:"Pompeii", it:"Pompei", fr:"Pomp\u00E9i", es:"Pompeya" },
         desc: {
             en: "The most famous archaeological site in the world: a Roman city frozen in time by the eruption of Mount Vesuvius in 79 AD. Walking through its streets, bakeries, temples and villas \u2014 with plaster casts of victims still in place \u2014 is an unforgettable experience. Allow at least 3 hours. Reachable by Circumvesuviana train from Napoli Centrale.",
@@ -636,7 +607,6 @@ const POI_DATA = [
         url: "https://ercolano.cultura.gov.it/",
         dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
         travelTip: { en:"🚉 From Napoli Centrale take the Circumvesuviana (direction Sorrento) to 'Ercolano Scavi' — about 20 min, €2.50 each way.", it:"🚉 Da Napoli Centrale prendi la Circumvesuviana (dir. Sorrento) fino a 'Ercolano Scavi' — circa 20 min, €2,50 a/r.", fr:"🚉 Depuis Napoli Centrale, prenez la Circumvésuvienne (dir. Sorrento) jusqu'à 'Ercolano Scavi' — environ 20 min, 2,50 € l'aller.", es:"🚉 Desde Napoli Centrale toma la Circumvesuviana (dir. Sorrento) hasta 'Ercolano Scavi' — unos 20 min, 2,50 € ida." },
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Ercolano_-_panoramio_%2868%29.jpg/1280px-Ercolano_-_panoramio_%2868%29.jpg",
         nome: { en:"Herculaneum", it:"Ercolano", fr:"Herculanum", es:"Herculano" },
         desc: {
             en: "Often overlooked in favour of Pompeii, Herculaneum was a wealthier Roman city and is far better preserved \u2014 wooden furniture, food, and even papyrus scrolls survived. Much smaller and less crowded, it can be explored in 2 hours. The site sits right in the modern town of Ercolano, just 20 minutes by train from Naples.",
@@ -661,11 +631,10 @@ const POI_DATA = [
     },
     {
         id: "capri", cat: "daytrip", coor: [40.55008, 14.22907], dirTo: [40.83820, 14.25479],
-        url: "https://www.traghetti-ischia.info/",
+        url: "https://www.traghetti-ischia.info/porti/capri",
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
         travelTip: { en:"⛴ From Molo Beverello: hydrofoil (~50 min, ~€20) or ferry (~80 min, ~€11). Book in advance in summer.", it:"⛴ Dal Molo Beverello: aliscafo (~50 min, ~€20) o traghetto (~80 min, ~€11). Prenota in anticipo in estate.", fr:"⛴ Depuis Molo Beverello : hydroglisseur (~50 min, ~20 €) ou ferry (~80 min, ~11 €). Réservez à l'avance en été.", es:"⛴ Desde Molo Beverello: aliscafo (~50 min, ~20 €) o ferry (~80 min, ~11 €). Reserve con antelación en verano." },
-        imgForce: "https://viaggioin.it/wp-content/uploads/2023/05/Capri.png",
         nome: { en:"Capri", it:"Capri", fr:"Capri", es:"Capri" },
         desc: {
             en: "The jewel of the Gulf of Naples: a glamorous island of dramatic cliffs, turquoise waters, the legendary Blue Grotto, the Gardens of Augustus and the ruins of Emperor Tiberius's Villa Jovis. Take the funicular up to Capri town for boutiques and views, or a bus to Anacapri for wilder scenery. Best visited on weekdays to avoid summer crowds.",
@@ -690,7 +659,6 @@ const POI_DATA = [
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
         travelTip: { en:"⛴ From Molo Beverello: ferry (~90 min, ~€14) or hydrofoil (~50 min, ~€20). Also reachable from Pozzuoli (closer, cheaper).", it:"⛴ Dal Molo Beverello: traghetto (~90 min, ~€14) o aliscafo (~50 min, ~€20). Raggiungibile anche da Pozzuoli (più vicino, più economico).", fr:"⛴ Depuis Molo Beverello : ferry (~90 min, ~14 €) ou hydroglisseur (~50 min, ~20 €). Aussi depuis Pozzuoli (plus proche, moins cher).", es:"⛴ Desde Molo Beverello: ferry (~90 min, ~14 €) o aliscafo (~50 min, ~20 €). También accesible desde Pozzuoli." },
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Ischia_panorama.jpg/1280px-Ischia_panorama.jpg",
         nome: { en:"Ischia", it:"Ischia", fr:"Ischia", es:"Ischia" },
         desc: {
             en: "The largest island in the Gulf of Naples, known for its volcanic thermal spas, sandy beaches and the towering Aragonese Castle rising from a rocky islet. Less touristy than Capri, Ischia is perfect for a relaxing day of hot springs (terme), sea and local cuisine. The island has several thermal parks open to the public.",
@@ -711,11 +679,10 @@ const POI_DATA = [
     },
     {
         id: "procida", cat: "daytrip", coor: [40.75817, 14.02820], dirTo: [40.83820, 14.25479],
-        url: "https://www.traghetti-ischia.info/",
+        url: "https://www.traghetti-ischia.info/porti/procida",
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
         travelTip: { en:"⛴ From Molo Beverello: ferry (~70 min, ~€13) or hydrofoil (~35 min, ~€20). The most affordable island getaway from Naples.", it:"⛴ Dal Molo Beverello: traghetto (~70 min, ~€13) o aliscafo (~35 min, ~€20). L'isola più accessibile da Napoli.", fr:"⛴ Depuis Molo Beverello : ferry (~70 min, ~13 €) ou hydroglisseur (~35 min, ~20 €). L'île la plus abordable au départ de Naples.", es:"⛴ Desde Molo Beverello: ferry (~70 min, ~13 €) o aliscafo (~35 min, ~20 €). La escapada isleña más asequible desde Nápoles." },
-        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Procida%2C_La_Corricella.jpg/1280px-Procida%2C_La_Corricella.jpg",
         nome: { en:"Procida", it:"Procida", fr:"Procida", es:"Procida" },
         desc: {
             en: "The smallest and most authentic island of the Gulf: a fishing village barely touched by mass tourism, with brightly coloured houses tumbling down to the sea at the iconic Marina Corricella. Italian Capital of Culture 2022. No cars in the old village. Procida is the antidote to crowded Capri \u2014 raw, beautiful and genuinely Neapolitan.",
@@ -817,42 +784,77 @@ const WIKI_PAGES = {
 };
 
 // ── FOTO DEI SEGNAPOSTO ──────────────────────────────────────────────────────
-// Miniature 96×96 in img/thumbs/<id>.jpg, da Wikimedia Commons. Le licenze CC BY
-// chiedono di citare autore e licenza: i crediti sono in fondo alla scheda Hotel.
+// Miniature 96×96 in img/thumbs/<id>.jpg e foto grande della scheda (photo, 960 px),
+// dalla stessa foto di Wikimedia Commons. Le licenze CC BY chiedono di citare autore e
+// licenza: i crediti sono in fondo alla scheda Hotel.
 // Un luogo senza voce qui mostra il disegno della sua categoria.
 const PHOTO_CREDITS = {
-    plebiscito: { author:"Ra Boe", license:"CC BY-SA 3.0 de", page:"https://commons.wikimedia.org/wiki/File:Napoli_2019_-Royal_Palace_-_San_Francesco_di_Paola-_by-RaBoe_074.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" },
-    castelovo: { author:"Paestum", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Castel_dell%27_Ovo.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    angioino: { author:"Little john", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Municip.jpg" },
-    galleria: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Inside_of_Galleria_Umberto_I_-_Naples_2013-05-16_14-11-46_1_DxO.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0" },
-    museo: { author:"Jeffmatt", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Natmuseumnaples.jpg" },
-    sansevero: { author:"Hohenloh", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Cappellaentrance.jpg" },
-    sangregorio: { author:"Armando Mancini", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Gregorio_Armeno.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0" },
-    sotterranea: { author:"Photo2023", license:"CC BY 4.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_Sotterranea_1.jpg", licenseUrl:"https://creativecommons.org/licenses/by/4.0" },
-    duomo: { author:"Marco Ober", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Naples_Cathedral_-_Duomo_di_Napoli,_Fa%C3%A7ade_(5315-Pan).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    santelmo: { author:"Wolfgang Moroder", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Castel_Sant_Elmo_Napoli_lato_ingresso.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0" },
-    beverello: { author:"Lance Mountain", license:"CC BY 2.0", page:"https://commons.wikimedia.org/wiki/File:Napoli-porto01.jpg", licenseUrl:"https://creativecommons.org/licenses/by/2.0" },
-    stazione: { author:"Mint0ri", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Napoli_Centrale_Station_-_Piazza_Garibaldi_Entrance_01.jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en" },
-    lungomare: { author:"vick1111", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Napoli13.jpg", licenseUrl:"http://creativecommons.org/licenses/by-sa/3.0/" },
-    teatrosancarlo: { author:"Diego Delso", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Teatro_de_San_Carlos,_N%C3%A1poles,_Italia,_2023-03-25,_DD_184-186_HDR.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    maradona: { author:"Evvemoscia", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Placca_del_Largo_Diego_Armando_Maradona,_Napoli.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    fontanelle: { author:"Dominik Matus", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Cimitero_delle_Fontanelle_-_DM_-_001.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    jago: { author:"August Dominus", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Chiesa_di_Sant%27Aspreno_ai_Crociferi.jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en" },
-    santachiara: { author:"José Luiz", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Tile_decorated_columns_-_Cloister_of_Santa_Chiara_-_Naples_-Italy_2015_(3).JPG", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    gesunuovo: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Facciata_della_chiesa_del_Ges%C3%B9_Nuovo_(Napoli)_-_BW_2013-05-16.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0" },
-    tunnelborbonico: { author:"Associazione Culturale Borbonica Sotterranea", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Galleria_borbonica_-_War_refuge_(Naples).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    capodimonte: { author:"IlSistemone", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:ReggiaCapodimonte.JPG", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0" },
-    madre: { author:"Amedeo Benestante", license:"CC BY 4.0", page:"https://commons.wikimedia.org/wiki/File:Museo_Madre,.jpg", licenseUrl:"https://creativecommons.org/licenses/by/4.0" },
-    sanmartino: { author:"Armando Mancini", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_-_Museo_e_Certosa_di_San_Martino5.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0" },
-    spagnolo: { author:"Silvio Gaudenti", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Palazzo_dello_Spagnuolo_(2).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0" },
-    monteechia: { author:"MentNFG", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Monte_Echia_25_001.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    catacombegennaro: { author:"Dominik Matus", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Catacombe_di_San_Gennaro_021.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    piomonte: { author:"Caravaggio", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Caravaggio_-_Sette_opere_di_Misericordia_(1607,_Naples).jpg" },
-    pompei: { author:"Commonists", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    ercolano: { author:"Diego Delso", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Antigua_ciudad_de_Herculano,_Italia,_2023-03-27,_DD_135-138_PAN.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    capri: { author:"Abxbay", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Faraglioni_in_Capri_15.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" },
-    ischia: { author:"Dudva", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Castello_Aragonese_(Ischia).jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en" },
-    procida: { author:"Ekrem Canli", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Corricella_2016,_Procida_(2).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0" }
+    plebiscito: { author:"Ra Boe", license:"CC BY-SA 3.0 de", page:"https://commons.wikimedia.org/wiki/File:Napoli_2019_-Royal_Palace_-_San_Francesco_di_Paola-_by-RaBoe_074.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Napoli_2019_-Royal_Palace_-_San_Francesco_di_Paola-_by-RaBoe_074.jpg/960px-Napoli_2019_-Royal_Palace_-_San_Francesco_di_Paola-_by-RaBoe_074.jpg" },
+    castelovo: { author:"Paestum", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Castel_dell%27_Ovo.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Castel_dell%27_Ovo.jpg/960px-Castel_dell%27_Ovo.jpg" },
+    angioino: { author:"Little john", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Municip.jpg",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/1/14/Municip.jpg" },
+    galleria: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Inside_of_Galleria_Umberto_I_-_Naples_2013-05-16_14-11-46_1_DxO.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Inside_of_Galleria_Umberto_I_-_Naples_2013-05-16_14-11-46_1_DxO.jpg/960px-Inside_of_Galleria_Umberto_I_-_Naples_2013-05-16_14-11-46_1_DxO.jpg" },
+    museo: { author:"Jeffmatt", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Natmuseumnaples.jpg",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/9/91/Natmuseumnaples.jpg" },
+    sansevero: { author:"David Sivyer", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Cristo_Velato_Volto.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/3/38/Cristo_Velato_Volto.jpg" },
+    sangregorio: { author:"Armando Mancini", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Gregorio_Armeno.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Chiesa_di_San_Gregorio_Armeno.jpg/960px-Chiesa_di_San_Gregorio_Armeno.jpg" },
+    sotterranea: { author:"Photo2023", license:"CC BY 4.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_Sotterranea_1.jpg", licenseUrl:"https://creativecommons.org/licenses/by/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Napoli_Sotterranea_1.jpg/960px-Napoli_Sotterranea_1.jpg" },
+    duomo: { author:"Marco Ober", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Naples_Cathedral_-_Duomo_di_Napoli,_Fa%C3%A7ade_(5315-Pan).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Naples_Cathedral_-_Duomo_di_Napoli%2C_Fa%C3%A7ade_%285315-Pan%29.jpg/960px-Naples_Cathedral_-_Duomo_di_Napoli%2C_Fa%C3%A7ade_%285315-Pan%29.jpg" },
+    santelmo: { author:"Wolfgang Moroder", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Castel_Sant_Elmo_Napoli_lato_ingresso.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Castel_Sant_Elmo_Napoli_lato_ingresso.jpg/960px-Castel_Sant_Elmo_Napoli_lato_ingresso.jpg" },
+    beverello: { author:"Mister No", license:"CC BY 3.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_Beverello_-_panoramio_(1).jpg", licenseUrl:"https://creativecommons.org/licenses/by/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Napoli_Beverello_-_panoramio_%281%29.jpg/960px-Napoli_Beverello_-_panoramio_%281%29.jpg" },
+    stazione: { author:"Mint0ri", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Napoli_Centrale_Station_-_Piazza_Garibaldi_Entrance_01.jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Napoli_Centrale_Station_-_Piazza_Garibaldi_Entrance_01.jpg/960px-Napoli_Centrale_Station_-_Piazza_Garibaldi_Entrance_01.jpg" },
+    lungomare: { author:"vick1111", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Napoli13.jpg", licenseUrl:"http://creativecommons.org/licenses/by-sa/3.0/",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Napoli13.jpg/960px-Napoli13.jpg" },
+    teatrosancarlo: { author:"Diego Delso", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Teatro_de_San_Carlos,_N%C3%A1poles,_Italia,_2023-03-25,_DD_184-186_HDR.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Teatro_de_San_Carlos%2C_N%C3%A1poles%2C_Italia%2C_2023-03-25%2C_DD_184-186_HDR.jpg/960px-Teatro_de_San_Carlos%2C_N%C3%A1poles%2C_Italia%2C_2023-03-25%2C_DD_184-186_HDR.jpg" },
+    maradona: { author:"Evvemoscia", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Placca_del_Largo_Diego_Armando_Maradona,_Napoli.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Placca_del_Largo_Diego_Armando_Maradona%2C_Napoli.jpg/960px-Placca_del_Largo_Diego_Armando_Maradona%2C_Napoli.jpg" },
+    fontanelle: { author:"Dominik Matus", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Cimitero_delle_Fontanelle_-_DM_-_012.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Cimitero_delle_Fontanelle_-_DM_-_012.jpg/960px-Cimitero_delle_Fontanelle_-_DM_-_012.jpg" },
+    jago: { author:"August Dominus", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Chiesa_di_Sant%27Aspreno_ai_Crociferi.jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Chiesa_di_Sant%27Aspreno_ai_Crociferi.jpg/960px-Chiesa_di_Sant%27Aspreno_ai_Crociferi.jpg" },
+    santachiara: { author:"José Luiz", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Tile_decorated_columns_-_Cloister_of_Santa_Chiara_-_Naples_-Italy_2015_(3).JPG", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Tile_decorated_columns_-_Cloister_of_Santa_Chiara_-_Naples_-Italy_2015_%283%29.JPG/960px-Tile_decorated_columns_-_Cloister_of_Santa_Chiara_-_Naples_-Italy_2015_%283%29.JPG" },
+    gesunuovo: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Facciata_della_chiesa_del_Ges%C3%B9_Nuovo_(Napoli)_-_BW_2013-05-16.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Facciata_della_chiesa_del_Ges%C3%B9_Nuovo_%28Napoli%29_-_BW_2013-05-16.jpg/960px-Facciata_della_chiesa_del_Ges%C3%B9_Nuovo_%28Napoli%29_-_BW_2013-05-16.jpg" },
+    tunnelborbonico: { author:"Associazione Culturale Borbonica Sotterranea", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Galleria_borbonica_-_War_refuge_(Naples).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Galleria_borbonica_-_War_refuge_%28Naples%29.jpg/960px-Galleria_borbonica_-_War_refuge_%28Naples%29.jpg" },
+    capodimonte: { author:"IlSistemone", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:ReggiaCapodimonte.JPG", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/ReggiaCapodimonte.JPG/960px-ReggiaCapodimonte.JPG" },
+    madre: { author:"Amedeo Benestante", license:"CC BY 4.0", page:"https://commons.wikimedia.org/wiki/File:Museo_Madre,.jpg", licenseUrl:"https://creativecommons.org/licenses/by/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Museo_Madre%2C.jpg/960px-Museo_Madre%2C.jpg" },
+    sanmartino: { author:"Armando Mancini", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_-_Museo_e_Certosa_di_San_Martino5.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Napoli_-_Museo_e_Certosa_di_San_Martino5.jpg/960px-Napoli_-_Museo_e_Certosa_di_San_Martino5.jpg" },
+    spagnolo: { author:"Silvio Gaudenti", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Palazzo_dello_Spagnuolo_(2).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Palazzo_dello_Spagnuolo_%282%29.jpg/960px-Palazzo_dello_Spagnuolo_%282%29.jpg" },
+    monteechia: { author:"MentNFG", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Monte_Echia_25_001.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Monte_Echia_25_001.jpg/960px-Monte_Echia_25_001.jpg" },
+    catacombegennaro: { author:"Dominik Matus", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Catacombe_di_San_Gennaro_021.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Catacombe_di_San_Gennaro_021.jpg/960px-Catacombe_di_San_Gennaro_021.jpg" },
+    piomonte: { author:"Caravaggio", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:Caravaggio_-_Sette_opere_di_Misericordia_(1607,_Naples).jpg",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Caravaggio_-_Sette_opere_di_Misericordia_%281607%2C_Naples%29.jpg/960px-Caravaggio_-_Sette_opere_di_Misericordia_%281607%2C_Naples%29.jpg" },
+    pompei: { author:"Commonists", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Forum_%28Pompeii%29_and_the_Vesuvio.jpg/960px-Forum_%28Pompeii%29_and_the_Vesuvio.jpg" },
+    ercolano: { author:"Diego Delso", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Antigua_ciudad_de_Herculano,_Italia,_2023-03-27,_DD_135-138_PAN.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Antigua_ciudad_de_Herculano%2C_Italia%2C_2023-03-27%2C_DD_135-138_PAN.jpg/960px-Antigua_ciudad_de_Herculano%2C_Italia%2C_2023-03-27%2C_DD_135-138_PAN.jpg" },
+    capri: { author:"Abxbay", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Faraglioni_in_Capri_15.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Faraglioni_in_Capri_15.jpg/960px-Faraglioni_in_Capri_15.jpg" },
+    ischia: { author:"Dudva", license:"CC0", page:"https://commons.wikimedia.org/wiki/File:Castello_Aragonese_(Ischia).jpg", licenseUrl:"http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Castello_Aragonese_%28Ischia%29.jpg/960px-Castello_Aragonese_%28Ischia%29.jpg" },
+    procida: { author:"Ekrem Canli", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Corricella_2016,_Procida_(2).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Corricella_2016%2C_Procida_%282%29.jpg/960px-Corricella_2016%2C_Procida_%282%29.jpg" },
+    acqua: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_BW_2013-05-16_11-51-52_DxO.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Napoli_BW_2013-05-16_11-51-52_DxO.jpg/960px-Napoli_BW_2013-05-16_11-51-52_DxO.jpg" }
 };
 
 // icon: disegno 24\u00D724 a tratto, usato quando un luogo non ha la foto

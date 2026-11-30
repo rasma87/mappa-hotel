@@ -76,12 +76,17 @@ try {
         exitCode = 2;
     } else {
         const app = await evalJs(`(async () => {
-            const photos = [...document.querySelectorAll('.custom-marker.photo')];
-            const sizes = await Promise.all(photos.map(m => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = m.style.backgroundImage.slice(5, -2); })));
-            const out = { pois: POI_DATA.length, markers: document.querySelectorAll('.custom-marker').length,
+            const photos = POI_DATA.filter(p => PHOTO_CREDITS[p.id]).map(p => 'img/thumbs/' + p.id + '.jpg');
+            const sizes = await Promise.all(photos.map(src => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(0); i.src = src; })));
+            // Allo zoom iniziale i luoghi vicini sono raggruppati; da zoom 16 devono vedersi tutti
+            const inView = () => [...document.querySelectorAll('.custom-marker')].length;
+            const clusters = document.querySelectorAll('.custom-marker.cluster').length;
+            const clustered = [...document.querySelectorAll('.custom-marker.cluster')].reduce((n, c) => n + Number(c.textContent), 0);
+            const out = { pois: POI_DATA.length, markers: poiLayer.getLayers().length, clusters, clustered, startMarkers: inView(),
                 photos: photos.length, credits: Object.keys(PHOTO_CREDITS).length, photosLoaded: sizes.filter(w => w > 0).length,
-                details: 0, langs: 0, transitLines: 0, creditItems: 0, placesItems: 0 };
-            for (const poi of POI_DATA) { openDetail(poi); if (document.getElementById('detail-name').textContent) out.details++; }
+                details: 0, freePhotos: 0, langs: 0, transitLines: 0, creditItems: 0, placesItems: 0 };
+            for (const poi of POI_DATA) { openDetail(poi); if (document.getElementById('detail-name').textContent) out.details++;
+                if (document.getElementById('detail-img').src.startsWith('https://upload.wikimedia.org/')) out.freePhotos++; }
             closeDetail();
             for (const lang of ['en', 'fr', 'es', 'it']) { setLang(lang); if (document.getElementById('f-all').textContent === T[lang].all) out.langs++; }
             mobileTab('places'); out.placesItems = document.querySelectorAll('#mobile-panel-inner .poi-thumb').length;
@@ -91,8 +96,14 @@ try {
             return out;
         })()`);
         check(app.markers === app.pois, "segnaposto sulla mappa", app.markers + " su " + app.pois + " luoghi");
+        check(app.clusters > 0 && app.clustered > 0, "luoghi vicini raggruppati", app.clusters + " cerchi con " + app.clustered + " luoghi, " + (app.startMarkers - app.clusters) + " foto singole");
+        const unclustered = await evalJs(`(async () => { map.setView([40.849, 14.254], 16, { animate:false }); await new Promise(r => setTimeout(r, 800));
+            return { clusters: document.querySelectorAll('.custom-marker.cluster').length, sansevero: !!poiLayer.getVisibleParent(poiMarkers.sansevero) && poiLayer.getVisibleParent(poiMarkers.sansevero) === poiMarkers.sansevero }; })()`);
+        check(unclustered.clusters === 0 && unclustered.sansevero, "da vicino i luoghi sono separati", unclustered.clusters + " cerchi a zoom 16");
+        await evalJs("void map.setView(HOTEL.coor, 14, { animate:false })");
         check(app.photos === app.credits && app.photosLoaded === app.photos, "foto dei segnaposto caricate", app.photosLoaded + " su " + app.credits);
         check(app.details === app.pois, "schede dei luoghi", app.details + " su " + app.pois);
+        check(app.freePhotos === app.pois, "foto grandi delle schede da Wikimedia Commons", app.freePhotos + " su " + app.pois);
         check(app.langs === 4, "cambio lingua", app.langs + " su 4");
         check(app.placesItems === app.pois, "lista Luoghi su telefono", app.placesItems + " voci");
         check(app.transitLines > 0, "pannello Trasporti", app.transitLines + " linee");
@@ -106,7 +117,7 @@ try {
         check(desk.list === desk.pois, "lista Luoghi su computer", desk.list + " voci");
 
         await open(BASE + "soul-art-hotel-guide.html", 1280, 800, false);
-        const single = await evalJs("({ inline: typeof THUMBS_INLINE !== 'undefined', markers: document.querySelectorAll('.custom-marker').length, pois: POI_DATA.length })");
+        const single = await evalJs("({ inline: typeof THUMBS_INLINE !== 'undefined', markers: poiLayer.getLayers().length, pois: POI_DATA.length })");
         check(single.inline && single.markers === single.pois, "file unico soul-art-hotel-guide.html", single.markers + " segnaposto");
 
         check(errors.length === 0, "nessun errore JavaScript", errors.slice(0, 3).join(" | "));

@@ -102,9 +102,10 @@ function mobilePoi(id) {
     if (!poi) return;
     // Il pannello mezza-altezza copre la parte bassa della mappa:
     // sposta il centro così il POI cade nella metà visibile in alto
-    const zoom = map.getZoom();
+    // Almeno lo zoom in cui i luoghi non sono raggruppati, così il segnaposto si vede
+    const zoom = Math.max(map.getZoom(), POI_CLUSTER_OFF_ZOOM);
     const pt = map.project(poi.coor, zoom).add([0, map.getSize().y * 0.25]);
-    map.panTo(map.unproject(pt, zoom), { animate: true });
+    map.setView(map.unproject(pt, zoom), zoom, { animate: true });
 }
 
 
@@ -195,13 +196,34 @@ POI_DATA.slice()
     .sort((a, b) => map.distance(HOTEL.coor, a.coor) - map.distance(HOTEL.coor, b.coor))
     .forEach((poi, i) => { introRank[poi.id] = Math.min(i, 30); });
 
+// Luoghi vicini che si sovrapporrebbero diventano un cerchio con il numero; toccandolo la
+// mappa si avvicina. Da zoom 16 (quello delle schede) si vedono sempre tutti separati.
+// Se il plugin non si carica, i segnaposto restano tutti visibili come prima.
+const POI_CLUSTER_OFF_ZOOM = 16;
+const poiLayer = L.markerClusterGroup ? L.markerClusterGroup({
+    maxClusterRadius: 64,
+    disableClusteringAtZoom: POI_CLUSTER_OFF_ZOOM,
+    showCoverageOnHover: false,
+    spiderfyOnMaxZoom: false,
+    iconCreateFunction: cluster => {
+        const children = cluster.getAllChildMarkers();
+        const rank = Math.min(...children.map(m => introRank[m.options.poiId] || 0));
+        return L.divIcon({
+            html: '<div class="custom-marker cluster" style="--i:' + rank + '">' + children.length + '</div>',
+            className:"", iconSize:[44,44], iconAnchor:[22,22]
+        });
+    }
+}) : L.layerGroup();
+map.addLayer(poiLayer);
+
 POI_DATA.forEach((poi, index) => {
     const size = PHOTO_CREDITS[poi.id] ? 40 : 32;
     const icon = L.divIcon({
         html: poiBadgeHtml(poi, "custom-marker", ";--i:" + introRank[poi.id]),
         className:"", iconSize:[size,size], iconAnchor:[size / 2, size / 2], popupAnchor:[0, -(size / 2 + 2)]
     });
-    const marker = L.marker(poi.coor, { icon }).addTo(map);
+    const marker = L.marker(poi.coor, { icon, poiId: poi.id });
+    poiLayer.addLayer(marker);
     marker.on("click", () => { map.setView(poi.coor, 16, {animate:true}); openDetail(poi); });
     poiMarkers[poi.id] = marker;
 
@@ -234,6 +256,9 @@ function loadImage(poi) {
     const oldPh = wrap.querySelector("#detail-img-placeholder");
     if (oldPh) oldPh.remove();
 
+    // Foto libera della scheda (stessa della miniatura, crediti in PHOTO_CREDITS)
+    const credit = PHOTO_CREDITS[poi.id];
+    if (credit && credit.photo) { applyImg(imgEl, credit.photo, wrap, poi, seq); return; }
     // imgForce: URL esplicita che bypassa Wikipedia (solo per immagini custom)
     if (poi.imgForce) { applyImg(imgEl, poi.imgForce, wrap, poi, seq); return; }
 
