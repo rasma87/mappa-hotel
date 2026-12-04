@@ -1,6 +1,6 @@
 // ── Soul Art Hotel – Service Worker ──────────────────────────────────────────
 // Incrementa CACHE_VERSION per forzare l'aggiornamento su tutti i client
-const CACHE_VERSION = 44;
+const CACHE_VERSION = 45;
 const CACHE = 'soulart-v' + CACHE_VERSION;
 
 // App shell: caricata al primo avvio e sempre servita dalla cache
@@ -14,6 +14,9 @@ const APP_SHELL = [
     './js/data-transit.js',
     './js/app.js',
     './img/logo-hotel.png',
+    './fonts/heros-web-regular.woff2',
+    './fonts/heros-web-bold.woff2',
+    './fonts/heros-web-italic.woff2',
     'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
     'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
     'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css',

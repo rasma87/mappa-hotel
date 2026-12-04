@@ -1,5 +1,9 @@
 
-        :root { --gold:#C9A84C; --gold-light:#E8D5A3; --dark:#1A1A1A; --charcoal:#2D2D2D; --cream:#F9F5EE; --white:#FFFFFF; --text-muted:#888; --panel-w:360px; --font:var(--font); }
+        :root { --gold:#C9A84C; --gold-light:#E8D5A3; --dark:#1A1A1A; --charcoal:#2D2D2D; --cream:#F9F5EE; --white:#FFFFFF; --text-muted:#888; --panel-w:360px; --font:"Helvetica Neue","Heros Web",Helvetica,Arial,sans-serif; }
+        /* Heros Web: gemello libero di Helvetica, scaricato solo dove Helvetica Neue non c'è (Android, Windows) */
+        @font-face { font-family:"Heros Web"; src:url("../fonts/heros-web-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+        @font-face { font-family:"Heros Web"; src:url("../fonts/heros-web-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
+        @font-face { font-family:"Heros Web"; src:url("../fonts/heros-web-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
         * { margin:0; padding:0; box-sizing:border-box; }
         /* Un solo carattere per tutto: anche tasti, campi e mappa, che altrimenti usano quello di sistema */
         button, input, select, textarea, .leaflet-container { font-family:var(--font); }

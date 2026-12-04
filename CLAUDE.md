@@ -17,12 +17,13 @@ tools/
 └── smoke-test.mjs         — prova automatica in Chrome headless (node tools/smoke-test.mjs)
 css/
 └── style.css
+fonts/                     — Heros Web (gemello libero di Helvetica) + licenza
 img/
 ├── logo-hotel.png
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 44)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 45)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -68,7 +69,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 44;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 45;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -155,7 +156,9 @@ Per la foto del segnaposto: creare `img/thumbs/<id>.jpg` e aggiungere la voce in
 
 ## Carattere
 
-Tutta la guida usa Helvetica Neue: la variabile `--font` in `:root` (`css/style.css`), da usare sempre con `var(--font)`, anche negli stili scritti in `app.js`. Su iPhone e Mac c'è; su Android e Windows non esiste e il browser usa Helvetica o Arial al suo posto (Helvetica Neue è a pagamento e non si può incorporare).
+Tutta la guida usa Helvetica Neue: la variabile `--font` in `:root` (`css/style.css`), da usare sempre con `var(--font)`, anche negli stili scritti in `app.js`. Attenzione a non sostituire anche la definizione di `--font` con `var(--font)`: sarebbe circolare e tutta la guida passerebbe al carattere di base del browser (la prova automatica lo controlla).
+- Su iPhone e Mac c'è Helvetica Neue. Su Android e Windows non esiste (è a pagamento, non si può incorporare): lì si usa **Heros Web**, gemello libero di Helvetica (TeX Gyre Heros, licenza GUST/LPPL) in `fonts/` (normale, grassetto, corsivo; solo lettere latine, ~22 KB ciascuno). Il browser lo scarica solo se Helvetica Neue manca.
+- I file sono nella cache del SW; `build.py` li incorpora nel file unico.
 
 ---
 

@@ -18,7 +18,13 @@ def read(path):
 
 
 html = read("index.html")
-html = html.replace('<link rel="stylesheet" href="css/style.css" />', "<style>" + read("css/style.css") + "</style>")
+css = read("css/style.css")
+# Il file singolo non ha la cartella fonts/: il carattere Heros Web va incorporato
+for font in sorted((ROOT / "fonts").glob("*.woff2")):
+    css = css.replace('url("../fonts/' + font.name + '")', 'url("data:font/woff2;base64,' + base64.b64encode(font.read_bytes()).decode() + '")')
+if "../fonts/" in css:
+    raise SystemExit("ERRORE: un carattere in css/style.css non è stato incorporato")
+html = html.replace('<link rel="stylesheet" href="css/style.css" />', "<style>" + css + "</style>")
 logo = base64.b64encode((ROOT / "img/logo-hotel.png").read_bytes()).decode()
 html = html.replace('src="img/logo-hotel.png"', 'src="data:image/png;base64,' + logo + '"')
 for path in JS_FILES[:-1]:

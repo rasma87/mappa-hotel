@@ -108,6 +108,10 @@ try {
         check(app.placesItems === app.pois, "lista Luoghi su telefono", app.placesItems + " voci");
         check(app.transitLines > 0, "pannello Trasporti", app.transitLines + " linee");
         check(app.creditItems === app.credits, "crediti foto nella scheda Hotel", app.creditItems + " voci");
+        // Carattere: su Linux Helvetica Neue non c'è, quindi deve arrivare Heros Web
+        const font = await evalJs(`(async () => { await document.fonts.ready; const f = getComputedStyle(document.body).fontFamily;
+            return { family: f, heros: document.fonts.check('16px "Heros Web"') && [...document.fonts].some(x => x.family.includes('Heros Web') && x.status === 'loaded') }; })()`);
+        check(font.family.includes("Helvetica Neue") && font.heros, "carattere della guida", font.family);
         const { data } = await send("Page.captureScreenshot", { format: "png" }, page);
         const shot = join(tmpdir(), "guida-telefono.png");
         writeFileSync(shot, Buffer.from(data, "base64"));
