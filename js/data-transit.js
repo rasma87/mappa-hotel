@@ -88,6 +88,7 @@ const TRANSIT_STATIONS = [
     { type:"M1", label:"Municipio",        coor:[40.84004125694725, 14.251943542198333] },
     { type:"M1", label:"Università",       coor:[40.84408180152788, 14.255692881860183] },
     { type:"M1", label:"Garibaldi",        coor:[40.852036632302095, 14.269559203465954] },
+    { type:"M1", label:"Centro Direzionale", coor:[40.85815268045102, 14.281901929739613] },
     // Metro L2
     { type:"M2", label:"Pozzuoli",         coor:[40.82774136464286, 14.126538520810362] },
     { type:"M2", label:"Bagnoli",          coor:[40.819529471087044, 14.16664353000944] },
