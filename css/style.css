@@ -356,6 +356,9 @@
             #weather-chip { top:calc(env(safe-area-inset-top, 0px) + var(--bar-h) / 2); right:auto; left:8px; transform:translateY(-50%); z-index:910; background:transparent; border:none; padding:6px; backdrop-filter:none; }
             #mobile-lang { top:calc(env(safe-area-inset-top, 0px) + var(--bar-h) / 2); right:8px; transform:translateY(-50%); z-index:910; gap:3px; }
             #mobile-lang .lang-btn { padding:4px 6px; backdrop-filter:none; background:transparent; border-color:#555; }
+            /* Zoom e "i" spariscono quando un pannello o una scheda copre la parte bassa della mappa */
+            .leaflet-bottom { transition:opacity 0.2s; }
+            body:has(#mobile-panel.open) .leaflet-bottom, body:has(#detail-card.open) .leaflet-bottom { opacity:0; visibility:hidden; pointer-events:none; }
             /* Lingue a menu: si vede solo la lingua attiva, toccandola compaiono le altre */
             #mobile-lang.menu { flex-direction:column; transform:none; top:calc(env(safe-area-inset-top, 0px) + (var(--bar-h) - 24px) / 2); }
             #mobile-lang.menu .lang-btn:not(.active) { display:none; background:rgba(26,26,26,0.94); }

@@ -23,7 +23,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 49)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 50)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -69,7 +69,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 49;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 50;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -173,7 +173,8 @@ Tutta la guida usa Helvetica Neue: la variabile `--font` in `:root` (`css/style.
 
 ## Crediti della mappa
 
-Nessuna scritta fissa in basso (niente "Leaflet"): la citazione © OpenStreetMap, obbligatoria per la licenza dei dati, compare toccando la piccola "i" sotto i tasti dello zoom (`L.Control.MapCredit` in `app.js`). Non toglierla del tutto.
+Nessuna scritta fissa in basso (niente "Leaflet"): la citazione © OpenStreetMap, obbligatoria per la licenza dei dati, compare toccando la piccola "i" sopra i tasti dello zoom (`L.Control.MapCredit` in `app.js`). Non toglierla del tutto.
+Su telefono zoom e "i" si nascondono mentre è aperto un pannello (Hotel, Luoghi, Trasporti) o la scheda di un luogo (CSS `body:has(...) .leaflet-bottom`).
 
 ---
 
