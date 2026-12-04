@@ -22,7 +22,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 42)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 43)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -68,7 +68,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 42;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 43;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -150,6 +150,12 @@ Per la foto del segnaposto: creare `img/thumbs/<id>.jpg` e aggiungere la voce in
 - **Gite (daytrip)**: dal hotel a `poi.dirTo`
   - Pompei, Ercolano → Napoli Centrale `[40.85314, 14.26879]`
   - Capri, Ischia, Procida → Molo Beverello `[40.83820, 14.25479]`
+
+---
+
+## Crediti della mappa
+
+Nessuna scritta fissa in basso (niente "Leaflet"): la citazione © OpenStreetMap, obbligatoria per la licenza dei dati, compare toccando la piccola "i" sotto i tasti dello zoom (`L.Control.MapCredit` in `app.js`). Non toglierla del tutto.
 
 ---
 

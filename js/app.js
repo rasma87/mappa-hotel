@@ -115,11 +115,22 @@ let currentLang = "it";
 let currentOpenPoi = null;
 
 // ── MAP ───────────────────────────────────────────────────────────────────────
-const map = L.map("map", { zoomControl:false }).setView(HOTEL.coor, 14);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution:'\u00A9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', maxZoom:19
-}).addTo(map);
+const map = L.map("map", { zoomControl:false, attributionControl:false }).setView(HOTEL.coor, 14);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19 }).addTo(map);
 L.control.zoom({ position:"bottomright" }).addTo(map);
+// Niente scritte fisse in basso: la citazione di OpenStreetMap, obbligatoria per la licenza
+// dei dati, compare toccando la "i". OSM accetta questa forma su schermi piccoli.
+L.Control.MapCredit = L.Control.extend({
+    onAdd() {
+        const box = L.DomUtil.create("div", "map-credit");
+        box.innerHTML = '<span class="map-credit-text">\u00A9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>' +
+            '<button type="button" class="map-credit-btn" aria-label="Map data credits">i</button>';
+        L.DomEvent.disableClickPropagation(box);
+        box.querySelector("button").addEventListener("click", () => box.classList.toggle("open"));
+        return box;
+    }
+});
+new L.Control.MapCredit({ position:"bottomright" }).addTo(map);
 
 const hotelIcon = L.divIcon({
     html:'<div class="hotel-marker-wrap"><img src="img/logo-hotel.png" alt="SA"></div>',

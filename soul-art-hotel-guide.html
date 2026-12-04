@@ -146,6 +146,11 @@
         .custom-marker svg { width:17px; height:17px; fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
         /* Le foto sotto i 40px non si riconoscono; il pallino in basso porta il colore della categoria */
         .custom-marker.photo { position:relative; width:40px; height:40px; background-color:#D9D6CF; background-size:cover; background-position:center; }
+        .map-credit { display:flex; align-items:center; gap:6px; font:400 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif; }
+        .map-credit-btn { width:22px; height:22px; border-radius:50%; border:none; background:rgba(255,255,255,0.85); color:#555; font:italic 400 13px/22px Georgia,serif; padding:0; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.25); }
+        .map-credit-text { display:none; background:rgba(255,255,255,0.9); padding:5px 8px; border-radius:11px; color:#555; }
+        .map-credit-text a { color:#555; }
+        .map-credit.open .map-credit-text { display:inline; }
         .custom-marker.cluster { width:44px; height:44px; background:#2E2E2E; color:#FFFFFF; font:400 16px/1 "Helvetica Neue",Helvetica,Arial,sans-serif; box-shadow:0 0 0 5px rgba(46,46,46,0.22), 0 3px 12px rgba(0,0,0,0.3); }
         .custom-marker.photo i { position:absolute; right:-4px; bottom:-4px; width:13px; height:13px; border-radius:50%; background:var(--c); border:2px solid #FFFFFF; }
         .hotel-marker-wrap { width:44px; height:44px; border-radius:50%; border:3px solid var(--gold); overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.4); }
@@ -1912,11 +1917,22 @@ let currentLang = "it";
 let currentOpenPoi = null;
 
 // ── MAP ───────────────────────────────────────────────────────────────────────
-const map = L.map("map", { zoomControl:false }).setView(HOTEL.coor, 14);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution:'\u00A9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', maxZoom:19
-}).addTo(map);
+const map = L.map("map", { zoomControl:false, attributionControl:false }).setView(HOTEL.coor, 14);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19 }).addTo(map);
 L.control.zoom({ position:"bottomright" }).addTo(map);
+// Niente scritte fisse in basso: la citazione di OpenStreetMap, obbligatoria per la licenza
+// dei dati, compare toccando la "i". OSM accetta questa forma su schermi piccoli.
+L.Control.MapCredit = L.Control.extend({
+    onAdd() {
+        const box = L.DomUtil.create("div", "map-credit");
+        box.innerHTML = '<span class="map-credit-text">\u00A9 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>' +
+            '<button type="button" class="map-credit-btn" aria-label="Map data credits">i</button>';
+        L.DomEvent.disableClickPropagation(box);
+        box.querySelector("button").addEventListener("click", () => box.classList.toggle("open"));
+        return box;
+    }
+});
+new L.Control.MapCredit({ position:"bottomright" }).addTo(map);
 
 const hotelIcon = L.divIcon({
     html:'<div class="hotel-marker-wrap"><img src="img/logo-hotel.png" alt="SA"></div>',
