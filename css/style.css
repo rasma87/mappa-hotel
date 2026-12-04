@@ -356,9 +356,7 @@
             #weather-chip { top:calc(env(safe-area-inset-top, 0px) + var(--bar-h) / 2); right:auto; left:8px; transform:translateY(-50%); z-index:910; background:transparent; border:none; padding:6px; backdrop-filter:none; }
             #mobile-lang { top:calc(env(safe-area-inset-top, 0px) + var(--bar-h) / 2); right:8px; transform:translateY(-50%); z-index:910; gap:3px; }
             #mobile-lang .lang-btn { padding:4px 6px; backdrop-filter:none; background:transparent; border-color:#555; }
-            /* Con i 4 tasti lo spazio è poco: nome più piccolo, centrato tra meteo e lingue */
-            #mobile-header:has(+ #mobile-lang:not(.menu)) > div { font-size:0.7rem; letter-spacing:1.8px; margin-left:-34px; }
-            /* Variante a menu: si vede solo la lingua attiva, toccandola compaiono le altre */
+            /* Lingue a menu: si vede solo la lingua attiva, toccandola compaiono le altre */
             #mobile-lang.menu { flex-direction:column; transform:none; top:calc(env(safe-area-inset-top, 0px) + (var(--bar-h) - 24px) / 2); }
             #mobile-lang.menu .lang-btn:not(.active) { display:none; background:rgba(26,26,26,0.94); }
             #mobile-lang.menu.open .lang-btn:not(.active) { display:block; }

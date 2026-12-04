@@ -542,6 +542,11 @@ document.querySelectorAll(".lang-btn").forEach(btn => {
         setLang(btn.dataset.lang);
     });
 });
+// Il menu delle lingue si chiude toccando altrove
+document.addEventListener("click", e => {
+    const menu = document.querySelector("#mobile-lang.open");
+    if (menu && !menu.contains(e.target)) menu.classList.remove("open");
+});
 
 // Close card
 function closeDetail() {
