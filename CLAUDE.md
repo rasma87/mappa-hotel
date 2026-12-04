@@ -23,7 +23,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 47)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 48)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -69,7 +69,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 47;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 48;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -139,7 +139,7 @@ Per la foto del segnaposto: creare `img/thumbs/<id>.jpg` e aggiungere la voce in
 
 ### Raggruppamento dei segnaposto
 
-- I luoghi vicini che si sovrapporrebbero diventano un cerchio bianco con bordo nero e il numero nero (i colori della guida sono bianco e nero) (plugin Leaflet.markercluster 1.5.3 da unpkg, in `index.html` e nella cache del SW). Toccandolo la mappa si avvicina.
+- I luoghi vicini che si sovrapporrebbero diventano un cerchio bianco senza bordo, con alone grigio e numero nero (i colori della guida sono bianco e nero) (plugin Leaflet.markercluster 1.5.3 da unpkg, in `index.html` e nella cache del SW). Toccandolo la mappa si avvicina.
 - Da zoom 16 (`POI_CLUSTER_OFF_ZOOM` in `app.js`) i luoghi sono sempre separati; aprire una scheda o toccare un luogo nella lista porta almeno a quello zoom.
 - I segnaposto stanno in `poiLayer`, non direttamente sulla mappa.
 
