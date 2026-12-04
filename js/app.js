@@ -78,14 +78,14 @@ function renderMobilePlaces() {
     const filterBar = '<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 12px;position:sticky;top:20px;background:var(--pb);z-index:1;border-bottom:1px solid var(--pb2);margin-bottom:4px">' +
         cats.map((cat, i) => {
             const active = mobileCatFilter === cat;
-            return '<button onclick="setMobileFilter(\'' + cat + '\')" style="touch-action:manipulation;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:0.62rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:1px solid ' + (active ? 'var(--gold)' : '#C8BFA8') + ';background:' + (active ? 'var(--gold)' : 'transparent') + ';color:' + (active ? 'white' : 'var(--text-muted)') + ';padding:5px 10px;border-radius:20px;cursor:pointer">' + labels[i] + '</button>';
+            return '<button onclick="setMobileFilter(\'' + cat + '\')" style="touch-action:manipulation;font-family:var(--font);font-size:0.62rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:1px solid ' + (active ? 'var(--gold)' : '#C8BFA8') + ';background:' + (active ? 'var(--gold)' : 'transparent') + ';color:' + (active ? 'white' : 'var(--text-muted)') + ';padding:5px 10px;border-radius:20px;cursor:pointer">' + labels[i] + '</button>';
         }).join('') + '</div>';
 
     const pois = mobileCatFilter === 'all' ? POI_DATA : POI_DATA.filter(p => p.cat === mobileCatFilter);
     const list = pois.map(poi => {
         return '<div onclick="mobilePoi(\'' + poi.id + '\')" style="padding:10px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer">' +
             poiBadgeHtml(poi, "poi-thumb") +
-            '<div><div style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:1rem;font-weight:600;color:var(--dark)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
+            '<div><div style="font-family:var(--font);font-size:1rem;font-weight:600;color:var(--dark)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
             '<div style="font-size:0.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">' + t.catLabel[poi.cat] + '</div></div></div>';
     }).join('');
 
@@ -399,7 +399,7 @@ function setLang(lang) {
     document.getElementById("f-daytrip").textContent = t.daytrip;
 
     // Hotel popup
-    hotelMarker.setPopupContent('<b style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif">Soul Art Hotel</b><br><small style="color:#888">' + t.youAreHere + '</small>');
+    hotelMarker.setPopupContent('<b style="font-family:var(--font)">Soul Art Hotel</b><br><small style="color:#888">' + t.youAreHere + '</small>');
 
     // List items
     document.querySelectorAll(".poi-item").forEach(item => {
@@ -568,12 +568,12 @@ TRANSIT_STATIONS.forEach(st => {
     const s = STATION_STYLE[st.type];
     const isMetro = st.type.startsWith("M");
     const icon = L.divIcon({
-        html: '<div style="width:' + (isMetro ? 22 : 20) + 'px;height:' + (isMetro ? 22 : 20) + 'px;border-radius:50%;background:' + s.bg + ';border:2px solid white;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:' + s.fg + ';font-family:Helvetica Neue,Helvetica,Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,0.35)">' + s.label + '</div>',
+        html: '<div style="width:' + (isMetro ? 22 : 20) + 'px;height:' + (isMetro ? 22 : 20) + 'px;border-radius:50%;background:' + s.bg + ';border:2px solid white;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:' + s.fg + ';font-family:var(--font);box-shadow:0 2px 6px rgba(0,0,0,0.35)">' + s.label + '</div>',
         className: "", iconSize: [isMetro ? 22 : 20, isMetro ? 22 : 20], iconAnchor: [isMetro ? 11 : 10, isMetro ? 11 : 10]
     });
     const marker = L.marker(st.coor, { icon, interactive:true });
     marker.bindPopup(
-        '<div style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;display:flex;align-items:center;gap:6px;padding:2px 0">' +
+        '<div style="font-family:var(--font);display:flex;align-items:center;gap:6px;padding:2px 0">' +
         '<span style="background:' + s.bg + ';color:' + s.fg + ';border-radius:4px;padding:2px 6px;font-size:0.6rem;font-weight:700;flex-shrink:0">' + st.type + '</span>' +
         '<b style="font-size:0.85rem">' + st.label + '</b>' +
         '</div>'
@@ -808,7 +808,7 @@ window.addEventListener("online", loadWeather);
 setInterval(refreshWeatherIfDue, 5 * 60 * 1000);
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
-hotelMarker.bindPopup('<b style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif">Soul Art Hotel</b><br><small style="color:#888">' + T.it.youAreHere + '</small>');
+hotelMarker.bindPopup('<b style="font-family:var(--font)">Soul Art Hotel</b><br><small style="color:#888">' + T.it.youAreHere + '</small>');
 switchTab('places');
 setLang("it");
 if (introPlaying && window.innerWidth <= 680) {

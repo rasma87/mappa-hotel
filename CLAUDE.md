@@ -22,7 +22,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 43)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 44)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -68,7 +68,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 43;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 44;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -150,6 +150,12 @@ Per la foto del segnaposto: creare `img/thumbs/<id>.jpg` e aggiungere la voce in
 - **Gite (daytrip)**: dal hotel a `poi.dirTo`
   - Pompei, Ercolano → Napoli Centrale `[40.85314, 14.26879]`
   - Capri, Ischia, Procida → Molo Beverello `[40.83820, 14.25479]`
+
+---
+
+## Carattere
+
+Tutta la guida usa Helvetica Neue: la variabile `--font` in `:root` (`css/style.css`), da usare sempre con `var(--font)`, anche negli stili scritti in `app.js`. Su iPhone e Mac c'è; su Android e Windows non esiste e il browser usa Helvetica o Arial al suo posto (Helvetica Neue è a pagamento e non si può incorporare).
 
 ---
 
