@@ -23,7 +23,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 48)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 49)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -69,7 +69,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 48;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 49;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -167,6 +167,7 @@ Tutta la guida usa Helvetica Neue: la variabile `--font` in `:root` (`css/style.
 - Fascia scura a tutta larghezza (`#mobile-header`, altezza `--bar-h`, rispetta la tacca dell'iPhone con `safe-area-inset-top`): meteo a sinistra (`#weather-chip`), "Soul Art Hotel – Guest Guide" al centro, lingua a destra.
 - Lingue a menu (`#mobile-lang.menu`): si vede solo la lingua attiva con ▾; toccandola scendono le altre, scelta la lingua o toccando altrove il menu si chiude. Senza la classe `menu` tornerebbero i 4 tasti, che però si sovrappongono al nome.
 - Su computer non cambia nulla: lingue e meteo restano nel pannello e in alto a destra.
+- La striscia del telefono con ora e batteria ha lo stesso colore della fascia (#1C1C1C): su iPhone con l'app aperta dall'icona la pagina passa sotto la striscia (`black-translucent` + `viewport-fit=cover`), quindi si vede la fascia stessa; su Android e nei browser lo fa `theme-color` (index.html e manifest.json). Con `viewport-fit=cover` la barra in basso tiene conto della linea Home dell'iPhone: altezza `--tabs-h`. Su iPhone il cambio di colore si vede dopo aver tolto e rimesso l'icona sulla schermata Home.
 
 ---
 
