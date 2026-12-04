@@ -344,8 +344,26 @@
         .weather-foot { font-size:0.62rem; color:var(--pm); text-align:right; }
         .weather-foot a { color:inherit; }
         @media (max-width:680px) {
-            #weather-chip { top:60px; right:auto; left:14px; }
-            #weather-card { top:98px; left:14px; right:14px; width:auto; }
+            #weather-card { top:calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 8px); left:14px; right:14px; width:auto; }
+        }
+
+        /* ── Barra in alto su telefono: meteo a sinistra, nome al centro, lingua a destra ── */
+        @media (max-width:680px) {
+            :root { --bar-h:54px; }
+            #mobile-header { top:0; left:0; right:0; transform:none; height:calc(var(--bar-h) + env(safe-area-inset-top, 0px)); padding:env(safe-area-inset-top, 0px) 0 0; border-radius:0; justify-content:center; background:rgba(26,26,26,0.94); box-shadow:0 2px 12px rgba(0,0,0,0.25); }
+            #mobile-header > div { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:0.85rem; letter-spacing:3px; text-transform:uppercase; line-height:1; }
+            #mobile-header span { font-size:0.5rem; letter-spacing:3.5px; }
+            #weather-chip { top:calc(env(safe-area-inset-top, 0px) + var(--bar-h) / 2); right:auto; left:8px; transform:translateY(-50%); z-index:910; background:transparent; border:none; padding:6px; backdrop-filter:none; }
+            #mobile-lang { top:calc(env(safe-area-inset-top, 0px) + var(--bar-h) / 2); right:8px; transform:translateY(-50%); z-index:910; gap:3px; }
+            #mobile-lang .lang-btn { padding:4px 6px; backdrop-filter:none; background:transparent; border-color:#555; }
+            /* Con i 4 tasti lo spazio è poco: nome più piccolo, centrato tra meteo e lingue */
+            #mobile-header:has(+ #mobile-lang:not(.menu)) > div { font-size:0.7rem; letter-spacing:1.8px; margin-left:-34px; }
+            /* Variante a menu: si vede solo la lingua attiva, toccandola compaiono le altre */
+            #mobile-lang.menu { flex-direction:column; transform:none; top:calc(env(safe-area-inset-top, 0px) + (var(--bar-h) - 24px) / 2); }
+            #mobile-lang.menu .lang-btn:not(.active) { display:none; background:rgba(26,26,26,0.94); }
+            #mobile-lang.menu.open .lang-btn:not(.active) { display:block; }
+            #mobile-lang.menu .lang-btn.active::after { content:" \25BE"; }
+            #mobile-lang.menu.open .lang-btn.active::after { content:" \25B4"; }
         }
 
         /* ── Banner offline ──────────────────────────────────────────── */

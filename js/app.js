@@ -534,7 +534,13 @@ const TAB_LABELS = {
 
 // Bind lang buttons
 document.querySelectorAll(".lang-btn").forEach(btn => {
-    btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    btn.addEventListener("click", () => {
+        // Barra del telefono a menu: la lingua attiva apre e chiude la scelta
+        const menu = btn.closest("#mobile-lang.menu");
+        if (menu && btn.classList.contains("active")) { menu.classList.toggle("open"); return; }
+        if (menu) menu.classList.remove("open");
+        setLang(btn.dataset.lang);
+    });
 });
 
 // Close card
