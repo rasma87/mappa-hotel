@@ -57,11 +57,14 @@ function mobileTab(tab, force) {
         transitMarkers.forEach(m => { try { m.closePopup(); if (map.hasLayer(m)) map.removeLayer(m); } catch(e){} });
         map.closePopup();
         panel.classList.remove('transit-mode');
-        panel.classList.toggle('half-open', tab === 'places');
+        panel.classList.toggle('half-open', tab === 'places' || tab === 'tips');
+        if (tab !== 'tips') clearTipsMap();
         panel.classList.add('open');
         inner.innerHTML = '';
         if (tab === 'places') {
             renderMobilePlaces();
+        } else if (tab === 'tips') {
+            renderTips(inner);
         } else if (tab === 'hotel') {
             renderHotelInfo(currentLang);
             inner.innerHTML = document.getElementById('panel-tab-hotel').innerHTML;
@@ -418,7 +421,10 @@ function setLang(lang) {
     if (tl) {
         document.getElementById("tab-places-label").textContent = tl.places;
         document.getElementById("tab-transit-label").textContent = tl.transit;
+        document.getElementById("tab-tips-label").textContent = tl.tips;
     }
+    const tipsEl = document.getElementById("panel-tab-tips");
+    if (tipsEl && tipsEl.style.display !== "none") renderTips(tipsEl);
 
     // Re-render transit if visible
     const transitEl = document.getElementById("panel-tab-transit");
@@ -428,7 +434,7 @@ function setLang(lang) {
 
     // Update mobile tab labels
     const ml = MOBILE_TAB_LABELS[lang] || MOBILE_TAB_LABELS.en;
-    ['map','places','transit','hotel'].forEach(t => {
+    ['map','places','transit','hotel','tips'].forEach(t => {
         const el = document.getElementById('mobt-' + t);
         if (el) el.textContent = ml[t];
     });
@@ -510,6 +516,10 @@ function switchTab(tab) {
     const isPlaces  = (tab === 'places');
     const isTransit = (tab === 'transit');
     const isHotel   = (tab === 'hotel');
+    const isTips    = (tab === 'tips');
+    document.getElementById('tab-tips').classList.toggle('active', isTips);
+    document.getElementById('panel-tab-tips').style.display = isTips ? 'block' : 'none';
+    if (isTips) renderTips(document.getElementById('panel-tab-tips')); else clearTipsMap();
     document.getElementById('tab-places').classList.toggle('active', isPlaces);
     document.getElementById('tab-transit').classList.toggle('active', isTransit);
     document.getElementById('tab-hotel').classList.toggle('active', isHotel);
@@ -527,10 +537,10 @@ function switchTab(tab) {
 }
 
 const TAB_LABELS = {
-    en: { places:"\uD83D\uDDFA Places",   transit:"\uD83D\uDE87 Transport", hotel:"\uD83C\uDFE8 Hotel" },
-    it: { places:"\uD83D\uDDFA Luoghi",   transit:"\uD83D\uDE87 Trasporti", hotel:"\uD83C\uDFE8 Hotel" },
-    fr: { places:"\uD83D\uDDFA Lieux",    transit:"\uD83D\uDE87 Transports", hotel:"\uD83C\uDFE8 H\u00F4tel" },
-    es: { places:"\uD83D\uDDFA Lugares",  transit:"\uD83D\uDE87 Transportes", hotel:"\uD83C\uDFE8 Hotel" }
+    en: { places:"\uD83D\uDDFA Places",   transit:"\uD83D\uDE87 Transport", hotel:"\uD83C\uDFE8 Hotel", tips:"\uD83D\uDCAC Tips" },
+    it: { places:"\uD83D\uDDFA Luoghi",   transit:"\uD83D\uDE87 Trasporti", hotel:"\uD83C\uDFE8 Hotel", tips:"\uD83D\uDCAC Consigli" },
+    fr: { places:"\uD83D\uDDFA Lieux",    transit:"\uD83D\uDE87 Transports", hotel:"\uD83C\uDFE8 H\u00F4tel", tips:"\uD83D\uDCAC Conseils" },
+    es: { places:"\uD83D\uDDFA Lugares",  transit:"\uD83D\uDE87 Transportes", hotel:"\uD83C\uDFE8 Hotel", tips:"\uD83D\uDCAC Consejos" }
 };
 
 // Bind lang buttons
@@ -835,3 +845,101 @@ if (introPlaying && window.innerWidth <= 680) {
 }
 loadWeather();
 
+
+
+// ── CONSIGLI DELLO STAFF (BOZZA) ──────────────────────────────────────────────
+// Domande per situazione (data-tips.js). "Mostra sulla mappa" disegna le tappe numerate,
+// unite da una linea tratteggiata se è un percorso a piedi (linea dritta, non la strada esatta).
+// var e non let/const: mobileTab() può chiamare clearTipsMap() prima che questa parte del file sia eseguita
+var tipOpenId = TIPS[0] ? TIPS[0].id : null;
+var tipShownId = null;
+var tipsLayer = L.layerGroup().addTo(map);
+const tipText = o => (o && (o[currentLang] || o.en || o.it)) || "";
+const tipUi = () => TIPS_UI[currentLang] || TIPS_UI.en;
+
+function renderTips(target) {
+    const ui = tipUi();
+    const wa = "https://wa.me/393939124682";
+    const cards = TIPS.map(tip => {
+        const open = tip.id === tipOpenId;
+        let body = '<p class="tip-lead">' + tipText(tip.lead) + '</p>';
+        if (tip.stops) {
+            body += '<ol class="tip-stops">' + tip.stops.map((id, i) => {
+                const poi = POI_DATA.find(p => p.id === id);
+                if (!poi) return "";
+                return '<li onclick="openTipStop(\'' + tip.id + '\',\'' + id + '\')"><span class="tip-num">' + (i + 1) + '</span>' +
+                    poiBadgeHtml(poi, "poi-thumb") + '<span class="tip-stop-name">' + (poi.nome[currentLang] || poi.nome.en) + '</span></li>';
+            }).join("") + '</ol>';
+        }
+        if (tip.note) body += '<p class="tip-note">' + tipText(tip.note) + '</p>';
+        if (tip.example) {
+            body += '<div class="tip-example">' + tip.example.map(r =>
+                '<div class="tip-rest"><strong>' + r.name + '</strong><span>' + tipText(r.kind) + '</span><span>' + tipText(r.closed) + ' · ' + tipText(r.book) + '</span></div>').join("") + '</div>';
+        }
+        body += '<div class="tip-actions">';
+        if (tip.stops) body += '<button type="button" class="tip-btn dark" onclick="showTipOnMap(\'' + tip.id + '\')">' + (tipShownId === tip.id ? ui.hideMap : ui.showMap) + '</button>';
+        body += '<a class="tip-btn" href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a></div>';
+        return '<div class="tip' + (open ? ' open' : '') + '"><button type="button" class="tip-q" onclick="toggleTip(\'' + tip.id + '\')">' +
+            '<span>' + tipText(tip.q) + '</span><span class="tip-sign">' + (open ? '\u2212' : '+') + '</span></button>' +
+            (open ? '<div class="tip-body">' + body + '</div>' : '') + '</div>';
+    }).join("");
+    target.innerHTML = '<div class="tips"><div class="tips-draft">' + ui.draft + '</div>' +
+        '<div class="tips-title">' + ui.title + '</div>' + cards +
+        '<div class="tips-foot">' + ui.notFound + ' <a href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a>' +
+        '<div class="tips-updated">' + tipText(TIPS_UPDATED) + '</div></div></div>';
+}
+
+function rerenderTips() {
+    if (window.innerWidth <= 680) { if (currentMobileTab === 'tips') renderTips(document.getElementById('mobile-panel-inner')); }
+    else renderTips(document.getElementById('panel-tab-tips'));
+}
+
+function toggleTip(id) {
+    tipOpenId = tipOpenId === id ? null : id;
+    // Cambiando domanda il percorso di quella precedente sparisce dalla mappa
+    if (tipShownId && tipShownId !== tipOpenId) clearTipsMap();
+    rerenderTips();
+}
+
+function clearTipsMap() {
+    if (!tipsLayer) return;
+    tipsLayer.clearLayers();
+    // Gli altri luoghi tornano visibili
+    if (tipShownId && !map.hasLayer(poiLayer)) map.addLayer(poiLayer);
+    tipShownId = null;
+}
+
+function showTipOnMap(id) {
+    if (tipShownId === id) { clearTipsMap(); rerenderTips(); return; }
+    clearTipsMap();
+    const tip = TIPS.find(t => t.id === id);
+    // Mentre si guarda un consiglio restano sulla mappa solo l'hotel e le tappe numerate
+    map.removeLayer(poiLayer);
+    const pois = tip.stops.map(s => POI_DATA.find(p => p.id === s)).filter(Boolean);
+    const pts = pois.map(p => p.coor);
+    if (tip.type === "route") {
+        L.polyline([HOTEL.coor].concat(pts), { color:"#1A1A1A", weight:3, opacity:0.75, dashArray:"2 8", lineCap:"round", interactive:false }).addTo(tipsLayer);
+    }
+    pois.forEach((poi, i) => {
+        L.marker(poi.coor, {
+            icon: L.divIcon({ html:'<div class="tip-pin"><span>' + (i + 1) + '</span></div>', className:"", iconSize:[26,26], iconAnchor:[13,34] }),
+            zIndexOffset: 2000
+        }).on("click", () => { map.setView(poi.coor, 16, { animate:true }); openDetail(poi); }).addTo(tipsLayer);
+    });
+    tipShownId = id;
+    const mobile = window.innerWidth <= 680;
+    const bounds = L.latLngBounds((tip.type === "route" ? [HOTEL.coor] : []).concat(pts));
+    // Su telefono il pannello copre la metà bassa: le tappe vanno nella metà alta
+    map.fitBounds(bounds, mobile
+        ? { paddingTopLeft:[30, 80], paddingBottomRight:[30, map.getSize().y * 0.5 + 30], maxZoom:16 }
+        : { padding:[50, 50], maxZoom:16 });
+    rerenderTips();
+}
+
+function openTipStop(tipId, poiId) {
+    const poi = POI_DATA.find(p => p.id === poiId);
+    if (!poi) return;
+    if (tipShownId !== tipId) showTipOnMap(tipId);
+    map.setView(poi.coor, 16, { animate:true });
+    openDetail(poi);
+}

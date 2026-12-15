@@ -12,7 +12,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent
 OUTPUT = ROOT / "soul-art-hotel-guide.html"
 # Stesso ordine di index.html: app.js usa le costanti dei file dati
-JS_FILES = ["js/data-translations.js", "js/data-poi.js", "js/data-transit.js", "js/app.js"]
+JS_FILES = ["js/data-translations.js", "js/data-poi.js", "js/data-transit.js", "js/data-tips.js", "js/app.js"]
 
 
 def read(path):
