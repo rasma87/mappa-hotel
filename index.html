@@ -43,6 +43,7 @@
         <button class="panel-tab" id="tab-hotel" onclick="switchTab('hotel')"><span id="tab-hotel-label">🏨 Hotel</span></button>
         <button class="panel-tab active" id="tab-places" onclick="switchTab('places')"><span id="tab-places-label">🗺 Places</span></button>
         <button class="panel-tab" id="tab-transit" onclick="switchTab('transit')"><span id="tab-transit-label">🚇 Transport</span></button>
+        <button class="panel-tab" id="tab-tips" onclick="switchTab('tips')"><span id="tab-tips-label">💬 Tips</span></button>
     </div>
 
     <div id="panel-tab-places">
@@ -58,6 +59,7 @@
     </div>
 
     <div id="panel-tab-hotel"></div>
+    <div id="panel-tab-tips" class="transit-scroll" style="display:none"></div>
     <div id="panel-tab-transit" class="transit-scroll">
         <!-- Content injected by JS for multilingual support -->
     </div>
@@ -89,6 +91,10 @@
     <button class="mob-tab" id="mob-tab-transit" onclick="mobileTab('transit')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 13v4m8-4v4M6 17h12"/><circle cx="8.5" cy="9.5" r="1"/><circle cx="15.5" cy="9.5" r="1"/></svg>
         <span id="mobt-transit">Transport</span>
+    </button>
+    <button class="mob-tab" id="mob-tab-tips" onclick="mobileTab('tips')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.3v.4"/><circle cx="12" cy="15.6" r=".6" fill="currentColor"/></svg>
+        <span id="mobt-tips">Tips</span>
     </button>
 </div>
 
@@ -132,6 +138,7 @@
 <script src="js/data-poi.js"></script>
 <script src="js/data-transit.js"></script>
 <script src="js/data-avvisi.js"></script>
+<script src="js/data-tips.js"></script>
 <script src="js/app.js"></script>
 <script>
     // Registra il Service Worker per la modalità offline

@@ -4,10 +4,10 @@
 
 // ── MOBILE TAB LABEL TRANSLATIONS ────────────────────────────────────────────
 const MOBILE_TAB_LABELS = {
-    en: { map:"Map", places:"Places", transit:"Transport", hotel:"Hotel" },
-    it: { map:"Mappa", places:"Luoghi", transit:"Trasporti", hotel:"Hotel" },
-    fr: { map:"Carte", places:"Lieux", transit:"Transports", hotel:"H\u00F4tel" },
-    es: { map:"Mapa", places:"Lugares", transit:"Transportes", hotel:"Hotel" }
+    en: { map:"Map", places:"Places", transit:"Transport", hotel:"Hotel", tips:"Tips" },
+    it: { map:"Mappa", places:"Luoghi", transit:"Trasporti", hotel:"Hotel", tips:"Consigli" },
+    fr: { map:"Carte", places:"Lieux", transit:"Transports", hotel:"H\u00F4tel", tips:"Conseils" },
+    es: { map:"Mapa", places:"Lugares", transit:"Transportes", hotel:"Hotel", tips:"Consejos" }
 };
 
 
