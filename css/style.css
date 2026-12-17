@@ -1,3 +1,4 @@
+/* © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE. */
 
         :root { --gold:#C9A84C; --gold-light:#E8D5A3; --dark:#1A1A1A; --charcoal:#2D2D2D; --cream:#F9F5EE; --white:#FFFFFF; --text-muted:#888; --panel-w:360px; --tabs-h:calc(56px + env(safe-area-inset-bottom, 0px)); --font:"Helvetica Neue","Heros Web",Helvetica,Arial,sans-serif; }
         /* Heros Web: gemello libero di Helvetica, scaricato solo dove Helvetica Neue non c'è (Android, Windows) */

@@ -1,3 +1,4 @@
+// © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
 // ── Soul Art Hotel – TRANSIT DATA ──────────────────────────────────────────
 // TRANSIT · TRANSIT_UI · TRANSIT_STATIONS · STATION_STYLE
 

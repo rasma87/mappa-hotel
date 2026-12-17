@@ -1,3 +1,4 @@
+// © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
 // ── Soul Art Hotel – TRANSLATIONS ──────────────────────────────────────────
 // MOBILE_TAB_LABELS · HOTEL_STRINGS · T · WEATHER_UI
 

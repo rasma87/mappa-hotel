@@ -1,4 +1,6 @@
-"""Ricostruisce soul-art-hotel-guide.html: tutto il sito in un unico file.
+"""© 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
+
+Ricostruisce soul-art-hotel-guide.html: tutto il sito in un unico file.
 
 Uso (Windows, Mac, Linux, sessioni cloud):  python build.py   oppure   python3 build.py
 """

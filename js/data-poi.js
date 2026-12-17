@@ -1,3 +1,4 @@
+// © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
 // ── Soul Art Hotel – POI DATA ───────────────────────────────────────────────
 // POI_DATA · WIKI_PAGES · PHOTO_CREDITS · CATEGORIE
 
