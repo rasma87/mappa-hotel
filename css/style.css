@@ -41,7 +41,8 @@
         .hotel-info-title { font-size:0.58rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid #E8DFC8; }
         .hotel-info-card { background:white; border-radius:12px; padding:14px 16px; border:1px solid #EDE6D8; margin-bottom:10px; }
         .hotel-info-row { display:flex; align-items:center; gap:12px; }
-        .hotel-info-icon { font-size:1.4rem; flex-shrink:0; width:36px; text-align:center; }
+        .hotel-info-icon { font-size:1.4rem; flex-shrink:0; width:36px; text-align:center; color:var(--dark); }
+        .hotel-info-icon svg { display:block; margin:auto; }
         .hotel-info-text h4 { font-family:var(--font); font-size:1rem; font-weight:400; color:var(--dark); margin-bottom:2px; }
         .hotel-info-text p { font-size:0.75rem; color:#666; line-height:1.5; }
         .hotel-code-box { background:var(--dark); border-radius:12px; padding:16px; text-align:center; margin-bottom:10px; }
@@ -235,6 +236,7 @@
         .hotel-info-title               { color: var(--pa); border-bottom-color: var(--pb2); }
         .hotel-info-card                { background: var(--ps); border-color: var(--pb2); }
         .hotel-info-text h4             { color: var(--pt); }
+        .hotel-info-icon                { color: var(--pt); }   /* icone a linea (campanello, chiave, Wi-Fi) */
         .hotel-info-text p              { color: var(--pm); }
         .hotel-code-box                 { background: var(--pa); }
         .hotel-code-label               { color: #AAAAAA; }

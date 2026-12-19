@@ -103,14 +103,7 @@ function renderHotelInfo(lang) {
             <div class="hotel-info-card">
                 <div class="hotel-info-row">
                     <div class="hotel-info-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <rect x="2" y="18" width="28" height="11" rx="2" fill="#C9A84C" opacity="0.15" stroke="#C9A84C" stroke-width="1.5"/>
-                          <rect x="5" y="20.5" width="22" height="6" rx="1" fill="#C9A84C" opacity="0.25"/>
-                          <circle cx="16" cy="13" r="5" stroke="#C9A84C" stroke-width="1.5" fill="#C9A84C" opacity="0.1"/>
-                          <path d="M11 18c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
-                          <path d="M9 29v-2M23 29v-2" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
-                          <path d="M8 23h3M21 23h3" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
-                        </svg>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2.5 17h19"/><path d="M4 20.5h16"/><path d="M12 9V7"/><path d="M10 6.5h4"/></svg>
                     </div>
                     <div class="hotel-info-text">
                         <h4>${s.reception_title}</h4>
@@ -121,10 +114,7 @@ function renderHotelInfo(lang) {
             <div class="hotel-info-card">
                 <div class="hotel-info-row">
                     <div class="hotel-info-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <circle cx="16" cy="16" r="12" stroke="#C9A84C" stroke-width="1.5" fill="#C9A84C" opacity="0.08"/>
-                          <path d="M16 9v7l4 2.5" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5L20 3"/><path d="M16.5 6.5l2.5 2.5"/><path d="M14 9l2 2"/></svg>
                     </div>
                     <div class="hotel-info-text">
                         <h4>${s.checkin_title}</h4>
@@ -188,9 +178,7 @@ function renderHotelInfo(lang) {
             <div class="hotel-info-card">
                 <div class="hotel-info-row">
                     <div class="hotel-info-icon">
-                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M1 9l2 2c5.52-5.52 14.48-5.52 20 0l2-2C18.93 2.93 5.07 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z" fill="#C9A84C"/>
-                        </svg>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="0.6" fill="currentColor"/></svg>
                     </div>
                     <div class="hotel-info-text">
                         <h4>${s.wifi_title}</h4>
