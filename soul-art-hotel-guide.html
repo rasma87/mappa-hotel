@@ -162,6 +162,12 @@
         .map-credit-text a { color:#555; }
         .map-credit.open .map-credit-text { display:inline; }
         .custom-marker.cluster { width:44px; height:44px; background:#FFFFFF; color:var(--dark); border:none; font:400 16px/1 var(--font); box-shadow:0 0 0 5px rgba(46,46,46,0.22), 0 3px 12px rgba(0,0,0,0.3); }
+        /* Luogo scelto dalla lista (telefono): anello nero fisso e uno che pulsa */
+        .poi-selected { position:relative; }
+        .poi-selected .custom-marker { box-shadow:0 0 0 3px #1A1A1A, 0 4px 14px rgba(0,0,0,0.45); }
+        .poi-selected::after { content:""; position:absolute; inset:-9px; border-radius:50%; border:2.5px solid #1A1A1A; animation:poiPulse 1.6s ease-out infinite; pointer-events:none; }
+        @keyframes poiPulse { 0% { transform:scale(0.85); opacity:0.9; } 100% { transform:scale(1.45); opacity:0; } }
+        @media (prefers-reduced-motion: reduce) { .poi-selected::after { animation:none; opacity:0.6; } }
         .custom-marker.photo i { position:absolute; right:-4px; bottom:-4px; width:13px; height:13px; border-radius:50%; background:var(--c); border:2px solid #FFFFFF; }
         .hotel-marker-wrap { width:44px; height:44px; border-radius:50%; border:3px solid var(--gold); overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.4); }
         .hotel-marker-wrap img { width:100%; height:100%; object-fit:cover; }
@@ -1930,6 +1936,29 @@ function mobilePoi(id) {
     mobileTab('map');
     const zoom = Math.max(map.getZoom(), POI_CLUSTER_OFF_ZOOM);
     map.setView(poi.coor, zoom, { animate: true });
+    highlightPoi(poi.id);
+}
+
+// ── LUOGO EVIDENZIATO ────────────────────────────────────────────────────────
+// Il luogo scelto dalla lista ha un anello nero che pulsa, finché non se ne sceglie un altro
+// o si tocca la mappa. Si cambia l'icona (non solo una classe) perché il raggruppamento
+// ricrea i segnaposto e una classe aggiunta a mano andrebbe persa.
+let highlightedPoiId = null;
+function highlightPoi(id) {
+    clearPoiHighlight();
+    const marker = poiMarkers[id];
+    if (!marker) return;
+    const base = marker.options.icon;
+    marker.options.baseIcon = base;
+    marker.setIcon(L.divIcon(Object.assign({}, base.options, { className: "poi-selected" })));
+    marker.setZIndexOffset(900);
+    highlightedPoiId = id;
+}
+function clearPoiHighlight() {
+    if (!highlightedPoiId) return;
+    const marker = poiMarkers[highlightedPoiId];
+    if (marker && marker.options.baseIcon) { marker.setIcon(marker.options.baseIcon); marker.setZIndexOffset(0); }
+    highlightedPoiId = null;
 }
 
 
@@ -2669,6 +2698,7 @@ document.getElementById("weather-chip").addEventListener("click", () => {
     setWeatherOpen(open);
 });
 map.on("click", closeWeather);
+map.on("click", clearPoiHighlight);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeWeather(); });
 document.addEventListener("visibilitychange", refreshWeatherIfDue);
 window.addEventListener("online", loadWeather);

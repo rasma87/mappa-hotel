@@ -107,6 +107,29 @@ function mobilePoi(id) {
     mobileTab('map');
     const zoom = Math.max(map.getZoom(), POI_CLUSTER_OFF_ZOOM);
     map.setView(poi.coor, zoom, { animate: true });
+    highlightPoi(poi.id);
+}
+
+// ── LUOGO EVIDENZIATO ────────────────────────────────────────────────────────
+// Il luogo scelto dalla lista ha un anello nero che pulsa, finché non se ne sceglie un altro
+// o si tocca la mappa. Si cambia l'icona (non solo una classe) perché il raggruppamento
+// ricrea i segnaposto e una classe aggiunta a mano andrebbe persa.
+let highlightedPoiId = null;
+function highlightPoi(id) {
+    clearPoiHighlight();
+    const marker = poiMarkers[id];
+    if (!marker) return;
+    const base = marker.options.icon;
+    marker.options.baseIcon = base;
+    marker.setIcon(L.divIcon(Object.assign({}, base.options, { className: "poi-selected" })));
+    marker.setZIndexOffset(900);
+    highlightedPoiId = id;
+}
+function clearPoiHighlight() {
+    if (!highlightedPoiId) return;
+    const marker = poiMarkers[highlightedPoiId];
+    if (marker && marker.options.baseIcon) { marker.setIcon(marker.options.baseIcon); marker.setZIndexOffset(0); }
+    highlightedPoiId = null;
 }
 
 
@@ -846,6 +869,7 @@ document.getElementById("weather-chip").addEventListener("click", () => {
     setWeatherOpen(open);
 });
 map.on("click", closeWeather);
+map.on("click", clearPoiHighlight);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeWeather(); });
 document.addEventListener("visibilitychange", refreshWeatherIfDue);
 window.addEventListener("online", loadWeather);
