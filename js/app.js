@@ -112,6 +112,31 @@ function mobilePoi(id) {
 
 const HOTEL = { coor:[40.844445798762386, 14.2496106966444] };
 const imgCache = {};
+
+// ── MAPPE PER LE INDICAZIONI ─────────────────────────────────────────────────
+// Su iPhone e iPad Google Maps può mancare (senza app si apre nel browser, scomodo):
+// lì si usa Apple Mappe, sempre installata, con "Apri in Google Maps" come seconda scelta.
+// Su Android e computer resta Google Maps.
+const USE_APPLE_MAPS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);   // iPad che si presenta come Mac
+function googleDirectionsUrl(from, to) {
+    return "https://www.google.com/maps/dir/?api=1&origin=" + from[0] + "," + from[1] + "&destination=" + to[0] + "," + to[1] + "&travelmode=walking";
+}
+function appleDirectionsUrl(from, to) {
+    return "https://maps.apple.com/?saddr=" + from[0] + "," + from[1] + "&daddr=" + to[0] + "," + to[1] + "&dirflg=w";
+}
+function directionsUrl(from, to) {
+    return USE_APPLE_MAPS ? appleDirectionsUrl(from, to) : googleDirectionsUrl(from, to);
+}
+// Posizione dell'hotel (scheda Hotel → indirizzo)
+function googlePlaceUrl(query) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+}
+function hotelPlaceUrl(name, coor, query) {
+    return USE_APPLE_MAPS
+        ? "https://maps.apple.com/?ll=" + coor[0] + "," + coor[1] + "&q=" + encodeURIComponent(name)
+        : googlePlaceUrl(query);
+}
 let currentLang = "it";
 let currentOpenPoi = null;
 
@@ -365,8 +390,13 @@ function openDetail(poi) {
     const dirLbl = poi.dirLabel ? (poi.dirLabel[currentLang] || poi.dirLabel.en) : t.directions;
     document.getElementById("dir-label").textContent = dirLbl;
     const dest = poi.dirTo || poi.coor;
-    document.getElementById("detail-directions").href =
-        "https://www.google.com/maps/dir/?api=1&origin=" + HOTEL.coor[0] + "," + HOTEL.coor[1] + "&destination=" + dest[0] + "," + dest[1] + "&travelmode=walking";
+    document.getElementById("detail-directions").href = directionsUrl(HOTEL.coor, dest);
+    const altEl = document.getElementById("detail-directions-alt");
+    if (altEl) {
+        altEl.style.display = USE_APPLE_MAPS ? "block" : "none";
+        altEl.href = googleDirectionsUrl(HOTEL.coor, dest);
+        altEl.textContent = t.openInGoogle;
+    }
     const wsEl = document.getElementById("detail-website");
     if (wsEl) {
         document.getElementById("web-label").textContent = poi.urlLabel ? (poi.urlLabel[currentLang] || poi.urlLabel.en) : t.website;

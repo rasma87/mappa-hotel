@@ -23,7 +23,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 57)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 58)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -69,7 +69,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 57;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 58;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -145,7 +145,10 @@ Per la foto del segnaposto: creare `img/thumbs/<id>.jpg` e aggiungere la voce in
 
 ---
 
-## Indicazioni Google Maps
+## Indicazioni (Apple Mappe su iPhone, Google Maps altrove)
+
+- Su iPhone e iPad (`USE_APPLE_MAPS` in `app.js`) il tasto "Indicazioni" e l'indirizzo dell'hotel aprono **Apple Mappe**, sempre installata; sotto c'è il link "Apri in Google Maps" (`#detail-directions-alt`, `.hotel-maps-alt`). Motivo: senza l'app, Google Maps su iPhone si apre nel browser ed è scomodo.
+- Su Android e computer resta solo Google Maps. Indirizzi costruiti da `directionsUrl()`, `googleDirectionsUrl()`, `appleDirectionsUrl()`, `hotelPlaceUrl()`; percorso a piedi (`travelmode=walking` / `dirflg=w`).
 
 - **POI normali**: dal hotel al POI (`poi.coor`)
 - **Gite (daytrip)**: dal hotel a `poi.dirTo`

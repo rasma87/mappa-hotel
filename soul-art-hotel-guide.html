@@ -149,6 +149,9 @@
         #detail-website { display:none; align-items:center; gap:8px; background:transparent; color:var(--dark); border:1.5px solid var(--dark); padding:11px 20px; border-radius:50px; font-size:0.72rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; text-decoration:none; transition:background 0.2s,color 0.2s; }
         #detail-website:hover { background:var(--dark); color:white; }
         #detail-website { margin-left:8px; }
+        /* Solo su iPhone/iPad: le indicazioni aprono Apple Mappe, questo è il ripiego su Google Maps */
+        #detail-directions-alt { display:none; margin-top:12px; font-size:0.75rem; color:var(--text-muted); text-decoration:underline; text-underline-offset:3px; }
+        .hotel-maps-alt { display:block; margin:2px 0 4px 4px; font-size:0.72rem; color:var(--text-muted); text-decoration:underline; text-underline-offset:3px; }
         .custom-marker { width:32px; height:32px; border-radius:50%; border:2.5px solid white; display:flex; align-items:center; justify-content:center; font-size:13px; box-shadow:0 3px 12px rgba(0,0,0,0.3); cursor:pointer; }
         .custom-marker svg { width:17px; height:17px; fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
         /* Le foto sotto i 40px non si riconoscono; il pallino in basso porta il colore della categoria */
@@ -512,6 +515,7 @@
         <div id="detail-travel-tip"></div>
         <a id="detail-directions" href="#" target="_blank">&#x1F9ED; <span id="dir-label">Directions</span></a>
         <a id="detail-website" href="#" target="_blank">&#x1F310; <span id="web-label">Website</span></a>
+        <a id="detail-directions-alt" href="#" target="_blank" rel="noopener">Google Maps</a>
     </div>
 </div>
 
@@ -679,7 +683,7 @@ function renderHotelInfo(lang) {
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
             </a>
-            <a class="hotel-contact-btn" href="https://www.google.com/maps/search/?api=1&query=Piazza+Carit%C3%A0+32+Napoli" target="_blank" style="margin-top:4px">
+            <a class="hotel-contact-btn" href="${hotelPlaceUrl("Soul Art Hotel", HOTEL.coor, "Piazza Carit\u00E0 32 Napoli")}" target="_blank" style="margin-top:4px">
                 <div class="hotel-contact-icon">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
                 </div>
@@ -689,6 +693,7 @@ function renderHotelInfo(lang) {
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
             </a>
+            ${ USE_APPLE_MAPS ? `<a class="hotel-maps-alt" href="${googlePlaceUrl("Piazza Carit\u00E0 32 Napoli")}" target="_blank" rel="noopener">${(T[lang] || T.en).openInGoogle}</a>` : '' }
         </div>
 
         <div class="hotel-info-section">
@@ -734,7 +739,7 @@ const T = {
         fromHotel: "From the hotel",
         hours: "Hours", tickets: "Tickets",
         ticketTitle: "\u{1F550} Opening Hours & Tickets",
-        directions: "Directions",
+        directions: "Directions", openInGoogle: "Open in Google Maps",
         website: "Website",
         youAreHere: "You are here \u2736",
         free: "Free",
@@ -748,7 +753,7 @@ const T = {
         fromHotel: "Dall'hotel",
         hours: "Orari", tickets: "Biglietti",
         ticketTitle: "\u{1F550} Orari & Biglietti",
-        directions: "Indicazioni",
+        directions: "Indicazioni", openInGoogle: "Apri in Google Maps",
         website: "Sito web",
         youAreHere: "Siete qui \u2736",
         free: "Gratuito",
@@ -762,7 +767,7 @@ const T = {
         fromHotel: "De l'h\u00F4tel",
         hours: "Horaires", tickets: "Billets",
         ticketTitle: "\u{1F550} Horaires & Billets",
-        directions: "Itin\u00E9raire",
+        directions: "Itin\u00E9raire", openInGoogle: "Ouvrir dans Google Maps",
         website: "Site web",
         youAreHere: "Vous \u00EAtes ici \u2736",
         free: "Gratuit",
@@ -776,7 +781,7 @@ const T = {
         fromHotel: "Desde el hotel",
         hours: "Horario", tickets: "Entradas",
         ticketTitle: "\u{1F550} Horario & Entradas",
-        directions: "C\u00F3mo llegar",
+        directions: "C\u00F3mo llegar", openInGoogle: "Abrir en Google Maps",
         website: "Sitio web",
         youAreHere: "Est\u00E1is aqu\u00ED \u2736",
         free: "Gratis",
@@ -1930,6 +1935,31 @@ function mobilePoi(id) {
 
 const HOTEL = { coor:[40.844445798762386, 14.2496106966444] };
 const imgCache = {};
+
+// ── MAPPE PER LE INDICAZIONI ─────────────────────────────────────────────────
+// Su iPhone e iPad Google Maps può mancare (senza app si apre nel browser, scomodo):
+// lì si usa Apple Mappe, sempre installata, con "Apri in Google Maps" come seconda scelta.
+// Su Android e computer resta Google Maps.
+const USE_APPLE_MAPS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);   // iPad che si presenta come Mac
+function googleDirectionsUrl(from, to) {
+    return "https://www.google.com/maps/dir/?api=1&origin=" + from[0] + "," + from[1] + "&destination=" + to[0] + "," + to[1] + "&travelmode=walking";
+}
+function appleDirectionsUrl(from, to) {
+    return "https://maps.apple.com/?saddr=" + from[0] + "," + from[1] + "&daddr=" + to[0] + "," + to[1] + "&dirflg=w";
+}
+function directionsUrl(from, to) {
+    return USE_APPLE_MAPS ? appleDirectionsUrl(from, to) : googleDirectionsUrl(from, to);
+}
+// Posizione dell'hotel (scheda Hotel → indirizzo)
+function googlePlaceUrl(query) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+}
+function hotelPlaceUrl(name, coor, query) {
+    return USE_APPLE_MAPS
+        ? "https://maps.apple.com/?ll=" + coor[0] + "," + coor[1] + "&q=" + encodeURIComponent(name)
+        : googlePlaceUrl(query);
+}
 let currentLang = "it";
 let currentOpenPoi = null;
 
@@ -2183,8 +2213,13 @@ function openDetail(poi) {
     const dirLbl = poi.dirLabel ? (poi.dirLabel[currentLang] || poi.dirLabel.en) : t.directions;
     document.getElementById("dir-label").textContent = dirLbl;
     const dest = poi.dirTo || poi.coor;
-    document.getElementById("detail-directions").href =
-        "https://www.google.com/maps/dir/?api=1&origin=" + HOTEL.coor[0] + "," + HOTEL.coor[1] + "&destination=" + dest[0] + "," + dest[1] + "&travelmode=walking";
+    document.getElementById("detail-directions").href = directionsUrl(HOTEL.coor, dest);
+    const altEl = document.getElementById("detail-directions-alt");
+    if (altEl) {
+        altEl.style.display = USE_APPLE_MAPS ? "block" : "none";
+        altEl.href = googleDirectionsUrl(HOTEL.coor, dest);
+        altEl.textContent = t.openInGoogle;
+    }
     const wsEl = document.getElementById("detail-website");
     if (wsEl) {
         document.getElementById("web-label").textContent = poi.urlLabel ? (poi.urlLabel[currentLang] || poi.urlLabel.en) : t.website;

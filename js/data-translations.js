@@ -157,7 +157,7 @@ function renderHotelInfo(lang) {
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
             </a>
-            <a class="hotel-contact-btn" href="https://www.google.com/maps/search/?api=1&query=Piazza+Carit%C3%A0+32+Napoli" target="_blank" style="margin-top:4px">
+            <a class="hotel-contact-btn" href="${hotelPlaceUrl("Soul Art Hotel", HOTEL.coor, "Piazza Carit\u00E0 32 Napoli")}" target="_blank" style="margin-top:4px">
                 <div class="hotel-contact-icon">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
                 </div>
@@ -167,6 +167,7 @@ function renderHotelInfo(lang) {
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
             </a>
+            ${ USE_APPLE_MAPS ? `<a class="hotel-maps-alt" href="${googlePlaceUrl("Piazza Carit\u00E0 32 Napoli")}" target="_blank" rel="noopener">${(T[lang] || T.en).openInGoogle}</a>` : '' }
         </div>
 
         <div class="hotel-info-section">
@@ -212,7 +213,7 @@ const T = {
         fromHotel: "From the hotel",
         hours: "Hours", tickets: "Tickets",
         ticketTitle: "\u{1F550} Opening Hours & Tickets",
-        directions: "Directions",
+        directions: "Directions", openInGoogle: "Open in Google Maps",
         website: "Website",
         youAreHere: "You are here \u2736",
         free: "Free",
@@ -226,7 +227,7 @@ const T = {
         fromHotel: "Dall'hotel",
         hours: "Orari", tickets: "Biglietti",
         ticketTitle: "\u{1F550} Orari & Biglietti",
-        directions: "Indicazioni",
+        directions: "Indicazioni", openInGoogle: "Apri in Google Maps",
         website: "Sito web",
         youAreHere: "Siete qui \u2736",
         free: "Gratuito",
@@ -240,7 +241,7 @@ const T = {
         fromHotel: "De l'h\u00F4tel",
         hours: "Horaires", tickets: "Billets",
         ticketTitle: "\u{1F550} Horaires & Billets",
-        directions: "Itin\u00E9raire",
+        directions: "Itin\u00E9raire", openInGoogle: "Ouvrir dans Google Maps",
         website: "Site web",
         youAreHere: "Vous \u00EAtes ici \u2736",
         free: "Gratuit",
@@ -254,7 +255,7 @@ const T = {
         fromHotel: "Desde el hotel",
         hours: "Horario", tickets: "Entradas",
         ticketTitle: "\u{1F550} Horario & Entradas",
-        directions: "C\u00F3mo llegar",
+        directions: "C\u00F3mo llegar", openInGoogle: "Abrir en Google Maps",
         website: "Sitio web",
         youAreHere: "Est\u00E1is aqu\u00ED \u2736",
         free: "Gratis",

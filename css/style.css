@@ -130,6 +130,9 @@
         #detail-website { display:none; align-items:center; gap:8px; background:transparent; color:var(--dark); border:1.5px solid var(--dark); padding:11px 20px; border-radius:50px; font-size:0.72rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; text-decoration:none; transition:background 0.2s,color 0.2s; }
         #detail-website:hover { background:var(--dark); color:white; }
         #detail-website { margin-left:8px; }
+        /* Solo su iPhone/iPad: le indicazioni aprono Apple Mappe, questo è il ripiego su Google Maps */
+        #detail-directions-alt { display:none; margin-top:12px; font-size:0.75rem; color:var(--text-muted); text-decoration:underline; text-underline-offset:3px; }
+        .hotel-maps-alt { display:block; margin:2px 0 4px 4px; font-size:0.72rem; color:var(--text-muted); text-decoration:underline; text-underline-offset:3px; }
         .custom-marker { width:32px; height:32px; border-radius:50%; border:2.5px solid white; display:flex; align-items:center; justify-content:center; font-size:13px; box-shadow:0 3px 12px rgba(0,0,0,0.3); cursor:pointer; }
         .custom-marker svg { width:17px; height:17px; fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
         /* Le foto sotto i 40px non si riconoscono; il pallino in basso porta il colore della categoria */
