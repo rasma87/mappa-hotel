@@ -208,8 +208,8 @@ const T = {
     en: {
         subtitle: "Guest Guide",
         all: "All", monument: "Monuments", museum: "Museums",
-        transport: "Transport", nature: "Viewpoints", daytrip: "Islands & Ruins",
-        catLabel: { monument:"Monument", museum:"Museum", transport:"Transport", nature:"Viewpoint", daytrip:"Day Trip" },   // ogni gita ha la sua etichetta (Island/Ruins) in data-poi.js,
+        transport: "Transport", nature: "Viewpoints", daytrip: "Out of Town",
+        catLabel: { monument:"Monument", museum:"Museum", transport:"Transport", nature:"Viewpoint", daytrip:"Day Trip" },   // ogni gita ha la sua etichetta (Island/Ruins/Phlegraean Fields) in data-poi.js,
         fromHotel: "From the hotel",
         hours: "Hours", tickets: "Tickets",
         ticketTitle: "\u{1F550} Opening Hours & Tickets",
@@ -222,7 +222,7 @@ const T = {
     it: {
         subtitle: "Guest Guide",
         all: "Tutti", monument: "Monumenti", museum: "Musei",
-        transport: "Trasporti", nature: "Panoramici", daytrip: "Isole e scavi",
+        transport: "Trasporti", nature: "Panoramici", daytrip: "Fuori citt\u00E0",
         catLabel: { monument:"Monumento", museum:"Museo", transport:"Trasporti", nature:"Punto Panoramico", daytrip:"Gita di un giorno" },
         fromHotel: "Dall'hotel",
         hours: "Orari", tickets: "Biglietti",
@@ -236,7 +236,7 @@ const T = {
     fr: {
         subtitle: "Guest Guide",
         all: "Tout", monument: "Monuments", museum: "Mus\u00E9es",
-        transport: "Transports", nature: "Points de vue", daytrip: "\u00CEles et ruines",
+        transport: "Transports", nature: "Points de vue", daytrip: "Hors de la ville",
         catLabel: { monument:"Monument", museum:"Mus\u00E9e", transport:"Transport", nature:"Point de vue", daytrip:"Excursion" },
         fromHotel: "De l'h\u00F4tel",
         hours: "Horaires", tickets: "Billets",
@@ -250,7 +250,7 @@ const T = {
     es: {
         subtitle: "Guest Guide",
         all: "Todo", monument: "Monumentos", museum: "Museos",
-        transport: "Transportes", nature: "Miradores", daytrip: "Islas y ruinas",
+        transport: "Transportes", nature: "Miradores", daytrip: "Fuera de la ciudad",
         catLabel: { monument:"Monumento", museum:"Museo", transport:"Transporte", nature:"Mirador", daytrip:"Excursión" },
         fromHotel: "Desde el hotel",
         hours: "Horario", tickets: "Entradas",

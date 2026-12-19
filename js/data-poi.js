@@ -701,6 +701,77 @@ const POI_DATA = [
             ],
             note:{ en:"Departs from Molo Beverello. The most affordable island getaway from Naples.", it:"Partenze da Molo Beverello. La gita alle isole pi\u00F9 economica da Napoli.", fr:"D\u00E9part de Molo Beverello. L'escapade insulaire la plus abordable au d\u00E9part de Naples.", es:"Sale desde Molo Beverello. La escapada isle\u00F1a m\u00E1s asequible desde N\u00E1poles." }
         }
+    },
+    {
+        id: "anfiteatro", cat: "daytrip", catLabel: { en:"Phlegraean Fields", it:"Campi Flegrei", fr:"Champs Phl\u00E9gr\u00E9ens", es:"Campos Fl\u00E9greos" }, coor: [40.82587, 14.12508], dirTo: [40.84773663565816, 14.244148539531599],
+        url: "https://pafleg.it/",
+        dirLabel: { en:"→ Montesanto", it:"→ Montesanto", fr:"→ Montesanto", es:"→ Montesanto" },
+        travelTip: { en:"🚇 From Montesanto take Metro Line 2 to 'Pozzuoli' (~25 min), then a 5-minute walk uphill. Opening hours and tickets: Website button.", it:"🚇 Da Montesanto prendi la Metro Linea 2 fino a 'Pozzuoli' (~25 min), poi 5 minuti a piedi in salita. Orari e biglietti: tasto Sito web.", fr:"🚇 Depuis Montesanto, prenez la ligne 2 du métro jusqu'à « Pozzuoli » (~25 min), puis 5 minutes à pied en montée. Horaires et billets : bouton Site web.", es:"🚇 Desde Montesanto toma la Línea 2 del metro hasta 'Pozzuoli' (~25 min) y luego 5 minutos a pie cuesta arriba. Horarios y entradas: botón Sitio web." },
+        nome: { en:"Flavian Amphitheatre", it:"Anfiteatro Flavio", fr:"Amphithéâtre Flavien", es:"Anfiteatro Flavio" },
+        desc: {
+            en: "The third-largest amphitheatre of the Roman world, built in Pozzuoli by the same emperors as the Colosseum. Its underground passages, where wild animals and the machinery for the shows were kept, are among the best preserved anywhere: you can walk through them.",
+            it: "Il terzo anfiteatro più grande del mondo romano, costruito a Pozzuoli dagli stessi imperatori del Colosseo. I sotterranei, dove stavano le belve e le macchine per gli spettacoli, sono tra i meglio conservati in assoluto e si possono percorrere.",
+            fr: "Le troisième plus grand amphithéâtre du monde romain, construit à Pouzzoles par les mêmes empereurs que le Colisée. Ses souterrains, où se trouvaient les fauves et les machines des spectacles, comptent parmi les mieux conservés et se visitent.",
+            es: "El tercer anfiteatro más grande del mundo romano, construido en Pozzuoli por los mismos emperadores que el Coliseo. Sus subterráneos, donde estaban las fieras y las máquinas de los espectáculos, están entre los mejor conservados y se pueden recorrer."
+        },
+        distanza: { en:"~25 min by Metro Line 2 from Montesanto", it:"~25 min con la Metro Linea 2 da Montesanto", fr:"~25 min en métro ligne 2 depuis Montesanto", es:"~25 min en metro Línea 2 desde Montesanto" }
+    },
+    {
+        id: "macellum", cat: "daytrip", catLabel: { en:"Phlegraean Fields", it:"Campi Flegrei", fr:"Champs Phl\u00E9gr\u00E9ens", es:"Campos Fl\u00E9greos" }, coor: [40.82611, 14.12056], dirTo: [40.84773663565816, 14.244148539531599],
+        url: "https://pafleg.it/",
+        dirLabel: { en:"→ Montesanto", it:"→ Montesanto", fr:"→ Montesanto", es:"→ Montesanto" },
+        travelTip: { en:"🚆 From Montesanto take the Cumana train to 'Pozzuoli' (~20 min): the temple is a 3-minute walk from the station, near the harbour.", it:"🚆 Da Montesanto prendi la Cumana fino a 'Pozzuoli' (~20 min): il tempio è a 3 minuti a piedi dalla stazione, vicino al porto.", fr:"🚆 Depuis Montesanto, prenez le train Cumana jusqu'à « Pozzuoli » (~20 min) : le temple est à 3 minutes à pied de la gare, près du port.", es:"🚆 Desde Montesanto toma el tren Cumana hasta 'Pozzuoli' (~20 min): el templo está a 3 minutos a pie de la estación, cerca del puerto." },
+        nome: { en:"Temple of Serapis (Macellum)", it:"Tempio di Serapide (Macellum)", fr:"Temple de Sérapis (Macellum)", es:"Templo de Serapis (Macellum)" },
+        desc: {
+            en: "The Roman market of Pozzuoli, long mistaken for a temple. Its three tall columns bear the marks of marine molluscs: proof that the ground here rises and sinks over the centuries (bradyseism). It can be seen from the street all around it.",
+            it: "Il mercato romano di Pozzuoli, a lungo scambiato per un tempio. Le tre alte colonne portano i fori dei molluschi marini: la prova che qui il suolo si alza e si abbassa nei secoli (bradisismo). Si vede dalla strada tutt'intorno.",
+            fr: "Le marché romain de Pouzzoles, longtemps pris pour un temple. Ses trois hautes colonnes portent les traces de mollusques marins : la preuve que le sol monte et descend au fil des siècles (bradyséisme). On le voit depuis la rue tout autour.",
+            es: "El mercado romano de Pozzuoli, durante mucho tiempo confundido con un templo. Sus tres altas columnas tienen las marcas de moluscos marinos: la prueba de que aquí el suelo sube y baja con los siglos (bradisismo). Se ve desde la calle que lo rodea."
+        },
+        distanza: { en:"~20 min by Cumana train from Montesanto", it:"~20 min con la Cumana da Montesanto", fr:"~20 min en train Cumana depuis Montesanto", es:"~20 min en tren Cumana desde Montesanto" },
+        sempreAperto: true
+    },
+    {
+        id: "baia", cat: "daytrip", catLabel: { en:"Phlegraean Fields", it:"Campi Flegrei", fr:"Champs Phl\u00E9gr\u00E9ens", es:"Campos Fl\u00E9greos" }, coor: [40.81670, 14.07080], dirTo: [40.84773663565816, 14.244148539531599],
+        url: "https://pafleg.it/",
+        dirLabel: { en:"→ Montesanto", it:"→ Montesanto", fr:"→ Montesanto", es:"→ Montesanto" },
+        travelTip: { en:"🚆 From Montesanto take the Cumana train to 'Lucrino' (~30 min), then about 20 minutes on foot or a local bus. Opening hours and tickets: Website button.", it:"🚆 Da Montesanto prendi la Cumana fino a 'Lucrino' (~30 min), poi circa 20 minuti a piedi o un bus locale. Orari e biglietti: tasto Sito web.", fr:"🚆 Depuis Montesanto, prenez le train Cumana jusqu'à « Lucrino » (~30 min), puis environ 20 minutes à pied ou un bus local. Horaires et billets : bouton Site web.", es:"🚆 Desde Montesanto toma el tren Cumana hasta 'Lucrino' (~30 min) y luego unos 20 minutos a pie o un autobús local. Horarios y entradas: botón Sitio web." },
+        nome: { en:"Baia Archaeological Park", it:"Parco archeologico di Baia", fr:"Parc archéologique de Baïes", es:"Parque arqueológico de Baia" },
+        desc: {
+            en: "Terraces of Roman baths and villas on the hillside above the bay, where emperors and patricians came on holiday. Part of ancient Baia now lies underwater: from the harbour, glass-bottom boats and diving trips show its mosaics and statues.",
+            it: "Terrazze di terme e ville romane sulla collina sopra la baia, dove venivano in vacanza imperatori e patrizi. Una parte dell'antica Baia oggi è sott'acqua: dal porto partono barche con il fondo di vetro e immersioni per vederne mosaici e statue.",
+            fr: "Des terrasses de thermes et de villas romaines sur la colline dominant la baie, où empereurs et patriciens venaient en villégiature. Une partie de l'antique Baïes est aujourd'hui sous l'eau : du port partent des bateaux à fond de verre et des plongées pour voir mosaïques et statues.",
+            es: "Terrazas de termas y villas romanas en la colina sobre la bahía, donde veraneaban emperadores y patricios. Parte de la antigua Baia está hoy bajo el agua: desde el puerto salen barcos con fondo de cristal e inmersiones para ver sus mosaicos y estatuas."
+        },
+        distanza: { en:"~50 min by Cumana train from Montesanto", it:"~50 min con la Cumana da Montesanto", fr:"~50 min en train Cumana depuis Montesanto", es:"~50 min en tren Cumana desde Montesanto" }
+    },
+    {
+        id: "castellobaia", cat: "daytrip", catLabel: { en:"Phlegraean Fields", it:"Campi Flegrei", fr:"Champs Phl\u00E9gr\u00E9ens", es:"Campos Fl\u00E9greos" }, coor: [40.80863, 14.08036], dirTo: [40.84773663565816, 14.244148539531599],
+        url: "https://pafleg.it/",
+        dirLabel: { en:"→ Montesanto", it:"→ Montesanto", fr:"→ Montesanto", es:"→ Montesanto" },
+        travelTip: { en:"🚆 From Montesanto take the Cumana train to 'Fusaro' (~35 min), then a local bus or taxi to the castle. Opening hours and tickets: Website button.", it:"🚆 Da Montesanto prendi la Cumana fino a 'Fusaro' (~35 min), poi bus locale o taxi fino al castello. Orari e biglietti: tasto Sito web.", fr:"🚆 Depuis Montesanto, prenez le train Cumana jusqu'à « Fusaro » (~35 min), puis un bus local ou un taxi jusqu'au château. Horaires et billets : bouton Site web.", es:"🚆 Desde Montesanto toma el tren Cumana hasta 'Fusaro' (~35 min) y luego un autobús local o taxi hasta el castillo. Horarios y entradas: botón Sitio web." },
+        nome: { en:"Castle of Baia", it:"Castello di Baia", fr:"Château de Baïes", es:"Castillo de Baia" },
+        desc: {
+            en: "An Aragonese fortress on a headland over the Gulf of Pozzuoli. Inside is the Archaeological Museum of the Phlegraean Fields, with statues recovered from the sea at Baia, and from its terraces there is one of the finest views of the coast.",
+            it: "Una fortezza aragonese su un promontorio sul golfo di Pozzuoli. Dentro c'è il Museo archeologico dei Campi Flegrei, con le statue recuperate dal mare di Baia, e dalle terrazze si ha una delle viste più belle della costa.",
+            fr: "Une forteresse aragonaise sur un promontoire dominant le golfe de Pouzzoles. Elle abrite le Musée archéologique des Champs Phlégréens, avec les statues repêchées dans la mer de Baïes, et ses terrasses offrent l'une des plus belles vues de la côte.",
+            es: "Una fortaleza aragonesa sobre un promontorio frente al golfo de Pozzuoli. Dentro está el Museo Arqueológico de los Campos Flégreos, con las estatuas recuperadas del mar de Baia, y desde sus terrazas se tiene una de las mejores vistas de la costa."
+        },
+        distanza: { en:"~50 min by Cumana train and bus from Montesanto", it:"~50 min con Cumana e bus da Montesanto", fr:"~50 min en train Cumana et bus depuis Montesanto", es:"~50 min en tren Cumana y autobús desde Montesanto" }
+    },
+    {
+        id: "cuma", cat: "daytrip", catLabel: { en:"Phlegraean Fields", it:"Campi Flegrei", fr:"Champs Phl\u00E9gr\u00E9ens", es:"Campos Fl\u00E9greos" }, coor: [40.84861, 14.05361], dirTo: [40.84773663565816, 14.244148539531599],
+        url: "https://pafleg.it/",
+        dirLabel: { en:"→ Montesanto", it:"→ Montesanto", fr:"→ Montesanto", es:"→ Montesanto" },
+        travelTip: { en:"🚆 From Montesanto take the Cumana train to 'Fusaro' (~35 min), then a local bus or taxi to Cuma. Opening hours and tickets: Website button.", it:"🚆 Da Montesanto prendi la Cumana fino a 'Fusaro' (~35 min), poi bus locale o taxi fino a Cuma. Orari e biglietti: tasto Sito web.", fr:"🚆 Depuis Montesanto, prenez le train Cumana jusqu'à « Fusaro » (~35 min), puis un bus local ou un taxi jusqu'à Cumes. Horaires et billets : bouton Site web.", es:"🚆 Desde Montesanto toma el tren Cumana hasta 'Fusaro' (~35 min) y luego un autobús local o taxi hasta Cumas. Horarios y entradas: botón Sitio web." },
+        nome: { en:"Cumae and the Sibyl's Cave", it:"Cuma e l'Antro della Sibilla", fr:"Cumes et l'antre de la Sibylle", es:"Cumas y el Antro de la Sibila" },
+        desc: {
+            en: "The oldest Greek colony in mainland Italy, founded in the 8th century BC. A long trapezoidal tunnel carved into the tuff leads to the cave of the Sibyl, the prophetess sung by Virgil; above it, the acropolis among the pines looks out over the sea.",
+            it: "La più antica colonia greca dell'Italia continentale, fondata nell'VIII secolo a.C. Una lunga galleria trapezoidale scavata nel tufo porta all'antro della Sibilla, la profetessa cantata da Virgilio; sopra, l'acropoli tra i pini guarda il mare.",
+            fr: "La plus ancienne colonie grecque de l'Italie continentale, fondée au VIIIe siècle av. J.-C. Une longue galerie trapézoïdale creusée dans le tuf mène à l'antre de la Sibylle, la prophétesse chantée par Virgile ; au-dessus, l'acropole parmi les pins regarde la mer.",
+            es: "La colonia griega más antigua de la Italia continental, fundada en el siglo VIII a. C. Una larga galería trapezoidal excavada en la toba lleva al antro de la Sibila, la profetisa cantada por Virgilio; encima, la acrópolis entre pinos mira al mar."
+        },
+        distanza: { en:"~1 h by Cumana train and bus from Montesanto", it:"~1 h con Cumana e bus da Montesanto", fr:"~1 h en train Cumana et bus depuis Montesanto", es:"~1 h en tren Cumana y autobús desde Montesanto" }
     }
 ];
 
@@ -855,7 +926,17 @@ const PHOTO_CREDITS = {
     procida: { author:"Ekrem Canli", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Corricella_2016,_Procida_(2).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
         photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Corricella_2016%2C_Procida_%282%29.jpg/960px-Corricella_2016%2C_Procida_%282%29.jpg" },
     acqua: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_BW_2013-05-16_11-51-52_DxO.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
-        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Napoli_BW_2013-05-16_11-51-52_DxO.jpg/960px-Napoli_BW_2013-05-16_11-51-52_DxO.jpg" }
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Napoli_BW_2013-05-16_11-51-52_DxO.jpg/960px-Napoli_BW_2013-05-16_11-51-52_DxO.jpg" },
+    anfiteatro: { author:"ho visto nina volare from Italy", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Pozzuoli,_anfiteatro_Flavio_(17391941444).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pozzuoli%2C_anfiteatro_Flavio_%2817391941444%29.jpg/960px-Pozzuoli%2C_anfiteatro_Flavio_%2817391941444%29.jpg" },
+    macellum: { author:"Vojtěch Dostál", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Macellum,_Pozzuoli.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Macellum%2C_Pozzuoli.jpg/960px-Macellum%2C_Pozzuoli.jpg" },
+    baia: { author:"Lamberto Zannotti", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Bacoli_(NA)_Scavi_Terme_romane_2_Novembre_2013_-_panoramio.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Bacoli_%28NA%29_Scavi_Terme_romane_2_Novembre_2013_-_panoramio.jpg/960px-Bacoli_%28NA%29_Scavi_Terme_romane_2_Novembre_2013_-_panoramio.jpg" },
+    castellobaia: { author:"Norbert Nagel", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Baia_Castello_-_Castello_di_Baia_-_Castello_Aragonese_-_near_Pozzuoli_-_Campania_-_Italy_-_July_11th_2013_-_01.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Baia_Castello_-_Castello_di_Baia_-_Castello_Aragonese_-_near_Pozzuoli_-_Campania_-_Italy_-_July_11th_2013_-_01.jpg/960px-Baia_Castello_-_Castello_di_Baia_-_Castello_Aragonese_-_near_Pozzuoli_-_Campania_-_Italy_-_July_11th_2013_-_01.jpg" },
+    cuma: { author:"DanieleDaniele1", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Cuma_-_Antro_della_Sibilla.JPG", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Cuma_-_Antro_della_Sibilla.JPG/960px-Cuma_-_Antro_della_Sibilla.JPG" }
 };
 
 // icon: disegno 24\u00D724 a tratto, usato quando un luogo non ha la foto
