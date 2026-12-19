@@ -6,7 +6,7 @@
 const POI_DATA = [
     {
         id: "plebiscito", cat: "monument", coor: [40.8359, 14.2488],
-        url: "https://www.palazzorealenapoli.it/",
+        url: "https://palazzorealedinapoli.org/",
         nome: {
             en: "Royal Palace of Naples",
             it: "Palazzo Reale di Napoli",
