@@ -159,7 +159,7 @@ function renderHotelInfo(lang) {
             </a>
             <a class="hotel-contact-btn" href="https://www.google.com/maps/search/?api=1&query=Piazza+Carit%C3%A0+32+Napoli" target="_blank" style="margin-top:4px">
                 <div class="hotel-contact-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.75 7-13a7 7 0 0 0-14 0c0 5.25 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
                 </div>
                 <div class="hotel-contact-text">
                     <span>${s.address_title}</span>
