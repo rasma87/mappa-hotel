@@ -1924,12 +1924,11 @@ function setMobileFilter(cat) {
 function mobilePoi(id) {
     const poi = POI_DATA.find(p => p.id === id);
     if (!poi) return;
-    // Il pannello mezza-altezza copre la parte bassa della mappa:
-    // sposta il centro così il POI cade nella metà visibile in alto
+    // Scelto un luogo, la lista si chiude e la mappa si centra sul luogo, a tutto schermo.
     // Almeno lo zoom in cui i luoghi non sono raggruppati, così il segnaposto si vede
+    mobileTab('map');
     const zoom = Math.max(map.getZoom(), POI_CLUSTER_OFF_ZOOM);
-    const pt = map.project(poi.coor, zoom).add([0, map.getSize().y * 0.25]);
-    map.setView(map.unproject(pt, zoom), zoom, { animate: true });
+    map.setView(poi.coor, zoom, { animate: true });
 }
 
 
