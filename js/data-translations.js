@@ -88,19 +88,21 @@ const HOTEL_STRINGS = {
 
 function renderHotelInfo(lang) {
     const s = HOTEL_STRINGS[lang] || HOTEL_STRINGS.en;
+    const h = CURRENT_HOTEL;
+    const address = h.address ? (h.address[lang] || h.address.en) : s.address_value;
     const el = document.getElementById("panel-tab-hotel");
     el.innerHTML = `
         <div style="padding:0 0 20px">
-            <img src="img/logo-hotel.png" style="width:100%;height:auto;display:block;object-fit:contain">
+            <img src="${h.logo}" alt="${h.name}" style="width:100%;height:auto;display:block;object-fit:contain">
         </div>
 
         <div style="display:flex;justify-content:center;gap:8px;padding:0 0 20px">
             ${ ['it','en','fr','es'].map(l => `<button onclick="setLang('${l}')" class="lang-btn${l===lang?' active':''}" style="touch-action:manipulation">${l.toUpperCase()}</button>`).join('') }
         </div>
 
-        <div class="hotel-info-section">
+        ${ h.reception || h.checkin ? `<div class="hotel-info-section">
             <div class="hotel-info-title">${s.reception_title}</div>
-            <div class="hotel-info-card">
+            ${ h.reception ? `<div class="hotel-info-card">
                 <div class="hotel-info-row">
                     <div class="hotel-info-icon">
                         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -117,8 +119,8 @@ function renderHotelInfo(lang) {
                         <p>${s.reception_desc}</p>
                     </div>
                 </div>
-            </div>
-            <div class="hotel-info-card">
+            </div>` : '' }
+            ${ h.checkin ? `<div class="hotel-info-card">
                 <div class="hotel-info-row">
                     <div class="hotel-info-icon">
                         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -131,20 +133,20 @@ function renderHotelInfo(lang) {
                         <p>${s.checkin_desc}</p>
                     </div>
                 </div>
-            </div>
-        </div>
+            </div>` : '' }
+        </div>` : '' }
 
-        <div class="hotel-info-section">
+        ${ h.doorCode ? `<div class="hotel-info-section">
             <div class="hotel-info-title">${s.door_title}</div>
             <div class="hotel-code-box" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px">
                 <div class="hotel-code-sub" style="margin-top:0;color:#aaa;font-size:0.7rem;flex:1">${s.door_sub}</div>
-                <div class="hotel-code-value" style="font-size:1.5rem;letter-spacing:4px;flex-shrink:0">17+ok</div>
+                <div class="hotel-code-value" style="font-size:1.5rem;letter-spacing:4px;flex-shrink:0">${h.doorCode}</div>
             </div>
-        </div>
+        </div>` : '' }
 
         <div class="hotel-info-section">
             <div class="hotel-info-title">${s.contacts_title}</div>
-            <a class="hotel-contact-btn" href="tel:+390811847088">
+            ${ h.phone ? `<a class="hotel-contact-btn" href="${h.phone.href}">
                 <div class="hotel-contact-icon phone">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" fill="#1565C0"/>
@@ -152,11 +154,11 @@ function renderHotelInfo(lang) {
                 </div>
                 <div class="hotel-contact-text">
                     <span>${s.phone_label}</span>
-                    <strong>+39 081-18470880</strong>
+                    <strong>${h.phone.label}</strong>
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
-            </a>
-            <a class="hotel-contact-btn" href="https://wa.me/393939124682" target="_blank">
+            </a>` : '' }
+            ${ h.whatsapp ? `<a class="hotel-contact-btn" href="${h.whatsapp.href}" target="_blank">
                 <div class="hotel-contact-icon whatsapp">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="#2E7D32"/>
@@ -165,11 +167,11 @@ function renderHotelInfo(lang) {
                 </div>
                 <div class="hotel-contact-text">
                     <span>${s.whatsapp_label}</span>
-                    <strong>+39 393-9124682</strong>
+                    <strong>${h.whatsapp.label}</strong>
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
-            </a>
-            <a class="hotel-contact-btn" href="https://www.google.com/maps/search/?api=1&query=Piazza+Carit%C3%A0+32+Napoli" target="_blank" style="margin-top:4px">
+            </a>` : '' }
+            <a class="hotel-contact-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.addressQuery)}" target="_blank" style="margin-top:4px">
                 <div class="hotel-contact-icon" style="background:#FFF3E0">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#C9A84C"/>
@@ -177,13 +179,13 @@ function renderHotelInfo(lang) {
                 </div>
                 <div class="hotel-contact-text">
                     <span>${s.address_title}</span>
-                    <strong>${s.address_value}</strong>
+                    <strong>${address}</strong>
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
             </a>
         </div>
 
-        <div class="hotel-info-section">
+        ${ h.wifi ? `<div class="hotel-info-section">
             <div class="hotel-info-title">${s.wifi_title}</div>
             <div class="hotel-info-card">
                 <div class="hotel-info-row">
@@ -198,7 +200,7 @@ function renderHotelInfo(lang) {
                     </div>
                 </div>
             </div>
-        </div>
+        </div>` : '' }
 
         <details class="hotel-credits">
             <summary>${s.credits_title}</summary>

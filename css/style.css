@@ -354,6 +354,8 @@
             #mobile-header { top:0; left:0; right:0; transform:none; height:calc(var(--bar-h) + env(safe-area-inset-top, 0px)); padding:env(safe-area-inset-top, 0px) 0 0; border-radius:0; justify-content:center; background:#1C1C1C; box-shadow:0 2px 12px rgba(0,0,0,0.25); }
             #mobile-header > div { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:0.85rem; letter-spacing:3px; text-transform:uppercase; line-height:1; }
             #mobile-header span { font-size:0.5rem; letter-spacing:3.5px; }
+            /* Nomi d'hotel lunghi (es. Art Resort Galleria Umberto): più stretti, per non toccare meteo e lingua */
+            #mobile-header > div.long-name { font-size:0.68rem; letter-spacing:1.2px; }
             #weather-chip { top:calc(env(safe-area-inset-top, 0px) + var(--bar-h) / 2); right:auto; left:8px; transform:translateY(-50%); z-index:910; background:transparent; border:none; padding:6px; backdrop-filter:none; }
             #mobile-lang { top:calc(env(safe-area-inset-top, 0px) + var(--bar-h) / 2); right:8px; transform:translateY(-50%); z-index:910; gap:3px; }
             #mobile-lang .lang-btn { padding:4px 6px; backdrop-filter:none; background:transparent; border-color:#555; }

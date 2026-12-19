@@ -113,7 +113,45 @@ function mobilePoi(id) {
 }
 
 
-const HOTEL = { coor:[40.844445798762386, 14.2496106966444] };
+const HOTEL = { coor: CURRENT_HOTEL.coor };   // hotel scelto dal link (data-hotels.js)
+const hotelNameHtml = () => '<b style="font-family:var(--font)">' + CURRENT_HOTEL.name + '</b>';
+
+// Nome, logo e icona dell'hotel scelto: titolo, barra in alto, pannello, icona sul telefono
+(function applyHotelBranding() {
+    const h = CURRENT_HOTEL;
+    document.title = h.name + " \u2013 Guest Guide";
+    const mob = document.querySelector("#mobile-header > div");
+    if (mob && mob.firstChild && mob.firstChild.nodeType === 3) mob.firstChild.nodeValue = h.name + " ";
+    if (mob) mob.classList.toggle("long-name", h.name.length > 18);
+    document.querySelectorAll("#panel-header .hotel-logo-img").forEach(img => { img.src = h.logo; img.alt = h.name; });
+    if (HOTEL_ID !== "soulart") {
+        const manifest = document.querySelector('link[rel="manifest"]');
+        if (manifest) manifest.href = "manifest-" + HOTEL_ID + ".json";
+        const appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+        if (appTitle) appTitle.content = h.short;
+        const touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
+        if (touchIcon) touchIcon.href = h.logo;
+    }
+})();
+
+// Distanza dall'hotel: per il Soul Art quella scritta a mano; per gli altri hotel i tragitti a piedi
+// si calcolano dalla posizione: 0,014 minuti per metro in linea d'aria, la media dei tempi scritti
+// a mano per il Soul Art (le strade non sono dritte, quindi è meno di una camminata ideale). Treni, aliscafi, funicolari
+// e autobus restano come scritti in data-poi.js.
+const WALK_MIN_PER_M = 0.014;
+const POI_HERE_M = 60;   // un luogo così vicino è l'hotel stesso (es. la Galleria per l'Art Resort)
+const WALK_UNIT = { en:"walk", it:"a piedi", fr:"\u00E0 pied", es:"a pie" };
+const HERE_TEXT = { en:"The hotel is here", it:"L'hotel \u00E8 qui", fr:"L'h\u00F4tel est ici", es:"El hotel est\u00E1 aqu\u00ED" };
+function poiDistanceText(poi) {
+    const written = typeof poi.distanza === "object" ? (poi.distanza[currentLang] || poi.distanza.en) : poi.distanza;
+    if (CURRENT_HOTEL.handDistances) return written;
+    const walkOnly = typeof poi.distanza === "object" && /^~\d+ min walk$/.test(poi.distanza.en);
+    if (!walkOnly) return written;
+    const metres = L.latLng(HOTEL.coor).distanceTo(poi.coor);
+    if (metres < POI_HERE_M) return HERE_TEXT[currentLang] || HERE_TEXT.en;
+    const minutes = Math.max(2, Math.round(metres * WALK_MIN_PER_M));
+    return "~" + minutes + " min " + (WALK_UNIT[currentLang] || WALK_UNIT.en);
+}
 const imgCache = {};
 let currentLang = "it";
 let currentOpenPoi = null;
@@ -137,10 +175,11 @@ L.Control.MapCredit = L.Control.extend({
 new L.Control.MapCredit({ position:"bottomright" }).addTo(map);
 
 const hotelIcon = L.divIcon({
-    html:'<div class="hotel-marker-wrap"><img src="img/logo-hotel.png" alt="SA"></div>',
+    html:'<div class="hotel-marker-wrap"><img src="' + CURRENT_HOTEL.logo + '" alt="' + CURRENT_HOTEL.short + '"></div>',
     className:"", iconSize:[44,44], iconAnchor:[22,22], popupAnchor:[0,-26]
 });
-const hotelMarker = L.marker(HOTEL.coor, { icon:hotelIcon }).addTo(map);
+// zIndexOffset: l'hotel resta sopra i cerchi dei luoghi vicini
+const hotelMarker = L.marker(HOTEL.coor, { icon:hotelIcon, zIndexOffset:1000 }).addTo(map);
 
 // ── ANIMAZIONE DI APERTURA ────────────────────────────────────────────────────
 // Il logo dello splash si rimpicciolisce e vola sul segnaposto dell'hotel, che compare
@@ -238,7 +277,10 @@ POI_DATA.forEach((poi, index) => {
         className:"", iconSize:[size,size], iconAnchor:[size / 2, size / 2], popupAnchor:[0, -(size / 2 + 2)]
     });
     const marker = L.marker(poi.coor, { icon, poiId: poi.id });
-    poiLayer.addLayer(marker);
+    // Il luogo in cui si trova l'hotel (es. la Galleria per l'Art Resort) resta nella lista ma
+    // non ha un segnaposto suo: starebbe sotto quello dell'hotel
+    const isHotelItself = map.distance(HOTEL.coor, poi.coor) < POI_HERE_M;
+    if (!isHotelItself) poiLayer.addLayer(marker);
     marker.on("click", () => { map.setView(poi.coor, 16, {animate:true}); openDetail(poi); });
     poiMarkers[poi.id] = marker;
 
@@ -328,7 +370,7 @@ function openDetail(poi) {
     document.getElementById("detail-desc").textContent = poi.desc[currentLang] || poi.desc.en;
     loadImage(poi);
 
-    const dist = typeof poi.distanza === "object" ? (poi.distanza[currentLang] || poi.distanza.en) : poi.distanza;
+    const dist = poiDistanceText(poi);
     document.getElementById("detail-meta").innerHTML =
         '<div class="meta-item"><span class="meta-icon">\u{1F4CD}</span><div><span class="meta-label">' + t.fromHotel + '</span><span class="meta-value">' + dist + '</span></div></div>';
 
@@ -403,7 +445,7 @@ function setLang(lang) {
     document.getElementById("f-daytrip").textContent = t.daytrip;
 
     // Hotel popup
-    hotelMarker.setPopupContent('<b style="font-family:var(--font)">Soul Art Hotel</b><br><small style="color:#888">' + t.youAreHere + '</small>');
+    hotelMarker.setPopupContent(hotelNameHtml() + '<br><small style="color:#888">' + t.youAreHere + '</small>');
 
     // List items
     document.querySelectorAll(".poi-item").forEach(item => {
@@ -830,7 +872,7 @@ window.addEventListener("online", loadWeather);
 setInterval(refreshWeatherIfDue, 5 * 60 * 1000);
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
-hotelMarker.bindPopup('<b style="font-family:var(--font)">Soul Art Hotel</b><br><small style="color:#888">' + T.it.youAreHere + '</small>');
+hotelMarker.bindPopup(hotelNameHtml() + '<br><small style="color:#888">' + T.it.youAreHere + '</small>');
 switchTab('places');
 setLang("it");
 if (introPlaying && window.innerWidth <= 680) {
@@ -859,7 +901,7 @@ const tipUi = () => TIPS_UI[currentLang] || TIPS_UI.en;
 
 function renderTips(target) {
     const ui = tipUi();
-    const wa = "https://wa.me/393939124682";
+    const wa = CURRENT_HOTEL.whatsapp ? CURRENT_HOTEL.whatsapp.href : null;
     const cards = TIPS.map(tip => {
         const open = tip.id === tipOpenId;
         let body = '<p class="tip-lead">' + tipText(tip.lead) + '</p>';
@@ -878,14 +920,14 @@ function renderTips(target) {
         }
         body += '<div class="tip-actions">';
         if (tip.stops) body += '<button type="button" class="tip-btn dark" onclick="showTipOnMap(\'' + tip.id + '\')">' + (tipShownId === tip.id ? ui.hideMap : ui.showMap) + '</button>';
-        body += '<a class="tip-btn" href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a></div>';
+        body += (wa ? '<a class="tip-btn" href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a>' : '') + '</div>';
         return '<div class="tip' + (open ? ' open' : '') + '"><button type="button" class="tip-q" onclick="toggleTip(\'' + tip.id + '\')">' +
             '<span>' + tipText(tip.q) + '</span><span class="tip-sign">' + (open ? '\u2212' : '+') + '</span></button>' +
             (open ? '<div class="tip-body">' + body + '</div>' : '') + '</div>';
     }).join("");
     target.innerHTML = '<div class="tips"><div class="tips-draft">' + ui.draft + '</div>' +
         '<div class="tips-title">' + ui.title + '</div>' + cards +
-        '<div class="tips-foot">' + ui.notFound + ' <a href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a>' +
+        '<div class="tips-foot">' + (wa ? ui.notFound + ' <a href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a>' : '') +
         '<div class="tips-updated">' + tipText(TIPS_UPDATED) + '</div></div></div>';
 }
 
