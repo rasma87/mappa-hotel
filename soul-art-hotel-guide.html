@@ -734,8 +734,8 @@ const T = {
     en: {
         subtitle: "Guest Guide",
         all: "All", monument: "Monuments", museum: "Museums",
-        transport: "Transport", nature: "Viewpoints", daytrip: "Day Trips",
-        catLabel: { monument:"Monument", museum:"Museum", transport:"Transport", nature:"Viewpoint", daytrip:"Day Trip" },
+        transport: "Transport", nature: "Viewpoints", daytrip: "Islands & Ruins",
+        catLabel: { monument:"Monument", museum:"Museum", transport:"Transport", nature:"Viewpoint", daytrip:"Day Trip" },   // ogni gita ha la sua etichetta (Island/Ruins) in data-poi.js,
         fromHotel: "From the hotel",
         hours: "Hours", tickets: "Tickets",
         ticketTitle: "\u{1F550} Opening Hours & Tickets",
@@ -748,7 +748,7 @@ const T = {
     it: {
         subtitle: "Guest Guide",
         all: "Tutti", monument: "Monumenti", museum: "Musei",
-        transport: "Trasporti", nature: "Panoramici", daytrip: "Gite",
+        transport: "Trasporti", nature: "Panoramici", daytrip: "Isole e scavi",
         catLabel: { monument:"Monumento", museum:"Museo", transport:"Trasporti", nature:"Punto Panoramico", daytrip:"Gita di un giorno" },
         fromHotel: "Dall'hotel",
         hours: "Orari", tickets: "Biglietti",
@@ -762,7 +762,7 @@ const T = {
     fr: {
         subtitle: "Guest Guide",
         all: "Tout", monument: "Monuments", museum: "Mus\u00E9es",
-        transport: "Transports", nature: "Points de vue", daytrip: "Excursions",
+        transport: "Transports", nature: "Points de vue", daytrip: "\u00CEles et ruines",
         catLabel: { monument:"Monument", museum:"Mus\u00E9e", transport:"Transport", nature:"Point de vue", daytrip:"Excursion" },
         fromHotel: "De l'h\u00F4tel",
         hours: "Horaires", tickets: "Billets",
@@ -776,7 +776,7 @@ const T = {
     es: {
         subtitle: "Guest Guide",
         all: "Todo", monument: "Monumentos", museum: "Museos",
-        transport: "Transportes", nature: "Miradores", daytrip: "Excursiones",
+        transport: "Transportes", nature: "Miradores", daytrip: "Islas y ruinas",
         catLabel: { monument:"Monumento", museum:"Museo", transport:"Transporte", nature:"Mirador", daytrip:"Excursión" },
         fromHotel: "Desde el hotel",
         hours: "Horario", tickets: "Entradas",
@@ -1393,7 +1393,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "pompei", cat: "daytrip", coor: [40.74927, 14.48541], dirTo: [40.85314, 14.26879],
+        id: "pompei", cat: "daytrip", catLabel: { en:"Ruins", it:"Scavi", fr:"Ruines", es:"Ruinas" }, coor: [40.74927, 14.48541], dirTo: [40.85314, 14.26879],
         url: "https://pompeiisites.org/",
         dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
         travelTip: { en:"🚉 From Napoli Centrale take the Circumvesuviana (direction Sorrento) to 'Pompei Scavi – Villa dei Misteri' — about 35 min, €2.80 each way.", it:"🚉 Da Napoli Centrale prendi la Circumvesuviana (dir. Sorrento) fino a 'Pompei Scavi – Villa dei Misteri' — circa 35 min, €2,80 a/r.", fr:"🚉 Depuis Napoli Centrale, prenez la Circumvésuvienne (dir. Sorrento) jusqu'à 'Pompei Scavi – Villa dei Misteri' — environ 35 min, 2,80 € l'aller.", es:"🚉 Desde Napoli Centrale toma la Circumvesuviana (dir. Sorrento) hasta 'Pompei Scavi – Villa dei Misteri' — unos 35 min, 2,80 € ida." },
@@ -1420,7 +1420,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "ercolano", cat: "daytrip", coor: [40.80560, 14.34820], dirTo: [40.85314, 14.26879],
+        id: "ercolano", cat: "daytrip", catLabel: { en:"Ruins", it:"Scavi", fr:"Ruines", es:"Ruinas" }, coor: [40.80560, 14.34820], dirTo: [40.85314, 14.26879],
         url: "https://ercolano.cultura.gov.it/",
         dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
         travelTip: { en:"🚉 From Napoli Centrale take the Circumvesuviana (direction Sorrento) to 'Ercolano Scavi' — about 20 min, €2.50 each way.", it:"🚉 Da Napoli Centrale prendi la Circumvesuviana (dir. Sorrento) fino a 'Ercolano Scavi' — circa 20 min, €2,50 a/r.", fr:"🚉 Depuis Napoli Centrale, prenez la Circumvésuvienne (dir. Sorrento) jusqu'à 'Ercolano Scavi' — environ 20 min, 2,50 € l'aller.", es:"🚉 Desde Napoli Centrale toma la Circumvesuviana (dir. Sorrento) hasta 'Ercolano Scavi' — unos 20 min, 2,50 € ida." },
@@ -1447,7 +1447,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "capri", cat: "daytrip", coor: [40.55008, 14.22907], dirTo: [40.83820, 14.25479],
+        id: "capri", cat: "daytrip", catLabel: { en:"Island", it:"Isola", fr:"\u00CEle", es:"Isla" }, coor: [40.55008, 14.22907], dirTo: [40.83820, 14.25479],
         url: "https://www.traghetti-ischia.info/porti/capri",
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
@@ -1471,7 +1471,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "ischia", cat: "daytrip", coor: [40.73680, 13.90056], dirTo: [40.83820, 14.25479],
+        id: "ischia", cat: "daytrip", catLabel: { en:"Island", it:"Isola", fr:"\u00CEle", es:"Isla" }, coor: [40.73680, 13.90056], dirTo: [40.83820, 14.25479],
         url: "https://www.traghetti-ischia.info/",
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
@@ -1495,7 +1495,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "procida", cat: "daytrip", coor: [40.75817, 14.02820], dirTo: [40.83820, 14.25479],
+        id: "procida", cat: "daytrip", catLabel: { en:"Island", it:"Isola", fr:"\u00CEle", es:"Isla" }, coor: [40.75817, 14.02820], dirTo: [40.83820, 14.25479],
         url: "https://www.traghetti-ischia.info/porti/procida",
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
@@ -1910,7 +1910,7 @@ function renderMobilePlaces() {
         return '<div onclick="mobilePoi(\'' + poi.id + '\')" style="padding:10px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer">' +
             poiBadgeHtml(poi, "poi-thumb") +
             '<div><div style="font-family:var(--font);font-size:1rem;font-weight:600;color:var(--dark)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
-            '<div style="font-size:0.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">' + t.catLabel[poi.cat] + '</div></div></div>';
+            '<div style="font-size:0.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">' + catLabelOf(poi, t) + '</div></div></div>';
     }).join('');
 
     inner.innerHTML = filterBar + '<div>' + list + '</div>';
@@ -1935,6 +1935,8 @@ function mobilePoi(id) {
 
 const HOTEL = { coor:[40.844445798762386, 14.2496106966444] };
 const imgCache = {};
+// Etichetta della categoria: un luogo può averne una sua (es. Isola / Scavi per le gite)
+function catLabelOf(poi, t) { return poi.catLabel ? (poi.catLabel[currentLang] || poi.catLabel.en) : t.catLabel[poi.cat]; }
 
 // ── MAPPE PER LE INDICAZIONI ─────────────────────────────────────────────────
 // Su iPhone e iPad Google Maps può mancare (senza app si apre nel browser, scomodo):
@@ -2167,7 +2169,7 @@ function openDetail(poi) {
     const cat = CATEGORIE[poi.cat];
 
     const catEl = document.getElementById("detail-category");
-    catEl.textContent = t.catLabel[poi.cat];
+    catEl.textContent = catLabelOf(poi, t);
     catEl.style.setProperty("--c", cat.color);
     document.getElementById("detail-name").textContent = poi.nome[currentLang] || poi.nome.en;
     document.getElementById("detail-desc").textContent = poi.desc[currentLang] || poi.desc.en;
@@ -2260,7 +2262,7 @@ function setLang(lang) {
         const poi = POI_DATA.find(p => p.id === item.dataset.id);
         if (!poi) return;
         item.querySelector(".poi-name").textContent = poi.nome[lang] || poi.nome.en;
-        item.querySelector(".poi-cat-label").textContent = t.catLabel[poi.cat];
+        item.querySelector(".poi-cat-label").textContent = catLabelOf(poi, t);
     });
 
     // Re-render open card if any

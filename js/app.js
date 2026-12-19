@@ -87,7 +87,7 @@ function renderMobilePlaces() {
         return '<div onclick="mobilePoi(\'' + poi.id + '\')" style="padding:10px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer">' +
             poiBadgeHtml(poi, "poi-thumb") +
             '<div><div style="font-family:var(--font);font-size:1rem;font-weight:600;color:var(--dark)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
-            '<div style="font-size:0.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">' + t.catLabel[poi.cat] + '</div></div></div>';
+            '<div style="font-size:0.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">' + catLabelOf(poi, t) + '</div></div></div>';
     }).join('');
 
     inner.innerHTML = filterBar + '<div>' + list + '</div>';
@@ -112,6 +112,8 @@ function mobilePoi(id) {
 
 const HOTEL = { coor:[40.844445798762386, 14.2496106966444] };
 const imgCache = {};
+// Etichetta della categoria: un luogo può averne una sua (es. Isola / Scavi per le gite)
+function catLabelOf(poi, t) { return poi.catLabel ? (poi.catLabel[currentLang] || poi.catLabel.en) : t.catLabel[poi.cat]; }
 
 // ── MAPPE PER LE INDICAZIONI ─────────────────────────────────────────────────
 // Su iPhone e iPad Google Maps può mancare (senza app si apre nel browser, scomodo):
@@ -344,7 +346,7 @@ function openDetail(poi) {
     const cat = CATEGORIE[poi.cat];
 
     const catEl = document.getElementById("detail-category");
-    catEl.textContent = t.catLabel[poi.cat];
+    catEl.textContent = catLabelOf(poi, t);
     catEl.style.setProperty("--c", cat.color);
     document.getElementById("detail-name").textContent = poi.nome[currentLang] || poi.nome.en;
     document.getElementById("detail-desc").textContent = poi.desc[currentLang] || poi.desc.en;
@@ -437,7 +439,7 @@ function setLang(lang) {
         const poi = POI_DATA.find(p => p.id === item.dataset.id);
         if (!poi) return;
         item.querySelector(".poi-name").textContent = poi.nome[lang] || poi.nome.en;
-        item.querySelector(".poi-cat-label").textContent = t.catLabel[poi.cat];
+        item.querySelector(".poi-cat-label").textContent = catLabelOf(poi, t);
     });
 
     // Re-render open card if any

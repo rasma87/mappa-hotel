@@ -577,7 +577,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "pompei", cat: "daytrip", coor: [40.74927, 14.48541], dirTo: [40.85314, 14.26879],
+        id: "pompei", cat: "daytrip", catLabel: { en:"Ruins", it:"Scavi", fr:"Ruines", es:"Ruinas" }, coor: [40.74927, 14.48541], dirTo: [40.85314, 14.26879],
         url: "https://pompeiisites.org/",
         dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
         travelTip: { en:"🚉 From Napoli Centrale take the Circumvesuviana (direction Sorrento) to 'Pompei Scavi – Villa dei Misteri' — about 35 min, €2.80 each way.", it:"🚉 Da Napoli Centrale prendi la Circumvesuviana (dir. Sorrento) fino a 'Pompei Scavi – Villa dei Misteri' — circa 35 min, €2,80 a/r.", fr:"🚉 Depuis Napoli Centrale, prenez la Circumvésuvienne (dir. Sorrento) jusqu'à 'Pompei Scavi – Villa dei Misteri' — environ 35 min, 2,80 € l'aller.", es:"🚉 Desde Napoli Centrale toma la Circumvesuviana (dir. Sorrento) hasta 'Pompei Scavi – Villa dei Misteri' — unos 35 min, 2,80 € ida." },
@@ -604,7 +604,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "ercolano", cat: "daytrip", coor: [40.80560, 14.34820], dirTo: [40.85314, 14.26879],
+        id: "ercolano", cat: "daytrip", catLabel: { en:"Ruins", it:"Scavi", fr:"Ruines", es:"Ruinas" }, coor: [40.80560, 14.34820], dirTo: [40.85314, 14.26879],
         url: "https://ercolano.cultura.gov.it/",
         dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
         travelTip: { en:"🚉 From Napoli Centrale take the Circumvesuviana (direction Sorrento) to 'Ercolano Scavi' — about 20 min, €2.50 each way.", it:"🚉 Da Napoli Centrale prendi la Circumvesuviana (dir. Sorrento) fino a 'Ercolano Scavi' — circa 20 min, €2,50 a/r.", fr:"🚉 Depuis Napoli Centrale, prenez la Circumvésuvienne (dir. Sorrento) jusqu'à 'Ercolano Scavi' — environ 20 min, 2,50 € l'aller.", es:"🚉 Desde Napoli Centrale toma la Circumvesuviana (dir. Sorrento) hasta 'Ercolano Scavi' — unos 20 min, 2,50 € ida." },
@@ -631,7 +631,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "capri", cat: "daytrip", coor: [40.55008, 14.22907], dirTo: [40.83820, 14.25479],
+        id: "capri", cat: "daytrip", catLabel: { en:"Island", it:"Isola", fr:"\u00CEle", es:"Isla" }, coor: [40.55008, 14.22907], dirTo: [40.83820, 14.25479],
         url: "https://www.traghetti-ischia.info/porti/capri",
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
@@ -655,7 +655,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "ischia", cat: "daytrip", coor: [40.73680, 13.90056], dirTo: [40.83820, 14.25479],
+        id: "ischia", cat: "daytrip", catLabel: { en:"Island", it:"Isola", fr:"\u00CEle", es:"Isla" }, coor: [40.73680, 13.90056], dirTo: [40.83820, 14.25479],
         url: "https://www.traghetti-ischia.info/",
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
@@ -679,7 +679,7 @@ const POI_DATA = [
         }
     },
     {
-        id: "procida", cat: "daytrip", coor: [40.75817, 14.02820], dirTo: [40.83820, 14.25479],
+        id: "procida", cat: "daytrip", catLabel: { en:"Island", it:"Isola", fr:"\u00CEle", es:"Isla" }, coor: [40.75817, 14.02820], dirTo: [40.83820, 14.25479],
         url: "https://www.traghetti-ischia.info/porti/procida",
         urlLabel: { en:"Ferry timetables", it:"Orari traghetti", fr:"Horaires des ferries", es:"Horarios de ferris" },
         dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
