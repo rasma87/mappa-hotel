@@ -1924,15 +1924,12 @@ function setMobileFilter(cat) {
 function mobilePoi(id) {
     const poi = POI_DATA.find(p => p.id === id);
     if (!poi) return;
-    // Scelto un luogo, la lista si chiude (lo fa openDetail) e si apre la scheda del luogo.
-    // La scheda copre la parte bassa della mappa: il luogo va al centro della parte visibile sopra.
+    // Scelto un luogo, la lista si chiude e la mappa si centra sul luogo, a tutto schermo.
+    // Niente scheda: l'utente ha preferito così (la scheda si apre toccando il segnaposto).
     // Almeno lo zoom in cui i luoghi non sono raggruppati, così il segnaposto si vede
-    openDetail(poi);
-    const card = document.getElementById('detail-card');
-    const cardH = Math.min(card.offsetHeight, map.getSize().y * 0.75);
+    mobileTab('map');
     const zoom = Math.max(map.getZoom(), POI_CLUSTER_OFF_ZOOM);
-    const pt = map.project(poi.coor, zoom).add([0, cardH / 2]);
-    map.setView(map.unproject(pt, zoom), zoom, { animate: true });
+    map.setView(poi.coor, zoom, { animate: true });
 }
 
 
