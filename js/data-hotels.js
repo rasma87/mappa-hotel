@@ -1,0 +1,45 @@
+// © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
+// ── HOTEL DELLA GUIDA ───────────────────────────────────────────────────────
+// Una sola guida per più hotel: il link sceglie l'hotel con ?hotel=<id>
+// (es. index.html?hotel=galleria). Senza ?hotel, o con un id sconosciuto, si apre il Soul Art.
+// Per aggiungere un hotel: una voce qui, il logo in img/logo-<id>.png (420×120, sfondo bianco)
+// e un manifest-<id>.json (nome e start_url con ?hotel=<id>, per l'icona sul telefono).
+// Un campo a null nasconde la sezione corrispondente nella scheda Hotel.
+
+const HOTELS = {
+    soulart: {
+        name: "Soul Art Hotel",
+        short: "Soul Art",
+        logo: "img/logo-hotel.png",
+        coor: [40.844445798762386, 14.2496106966444],
+        // Le distanze scritte in data-poi.js sono misurate da qui: si usano così come sono
+        handDistances: true,
+        phone: { href: "tel:+390811847088", label: "+39 081-18470880" },
+        whatsapp: { href: "https://wa.me/393939124682", label: "+39 393-9124682" },
+        addressQuery: "Piazza Carit\u00E0 32 Napoli",
+        address: null,          // null = usa address_value di HOTEL_STRINGS
+        doorCode: "44+ok",
+        reception: true, checkin: true, wifi: true
+    },
+    galleria: {
+        name: "Art Resort Galleria Umberto",
+        short: "Art Resort",
+        logo: "img/logo-galleria.png",   // PROVVISORIO: scritta al posto del logo vero
+        coor: [40.8386, 14.2494],         // PROVVISORIO: centro della Galleria, da confermare
+        handDistances: false,             // distanze a piedi calcolate dalla posizione dell'hotel
+        phone: null,
+        whatsapp: null,
+        addressQuery: "Galleria Umberto I 83 Napoli",
+        address: { it: "Galleria Umberto I, 83 \u2013 Napoli", en: "Galleria Umberto I, 83 \u2013 Naples",
+                   fr: "Galleria Umberto I, 83 \u2013 Naples", es: "Galleria Umberto I, 83 \u2013 N\u00E1poles" },
+        doorCode: null,
+        reception: false, checkin: false, wifi: false
+    }
+};
+
+const HOTEL_ID = (function () {
+    let id = null;
+    try { id = new URLSearchParams(location.search).get("hotel"); } catch (e) {}
+    return id && Object.prototype.hasOwnProperty.call(HOTELS, id) ? id : "soulart";
+})();
+const CURRENT_HOTEL = HOTELS[HOTEL_ID];

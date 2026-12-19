@@ -190,6 +190,18 @@ Su telefono zoom e "i" si nascondono mentre è aperto un pannello (Hotel, Luoghi
 
 ---
 
+## Più hotel con la stessa guida (BOZZA, non ancora su master)
+
+- Gli hotel sono in `js/data-hotels.js` (`HOTELS`): il link sceglie l'hotel con `?hotel=<id>`, es. `index.html?hotel=galleria`. Senza `?hotel`, o con un id sconosciuto, si apre il Soul Art: i link già distribuiti non cambiano.
+- Per ogni hotel: nome, logo (`img/logo-<id>.png`, 420×120 su bianco), coordinate, contatti, indirizzo, codice portone. Un campo a `null`/`false` nasconde quella parte della scheda Hotel.
+- Distanze: il Soul Art usa quelle scritte a mano in `data-poi.js` (`handDistances: true`); gli altri hotel calcolano i tragitti a piedi dalla posizione (`poiDistanceText()` in `app.js`, 0,014 min per metro in linea d'aria). Treni, aliscafi, funicolari e autobus restano come scritti.
+- Il luogo in cui si trova l'hotel (meno di 60 m) resta nella lista con "L'hotel è qui" ma non ha segnaposto.
+- Icona sul telefono: `manifest-<id>.json` con `start_url` che contiene `?hotel=<id>`, altrimenti l'icona riaprirebbe il Soul Art.
+- L'anteprima del link (WhatsApp) e il file unico restano del Soul Art.
+- Art Resort Galleria Umberto (`galleria`): logo e coordinate sono PROVVISORI (scritta al posto del logo; centro della Galleria); mancano telefono, WhatsApp, orari, Wi-Fi.
+
+---
+
 ## Copyright
 
 La guida è di **Raffaele Vatiero**, fatta di sua iniziativa e concessa in uso a Soul Art Hotel (la proprietà resta sua). Tutti i diritti riservati: file `LICENSE` (italiano e inglese, con l'elenco delle parti di terzi che mantengono le proprie licenze) e una riga "© 2026 Raffaele Vatiero" in cima a ogni file di codice, a `index.html` e quindi al file unico. Non è visibile agli ospiti. Ogni nuovo file di codice deve avere la stessa riga in cima.

@@ -120,6 +120,14 @@ try {
         const desk = await evalJs("({ list: document.querySelectorAll('#poi-list .poi-item').length, pois: POI_DATA.length })");
         check(desk.list === desk.pois, "lista Luoghi su computer", desk.list + " voci");
 
+        // Secondo hotel della catena (data-hotels.js): stesso codice, altro punto di partenza
+        await open(BASE + "index.html?hotel=galleria", 390, 844, true);
+        const other = await evalJs(`({ id: HOTEL_ID, header: document.querySelector('#mobile-header > div').textContent,
+            at: map.distance(HOTEL.coor, HOTELS.galleria.coor), manifest: document.querySelector('link[rel=manifest]').getAttribute('href'),
+            here: poiDistanceText(POI_DATA.find(p => p.id === 'galleria')), markers: poiLayer.getLayers().length, pois: POI_DATA.length })`);
+        check(other.id === "galleria" && other.header.includes("Art Resort") && other.at < 1 && other.manifest === "manifest-galleria.json"
+            && other.here.startsWith("L'hotel") && other.markers === other.pois - 1, "secondo hotel (?hotel=galleria)", other.header.trim());
+
         await open(BASE + "soul-art-hotel-guide.html", 1280, 800, false);
         const single = await evalJs("({ inline: typeof THUMBS_INLINE !== 'undefined', markers: poiLayer.getLayers().length, pois: POI_DATA.length })");
         check(single.inline && single.markers === single.pois, "file unico soul-art-hotel-guide.html", single.markers + " segnaposto");
