@@ -38,7 +38,7 @@ const HOTELS = {
                    fr: "Galleria Umberto I, 83 \u2013 Naples", es: "Galleria Umberto I, 83 \u2013 N\u00E1poles" },
         doorCode: null,
         reception: true,        // reception 24 ore (stesso testo del Soul Art)
-        checkin: false,         // orari di check-in/check-out da chiedere
+        checkin: true,          // check-in dalle 14, check-out entro le 11 (come il Soul Art)
         wifi: { name: "Hotel Art Resort", password: "ArtResort2016" }
     }
 };
