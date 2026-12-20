@@ -23,7 +23,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 67)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 68)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -69,7 +69,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 67;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 68;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -210,6 +210,8 @@ Coordinate: `[40.844445798762386, 14.2496106966444]` (in `js/app.js` → `const 
 - `TRANSIT_UI` → etichette multilingua pannello trasporti
 - `TRANSIT_STATIONS` → coordinate fermate per i marker sulla mappa
 - `STATION_STYLE` → colori e label di linee e fermate (M1 giallo, M2 blu, funicolari arancione): unico punto da cui cambiarli
+
+**Orari per giorno e capolinea**: campo `schedule` nell'oggetto linea (gruppi di giorni → righe `from`/`first`/`last`) → tabella al posto di Prima/Ultima. Usato per la Linea 1: Dom–Gio da Piscinola 6:00–22:30, da Centro Direzionale 6:15–23:00; Ven–Sab da Piscinola 6:00–1:20, da Centro Direzionale 6:15–1:32.
 
 **Chiusura funicolare**: campo `closureNote` nell'oggetto linea → banner rosso nel pannello.
 

@@ -94,6 +94,14 @@
         .transit-hour-item { background:white; border-radius:8px; padding:7px 10px; }
         .transit-hour-label { font-size:0.55rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:2px; }
         .transit-hour-value { font-size:0.8rem; font-weight:500; color:var(--dark); }
+        .transit-schedule { display:flex; flex-direction:column; gap:6px; }
+        .transit-sched-group { background:white; border-radius:8px; padding:7px 10px; }
+        .transit-sched-head, .transit-sched-row { display:grid; grid-template-columns:1fr 3.6rem 3.6rem; gap:4px; align-items:baseline; }
+        .transit-sched-head { font-size:0.55rem; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:3px; }
+        .transit-sched-head span:first-child { color:var(--dark); font-weight:600; }
+        .transit-sched-head span:not(:first-child), .transit-sched-row span:not(:first-child) { text-align:right; }
+        .transit-sched-row { font-size:0.74rem; color:var(--dark); padding:2px 0; }
+        .transit-sched-row span:not(:first-child) { font-weight:500; font-variant-numeric:tabular-nums; }
         .transit-freq { margin-top:6px; font-size:0.68rem; color:#666; display:flex; align-items:center; gap:5px; }
         .transit-freq::before { content:""; display:block; width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
         .transit-tip { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); border-radius:10px; padding:10px 12px; margin-top:14px; font-size:0.72rem; color:#6B5B2E; line-height:1.55; }
@@ -284,6 +292,9 @@
         .transit-hour-item              { background: var(--pb); border: 1px solid var(--pb2); }
         .transit-hour-label             { color: var(--pm); }
         .transit-hour-value             { color: var(--pt); }
+        .transit-sched-group            { background: var(--pb); border: 1px solid var(--pb2); }
+        .transit-sched-head             { color: var(--pm); }
+        .transit-sched-head span:first-child, .transit-sched-row { color: var(--pt); }
         .transit-freq                   { color: var(--pm); }
         .transit-freq::before           { background: var(--pa); }
         .transit-tip                    { background: #F4F4F4; border-color: #CCCCCC; color: #555; }
@@ -1778,9 +1789,18 @@ const TRANSIT = {
                 name: { en:"Line 1 \u2013 Piscinola / Centro Direzionale", it:"Linea 1 \u2013 Piscinola / Centro Direzionale", fr:"Ligne 1 \u2013 Piscinola / Centro Direzionale", es:"L\u00EDnea 1 \u2013 Piscinola / Centro Direzionale" },
                 sub:  { en:"Vomero \u00B7 Chiaia \u00B7 City Centre", it:"Vomero \u00B7 Chiaia \u00B7 Centro", fr:"Vomero \u00B7 Chiaia \u00B7 Centre-ville", es:"Vomero \u00B7 Chiaia \u00B7 Centro" },
                 icon:"M1",
-                first:"5:30", last:"23:00",
+                first:"6:00", last:"23:00",
+                // Orari per giorni e capolinea: se c'è "schedule" il pannello mostra questa tabella al posto di Prima/Ultima
+                schedule: [
+                    { days:{ en:"Sun\u2013Thu", it:"Dom\u2013Gio", fr:"Dim\u2013Jeu", es:"Dom\u2013Jue" }, rows:[
+                        { from:"Piscinola", first:"6:00", last:"22:30" },
+                        { from:"Centro Direzionale", first:"6:15", last:"23:00" } ] },
+                    { days:{ en:"Fri\u2013Sat", it:"Ven\u2013Sab", fr:"Ven\u2013Sam", es:"Vie\u2013S\u00E1b" }, rows:[
+                        { from:"Piscinola", first:"6:00", last:"1:20" },
+                        { from:"Centro Direzionale", first:"6:15", last:"1:32" } ] }
+                ],
                 freq: { en:"Every 6\u201310 min", it:"Ogni 6\u201310 min", fr:"Toutes les 6\u201310 min", es:"Cada 6\u201310 min" },
-                note: { en:"Until 2:00 on Fri & Sat nights", it:"Fino alle 2:00 ven. e sab. notte", fr:"Jusqu\u2019\u00E0 2h le ven. et sam.", es:"Hasta las 2:00 vier. y s\u00E1b." }
+                note: null
             },
             {
                 name: { en:"Line 2 \u2013 Pozzuoli / Gianturco", it:"Linea 2 \u2013 Pozzuoli / Gianturco", fr:"Ligne 2 \u2013 Pozzuoli / Gianturco", es:"L\u00EDnea 2 \u2013 Pozzuoli / Gianturco" },
@@ -1832,10 +1852,10 @@ const TRANSIT = {
 };
 
 const TRANSIT_UI = {
-    en: { metro:"Metro", funicolare:"Funiculars", first:"First", last:"Last", freq:"Frequency", tipTitle:"\uD83C\uDFAB Tickets & Fares", tip:"Single ticket (ANM): \u20AC1.30 \u00B7 valid 90 min on all lines. Daily pass: \u20AC4.50. Weekly: \u20AC15.80. Available at stations, tobacconists and ANM app." },
-    it: { metro:"Metro", funicolare:"Funicolari", first:"Prima", last:"Ultima", freq:"Frequenza", tipTitle:"\uD83C\uDFAB Biglietti & Tariffe", tip:"Biglietto singolo (ANM): \u20AC1,30 \u00B7 valido 90 min su tutte le linee. Giornaliero: \u20AC4,50. Settimanale: \u20AC15,80. Disponibile alle stazioni, tabaccherie e app ANM." },
-    fr: { metro:"M\u00E9tro", funicolare:"Funiculaires", first:"Premier", last:"Dernier", freq:"Fr\u00E9quence", tipTitle:"\uD83C\uDFAB Billets & Tarifs", tip:"Billet simple (ANM)\u00A0: \u20AC1,30 \u00B7 valable 90 min sur toutes les lignes. Journalier\u00A0: \u20AC4,50. Hebdomadaire\u00A0: \u20AC15,80. Disponible aux stations, bureaux de tabac et app ANM." },
-    es: { metro:"Metro", funicolare:"Funiculares", first:"Primero", last:"\u00DAltimo", freq:"Frecuencia", tipTitle:"\uD83C\uDFAB Billetes & Tarifas", tip:"Billete sencillo (ANM): \u20AC1,30 \u00B7 v\u00E1lido 90 min en todas las l\u00EDneas. Bono diario: \u20AC4,50. Semanal: \u20AC15,80. Disponible en estaciones, estancos y app ANM." }
+    en: { from:"from", metro:"Metro", funicolare:"Funiculars", first:"First", last:"Last", freq:"Frequency", tipTitle:"\uD83C\uDFAB Tickets & Fares", tip:"Single ticket (ANM): \u20AC1.30 \u00B7 valid 90 min on all lines. Daily pass: \u20AC4.50. Weekly: \u20AC15.80. Available at stations, tobacconists and ANM app." },
+    it: { from:"da", metro:"Metro", funicolare:"Funicolari", first:"Prima", last:"Ultima", freq:"Frequenza", tipTitle:"\uD83C\uDFAB Biglietti & Tariffe", tip:"Biglietto singolo (ANM): \u20AC1,30 \u00B7 valido 90 min su tutte le linee. Giornaliero: \u20AC4,50. Settimanale: \u20AC15,80. Disponibile alle stazioni, tabaccherie e app ANM." },
+    fr: { from:"depuis", metro:"M\u00E9tro", funicolare:"Funiculaires", first:"Premier", last:"Dernier", freq:"Fr\u00E9quence", tipTitle:"\uD83C\uDFAB Billets & Tarifs", tip:"Billet simple (ANM)\u00A0: \u20AC1,30 \u00B7 valable 90 min sur toutes les lignes. Journalier\u00A0: \u20AC4,50. Hebdomadaire\u00A0: \u20AC15,80. Disponible aux stations, bureaux de tabac et app ANM." },
+    es: { from:"desde", metro:"Metro", funicolare:"Funiculares", first:"Primero", last:"\u00DAltimo", freq:"Frecuencia", tipTitle:"\uD83C\uDFAB Billetes & Tarifas", tip:"Billete sencillo (ANM): \u20AC1,30 \u00B7 v\u00E1lido 90 min en todas las l\u00EDneas. Bono diario: \u20AC4,50. Semanal: \u20AC15,80. Disponible en estaciones, estancos y app ANM." }
 };
 
 // ── TRANSIT STATIONS ON MAP ───────────────────────────────────────────────────
@@ -2417,10 +2437,23 @@ function renderTransit(lang) {
             html += '<span class="transit-badge" style="background:' + lineStyle.bg + ';color:' + lineStyle.fg + ';border-radius:6px;font-size:0.58rem">' + l.icon + '</span>';
             html += '<div><div class="transit-line-name">' + (l.name[lang]||l.name.en) + '</div>';
             html += '<div class="transit-line-sub">' + (l.sub[lang]||l.sub.en) + '</div></div></div>';
-            html += '<div class="transit-hours">';
-            html += '<div class="transit-hour-item"><span class="transit-hour-label">' + tu.first + '</span><span class="transit-hour-value">' + l.first + '</span></div>';
-            html += '<div class="transit-hour-item"><span class="transit-hour-label">' + tu.last + '</span><span class="transit-hour-value">' + l.last + '</span></div>';
-            html += '</div>';
+            if (l.schedule) {
+                // Tabella: per ogni gruppo di giorni, prima e ultima corsa da ciascun capolinea
+                html += '<div class="transit-schedule">';
+                l.schedule.forEach(g => {
+                    html += '<div class="transit-sched-group"><div class="transit-sched-head"><span>' + (g.days[lang]||g.days.en) + '</span><span>' + tu.first + '</span><span>' + tu.last + '</span></div>';
+                    g.rows.forEach(r => {
+                        html += '<div class="transit-sched-row"><span>' + tu.from + ' ' + r.from + '</span><span>' + r.first + '</span><span>' + r.last + '</span></div>';
+                    });
+                    html += '</div>';
+                });
+                html += '</div>';
+            } else {
+                html += '<div class="transit-hours">';
+                html += '<div class="transit-hour-item"><span class="transit-hour-label">' + tu.first + '</span><span class="transit-hour-value">' + l.first + '</span></div>';
+                html += '<div class="transit-hour-item"><span class="transit-hour-label">' + tu.last + '</span><span class="transit-hour-value">' + l.last + '</span></div>';
+                html += '</div>';
+            }
             html += '<div class="transit-freq">' + (l.freq[lang]||l.freq.en) + '</div>';
             if (l.closureNote) html += '<div style="font-size:0.7rem;font-weight:600;color:#b71c1c;background:#fdecea;border-left:3px solid #b71c1c;border-radius:4px;padding:5px 8px;margin-top:7px">\u26A0\uFE0F ' + (l.closureNote[lang]||l.closureNote.en) + '</div>';
             if (l.note) html += '<div style="font-size:0.65rem;color:#888;margin-top:5px;font-style:italic">\u2139\uFE0F ' + (l.note[lang]||l.note.en) + '</div>';

@@ -75,6 +75,14 @@
         .transit-hour-item { background:white; border-radius:8px; padding:7px 10px; }
         .transit-hour-label { font-size:0.55rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:2px; }
         .transit-hour-value { font-size:0.8rem; font-weight:500; color:var(--dark); }
+        .transit-schedule { display:flex; flex-direction:column; gap:6px; }
+        .transit-sched-group { background:white; border-radius:8px; padding:7px 10px; }
+        .transit-sched-head, .transit-sched-row { display:grid; grid-template-columns:1fr 3.6rem 3.6rem; gap:4px; align-items:baseline; }
+        .transit-sched-head { font-size:0.55rem; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:3px; }
+        .transit-sched-head span:first-child { color:var(--dark); font-weight:600; }
+        .transit-sched-head span:not(:first-child), .transit-sched-row span:not(:first-child) { text-align:right; }
+        .transit-sched-row { font-size:0.74rem; color:var(--dark); padding:2px 0; }
+        .transit-sched-row span:not(:first-child) { font-weight:500; font-variant-numeric:tabular-nums; }
         .transit-freq { margin-top:6px; font-size:0.68rem; color:#666; display:flex; align-items:center; gap:5px; }
         .transit-freq::before { content:""; display:block; width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
         .transit-tip { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); border-radius:10px; padding:10px 12px; margin-top:14px; font-size:0.72rem; color:#6B5B2E; line-height:1.55; }
@@ -265,6 +273,9 @@
         .transit-hour-item              { background: var(--pb); border: 1px solid var(--pb2); }
         .transit-hour-label             { color: var(--pm); }
         .transit-hour-value             { color: var(--pt); }
+        .transit-sched-group            { background: var(--pb); border: 1px solid var(--pb2); }
+        .transit-sched-head             { color: var(--pm); }
+        .transit-sched-head span:first-child, .transit-sched-row { color: var(--pt); }
         .transit-freq                   { color: var(--pm); }
         .transit-freq::before           { background: var(--pa); }
         .transit-tip                    { background: #F4F4F4; border-color: #CCCCCC; color: #555; }

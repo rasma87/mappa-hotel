@@ -512,10 +512,23 @@ function renderTransit(lang) {
             html += '<span class="transit-badge" style="background:' + lineStyle.bg + ';color:' + lineStyle.fg + ';border-radius:6px;font-size:0.58rem">' + l.icon + '</span>';
             html += '<div><div class="transit-line-name">' + (l.name[lang]||l.name.en) + '</div>';
             html += '<div class="transit-line-sub">' + (l.sub[lang]||l.sub.en) + '</div></div></div>';
-            html += '<div class="transit-hours">';
-            html += '<div class="transit-hour-item"><span class="transit-hour-label">' + tu.first + '</span><span class="transit-hour-value">' + l.first + '</span></div>';
-            html += '<div class="transit-hour-item"><span class="transit-hour-label">' + tu.last + '</span><span class="transit-hour-value">' + l.last + '</span></div>';
-            html += '</div>';
+            if (l.schedule) {
+                // Tabella: per ogni gruppo di giorni, prima e ultima corsa da ciascun capolinea
+                html += '<div class="transit-schedule">';
+                l.schedule.forEach(g => {
+                    html += '<div class="transit-sched-group"><div class="transit-sched-head"><span>' + (g.days[lang]||g.days.en) + '</span><span>' + tu.first + '</span><span>' + tu.last + '</span></div>';
+                    g.rows.forEach(r => {
+                        html += '<div class="transit-sched-row"><span>' + tu.from + ' ' + r.from + '</span><span>' + r.first + '</span><span>' + r.last + '</span></div>';
+                    });
+                    html += '</div>';
+                });
+                html += '</div>';
+            } else {
+                html += '<div class="transit-hours">';
+                html += '<div class="transit-hour-item"><span class="transit-hour-label">' + tu.first + '</span><span class="transit-hour-value">' + l.first + '</span></div>';
+                html += '<div class="transit-hour-item"><span class="transit-hour-label">' + tu.last + '</span><span class="transit-hour-value">' + l.last + '</span></div>';
+                html += '</div>';
+            }
             html += '<div class="transit-freq">' + (l.freq[lang]||l.freq.en) + '</div>';
             if (l.closureNote) html += '<div style="font-size:0.7rem;font-weight:600;color:#b71c1c;background:#fdecea;border-left:3px solid #b71c1c;border-radius:4px;padding:5px 8px;margin-top:7px">\u26A0\uFE0F ' + (l.closureNote[lang]||l.closureNote.en) + '</div>';
             if (l.note) html += '<div style="font-size:0.65rem;color:#888;margin-top:5px;font-style:italic">\u2139\uFE0F ' + (l.note[lang]||l.note.en) + '</div>';
