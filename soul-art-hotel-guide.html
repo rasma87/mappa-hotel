@@ -1939,15 +1939,26 @@ const TRANSIT = {
                 name: { en:"Funicolare Centrale", it:"Funicolare Centrale", fr:"Funiculaire Central", es:"Funicular Central" },
                 sub:  { en:"Augusteo \u2192 Vomero (P. Fuga)", it:"Augusteo \u2192 Vomero (P.za Fuga)", fr:"Augusteo \u2192 Vomero (P. Fuga)", es:"Augusteo \u2192 Vomero (P. Fuga)" },
                 icon:"FC",
-                first:"6:00", last:"00:30",
+                first:"7:00", last:"0:30",
+                // Senza "rows": una riga per gruppo di giorni (stessi orari dai due capolinea)
+                schedule: [
+                    { days:{ en:"Mon\u2013Tue", it:"Lun\u2013Mar", fr:"Lun\u2013Mar", es:"Lun\u2013Mar" }, first:"7:00", last:"22:30" },
+                    { days:{ en:"Wed, Thu, Sun", it:"Mer, Gio, Dom", fr:"Mer, Jeu, Dim", es:"Mi\u00E9, Jue, Dom" }, first:"7:00", last:"0:30" },
+                    { days:{ en:"Fri\u2013Sat", it:"Ven\u2013Sab", fr:"Ven\u2013Sam", es:"Vie\u2013S\u00E1b" }, first:"7:00", last:"2:00" }
+                ],
                 freq: { en:"Every 10 min", it:"Ogni 10 min", fr:"Toutes les 10 min", es:"Cada 10 min" },
-                note: { en:"Until 1:30 on Fri & Sat", it:"Fino all\u20191:30 ven. e sab.", fr:"Jusqu\u2019\u00E0 1h30 ven. & sam.", es:"Hasta la 1:30 vier. y s\u00E1b." }
+                note: { en:"Direct runs (no intermediate stops) every 30 min from 8:30 until closing; the 13:30, 22:30, 0:30 and 2:00 runs are mixed.", it:"Corse dirette (senza fermate intermedie) ogni 30 min dalle 8:30 a fine servizio; quelle delle 13:30, 22:30, 0:30 e 2:00 sono miste.", fr:"Courses directes (sans arr\u00EAts interm\u00E9diaires) toutes les 30 min de 8h30 \u00E0 la fin du service ; celles de 13h30, 22h30, 0h30 et 2h00 sont mixtes.", es:"Viajes directos (sin paradas intermedias) cada 30 min desde las 8:30 hasta el cierre; los de las 13:30, 22:30, 0:30 y 2:00 son mixtos." }
             },
             {
                 name: { en:"Funicolare di Chiaia", it:"Funicolare di Chiaia", fr:"Funiculaire de Chiaia", es:"Funicular de Chiaia" },
                 sub:  { en:"P. Margherita \u2192 Via Cimarosa", it:"P. Margherita \u2192 Via Cimarosa", fr:"P. Margherita \u2192 Via Cimarosa", es:"P. Margherita \u2192 Via Cimarosa" },
                 icon:"CH",
-                first:"6:30", last:"00:30",
+                first:"7:00", last:"0:30",
+                schedule: [
+                    { days:{ en:"Wed\u2013Thu", it:"Mer\u2013Gio", fr:"Mer\u2013Jeu", es:"Mi\u00E9\u2013Jue" }, first:"7:00", last:"22:30" },
+                    { days:{ en:"Sun, Mon, Tue", it:"Dom, Lun, Mar", fr:"Dim, Lun, Mar", es:"Dom, Lun, Mar" }, first:"7:00", last:"0:30" },
+                    { days:{ en:"Fri\u2013Sat", it:"Ven\u2013Sab", fr:"Ven\u2013Sam", es:"Vie\u2013S\u00E1b" }, first:"7:00", last:"2:00" }
+                ],
                 freq: { en:"Every 10 min", it:"Ogni 10 min", fr:"Toutes les 10 min", es:"Cada 10 min" },
                 note: null
             },
@@ -2589,7 +2600,14 @@ function renderTransit(lang) {
             html += '<span class="transit-badge" style="background:' + lineStyle.bg + ';color:' + lineStyle.fg + ';border-radius:6px;font-size:0.58rem">' + l.icon + '</span>';
             html += '<div><div class="transit-line-name">' + (l.name[lang]||l.name.en) + '</div>';
             html += '<div class="transit-line-sub">' + (l.sub[lang]||l.sub.en) + '</div></div></div>';
-            if (l.schedule) {
+            if (l.schedule && !l.schedule[0].rows) {
+                // Tabella semplice: una riga per gruppo di giorni
+                html += '<div class="transit-schedule"><div class="transit-sched-group"><div class="transit-sched-head"><span></span><span>' + tu.first + '</span><span>' + tu.last + '</span></div>';
+                l.schedule.forEach(g => {
+                    html += '<div class="transit-sched-row"><span>' + (g.days[lang]||g.days.en) + '</span><span>' + g.first + '</span><span>' + g.last + '</span></div>';
+                });
+                html += '</div></div>';
+            } else if (l.schedule) {
                 // Tabella: per ogni gruppo di giorni, prima e ultima corsa da ciascun capolinea
                 html += '<div class="transit-schedule">';
                 l.schedule.forEach(g => {

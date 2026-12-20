@@ -515,7 +515,14 @@ function renderTransit(lang) {
             html += '<span class="transit-badge" style="background:' + lineStyle.bg + ';color:' + lineStyle.fg + ';border-radius:6px;font-size:0.58rem">' + l.icon + '</span>';
             html += '<div><div class="transit-line-name">' + (l.name[lang]||l.name.en) + '</div>';
             html += '<div class="transit-line-sub">' + (l.sub[lang]||l.sub.en) + '</div></div></div>';
-            if (l.schedule) {
+            if (l.schedule && !l.schedule[0].rows) {
+                // Tabella semplice: una riga per gruppo di giorni
+                html += '<div class="transit-schedule"><div class="transit-sched-group"><div class="transit-sched-head"><span></span><span>' + tu.first + '</span><span>' + tu.last + '</span></div>';
+                l.schedule.forEach(g => {
+                    html += '<div class="transit-sched-row"><span>' + (g.days[lang]||g.days.en) + '</span><span>' + g.first + '</span><span>' + g.last + '</span></div>';
+                });
+                html += '</div></div>';
+            } else if (l.schedule) {
                 // Tabella: per ogni gruppo di giorni, prima e ultima corsa da ciascun capolinea
                 html += '<div class="transit-schedule">';
                 l.schedule.forEach(g => {
