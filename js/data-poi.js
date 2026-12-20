@@ -716,6 +716,45 @@ const POI_DATA = [
         distanza: { en:"~40 min by train from Napoli Centrale", it:"~40 min in treno da Napoli Centrale", fr:"~40 min en train depuis Napoli Centrale", es:"~40 min en tren desde Napoli Centrale" }
     },
     {
+        id: "vesuvio", cat: "daytrip", catLabel: { en:"Volcano", it:"Vulcano", fr:"Volcan", es:"Volcán" }, coor: [40.82131, 14.42607], dirTo: [40.85314, 14.26879],
+        dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
+        travelTip: { en:"🚉 From Napoli Garibaldi (under Napoli Centrale) take the Circumvesuviana to 'Ercolano Scavi' (~20 min), then the shuttle bus up to the car park at about 1,000 m. From there, 30–40 min on foot to the crater. The crater path needs a ticket bought online in advance and closes in bad weather: ask at reception.", it:"🚉 Da Napoli Garibaldi (sotto Napoli Centrale) prendi la Circumvesuviana fino a 'Ercolano Scavi' (~20 min), poi la navetta fino al parcheggio a circa 1.000 m. Da lì 30–40 minuti a piedi fino al cratere. Per il sentiero del cratere serve un biglietto da comprare online prima, e con il maltempo chiude: chiedi alla reception.", fr:"🚉 Depuis Napoli Garibaldi (sous Napoli Centrale), prenez la Circumvésuvienne jusqu'à « Ercolano Scavi » (~20 min), puis la navette jusqu'au parking à environ 1 000 m. De là, 30 à 40 min à pied jusqu'au cratère. Le sentier du cratère demande un billet acheté en ligne à l'avance et ferme par mauvais temps : demandez à la réception.", es:"🚉 Desde Napoli Garibaldi (bajo Napoli Centrale) toma la Circumvesuviana hasta 'Ercolano Scavi' (~20 min) y luego el autobús lanzadera hasta el aparcamiento a unos 1.000 m. Desde allí, 30–40 min a pie hasta el cráter. El sendero del cráter requiere una entrada comprada online con antelación y cierra con mal tiempo: pregunta en recepción." },
+        nome: { en:"Mount Vesuvius", it:"Vesuvio", fr:"Vésuve", es:"Vesubio" },
+        desc: {
+            en: "The volcano that buried Pompeii and Herculaneum in 79 AD, and the symbol of Naples. A short but steep gravel path climbs to the rim of the crater, 1,170 m up: on a clear day the view sweeps over the whole Gulf, from Capri to the Phlegraean Fields. Wear comfortable shoes and bring water.",
+            it: "Il vulcano che nel 79 d.C. seppellì Pompei ed Ercolano, simbolo di Napoli. Un sentiero breve ma ripido, in terra battuta, sale fino al bordo del cratere a 1.170 m: con il cielo limpido la vista abbraccia tutto il Golfo, da Capri ai Campi Flegrei. Scarpe comode e acqua.",
+            fr: "Le volcan qui ensevelit Pompéi et Herculanum en 79 apr. J.-C., symbole de Naples. Un sentier court mais raide, en terre battue, monte jusqu'au bord du cratère à 1 170 m : par temps clair, la vue embrasse tout le golfe, de Capri aux Champs Phlégréens. Chaussures confortables et eau conseillées.",
+            es: "El volcán que en el 79 d. C. sepultó Pompeya y Herculano, símbolo de Nápoles. Un sendero corto pero empinado, de tierra, sube hasta el borde del cráter a 1.170 m: con el cielo despejado la vista abarca todo el Golfo, de Capri a los Campos Flégreos. Calzado cómodo y agua."
+        },
+        distanza: { en:"~1 h 15 by train, bus and on foot", it:"~1 h 15 tra treno, navetta e piedi", fr:"~1 h 15 en train, navette et à pied", es:"~1 h 15 entre tren, lanzadera y a pie" }
+    },
+    {
+        id: "positano", cat: "daytrip", catLabel: { en:"Amalfi Coast", it:"Costiera", fr:"Côte amalfitaine", es:"Costa Amalfitana" }, coor: [40.62812, 14.48500], dirTo: [40.83820, 14.25479],
+        dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
+        travelTip: { en:"⛴ In spring and summer, ferries leave from Molo Beverello (about 1 h 30). All year: Circumvesuviana from Napoli Garibaldi to Sorrento (~70 min), then the SITA bus to Positano (~45 min).", it:"⛴ In primavera e d'estate partono traghetti dal Molo Beverello (circa 1 h 30). Tutto l'anno: Circumvesuviana da Napoli Garibaldi fino a Sorrento (~70 min), poi bus SITA per Positano (~45 min).", fr:"⛴ Au printemps et en été, des ferries partent du Molo Beverello (environ 1 h 30). Toute l'année : Circumvésuvienne de Napoli Garibaldi à Sorrente (~70 min), puis le bus SITA jusqu'à Positano (~45 min).", es:"⛴ En primavera y verano salen ferris desde Molo Beverello (aprox. 1 h 30). Todo el año: Circumvesuviana desde Napoli Garibaldi hasta Sorrento (~70 min) y luego el autobús SITA a Positano (~45 min)." },
+        nome: { en:"Positano", it:"Positano", fr:"Positano", es:"Positano" },
+        desc: {
+            en: "The most photographed village of the Amalfi Coast: pastel houses stacked on the cliff down to the beach, lanes full of ceramics, linen and lemons, and the majolica dome of Santa Maria Assunta. Lots of steps: comfortable shoes are a must.",
+            it: "Il paese più fotografato della Costiera Amalfitana: case color pastello aggrappate alla roccia fino alla spiaggia, vicoli pieni di ceramiche, lino e limoni, e la cupola di maioliche di Santa Maria Assunta. Tanti gradini: servono scarpe comode.",
+            fr: "Le village le plus photographié de la Côte amalfitaine : maisons pastel accrochées à la falaise jusqu'à la plage, ruelles pleines de céramiques, de lin et de citrons, et la coupole de majolique de Santa Maria Assunta. Beaucoup de marches : chaussures confortables indispensables.",
+            es: "El pueblo más fotografiado de la Costa Amalfitana: casas de colores pastel aferradas a la roca hasta la playa, callejuelas llenas de cerámica, lino y limones, y la cúpula de mayólica de Santa Maria Assunta. Muchos escalones: imprescindible calzado cómodo."
+        },
+        distanza: { en:"~1 h 30 by ferry (spring–summer)", it:"~1 h 30 in traghetto (primavera–estate)", fr:"~1 h 30 en ferry (printemps–été)", es:"~1 h 30 en ferri (primavera–verano)" }
+    },
+    {
+        id: "amalfi", cat: "daytrip", catLabel: { en:"Amalfi Coast", it:"Costiera", fr:"Côte amalfitaine", es:"Costa Amalfitana" }, coor: [40.63400, 14.60270], dirTo: [40.83820, 14.25479],
+        dirLabel: { en:"→ Porto Beverello", it:"→ Porto Beverello", fr:"→ Porto Beverello", es:"→ Porto Beverello" },
+        travelTip: { en:"⛴ In spring and summer, ferries leave from Molo Beverello (about 2 h). All year: train from Napoli Centrale to Salerno (~40 min), then a ferry (in season) or the SITA bus to Amalfi (~1 h 15).", it:"⛴ In primavera e d'estate partono traghetti dal Molo Beverello (circa 2 h). Tutto l'anno: treno da Napoli Centrale a Salerno (~40 min), poi traghetto (in stagione) o bus SITA per Amalfi (~1 h 15).", fr:"⛴ Au printemps et en été, des ferries partent du Molo Beverello (environ 2 h). Toute l'année : train de Napoli Centrale à Salerne (~40 min), puis ferry (en saison) ou bus SITA jusqu'à Amalfi (~1 h 15).", es:"⛴ En primavera y verano salen ferris desde Molo Beverello (aprox. 2 h). Todo el año: tren desde Napoli Centrale a Salerno (~40 min) y luego ferri (en temporada) o autobús SITA a Amalfi (~1 h 15)." },
+        nome: { en:"Amalfi", it:"Amalfi", fr:"Amalfi", es:"Amalfi" },
+        desc: {
+            en: "Once a powerful maritime republic, today the heart of the coast that bears its name. The cathedral of Sant'Andrea towers over the piazza at the top of a grand staircase; all around are white houses, lemon groves and the old paper mills. From here boats and buses reach Ravello and the other villages.",
+            it: "Un tempo potente repubblica marinara, oggi il cuore della costiera che porta il suo nome. Il Duomo di Sant'Andrea domina la piazza in cima a una grande scalinata; intorno case bianche, limoneti e le antiche cartiere. Da qui barche e bus portano a Ravello e agli altri paesi.",
+            fr: "Ancienne puissante république maritime, aujourd'hui cœur de la côte qui porte son nom. La cathédrale Sant'Andrea domine la place au sommet d'un grand escalier ; tout autour, maisons blanches, citronniers et anciens moulins à papier. D'ici, bateaux et bus mènent à Ravello et aux autres villages.",
+            es: "Antigua y poderosa república marinera, hoy corazón de la costa que lleva su nombre. La catedral de Sant'Andrea domina la plaza en lo alto de una gran escalinata; alrededor, casas blancas, limoneros y los antiguos molinos de papel. Desde aquí, barcos y autobuses llevan a Ravello y a los demás pueblos."
+        },
+        distanza: { en:"~2 h by ferry (spring–summer)", it:"~2 h in traghetto (primavera–estate)", fr:"~2 h en ferry (printemps–été)", es:"~2 h en ferri (primavera–verano)" }
+    },
+    {
         id: "anfiteatro", cat: "daytrip", catLabel: { en:"Phlegraean Fields", it:"Campi Flegrei", fr:"Champs Phl\u00E9gr\u00E9ens", es:"Campos Fl\u00E9greos" }, coor: [40.82587, 14.12508], dirTo: [40.84773663565816, 14.244148539531599],
         dirLabel: { en:"→ Montesanto", it:"→ Montesanto", fr:"→ Montesanto", es:"→ Montesanto" },
         travelTip: { en:"🚇 From Montesanto take Metro Line 2 to 'Pozzuoli' (~25 min), then a 5-minute walk uphill.", it:"🚇 Da Montesanto prendi la Metro Linea 2 fino a 'Pozzuoli' (~25 min), poi 5 minuti a piedi in salita.", fr:"🚇 Depuis Montesanto, prenez la ligne 2 du métro jusqu'à « Pozzuoli » (~25 min), puis 5 minutes à pied en montée.", es:"🚇 Desde Montesanto toma la Línea 2 del metro hasta 'Pozzuoli' (~25 min) y luego 5 minutos a pie cuesta arriba." },
@@ -937,6 +976,12 @@ const PHOTO_CREDITS = {
         photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Napoli_BW_2013-05-16_11-51-52_DxO.jpg/960px-Napoli_BW_2013-05-16_11-51-52_DxO.jpg" },
     caserta: { author:"Carsten Steger", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Palace_of_Caserta_(view_from_the_south).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
         photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Aerial_image_of_the_Palace_of_Caserta_%28view_from_the_south%29.jpg/960px-Aerial_image_of_the_Palace_of_Caserta_%28view_from_the_south%29.jpg" },
+    vesuvio: { author:"Ввласенко", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:The_harbor_of_Naples_and_Vesuvius_at_dawn._Italy.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/The_harbor_of_Naples_and_Vesuvius_at_dawn._Italy.jpg/960px-The_harbor_of_Naples_and_Vesuvius_at_dawn._Italy.jpg" },
+    positano: { author:"Bernard Gagnon", license:"CC BY 4.0", page:"https://commons.wikimedia.org/wiki/File:Positano_(Italy)_04.jpg", licenseUrl:"https://creativecommons.org/licenses/by/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Positano_%28Italy%29_04.jpg/960px-Positano_%28Italy%29_04.jpg" },
+    amalfi: { author:"Jorge Royan", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Amalfi_-_7450.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Amalfi_-_7450.jpg/960px-Amalfi_-_7450.jpg" },
     anfiteatro: { author:"ho visto nina volare from Italy", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Pozzuoli,_anfiteatro_Flavio_(17391941444).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0",
         photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pozzuoli%2C_anfiteatro_Flavio_%2817391941444%29.jpg/960px-Pozzuoli%2C_anfiteatro_Flavio_%2817391941444%29.jpg" },
     macellum: { author:"Vojtěch Dostál", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Macellum,_Pozzuoli.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
