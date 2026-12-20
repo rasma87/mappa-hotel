@@ -31,7 +31,7 @@ const HOTELS = {
         coor: [40.838388446730654, 14.249294962354945],   // posizione esatta data da Raffaele
         handDistances: false,             // distanze a piedi calcolate dalla posizione dell'hotel
         phone: { href: "tel:+390814976224", label: "+39 081-4976224" },   // dal sito ufficiale
-        whatsapp: null,                                                   // il sito non ne indica uno
+        whatsapp: { href: "https://wa.me/393939124002", label: "+39 393-9124002" },
         addressQuery: "Galleria Umberto I 83 Napoli",
         address: { it: "Galleria Umberto I, 83 \u2013 Napoli", en: "Galleria Umberto I, 83 \u2013 Naples",
                    fr: "Galleria Umberto I, 83 \u2013 Naples", es: "Galleria Umberto I, 83 \u2013 N\u00E1poles" },
