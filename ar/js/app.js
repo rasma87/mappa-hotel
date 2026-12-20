@@ -79,7 +79,7 @@ function renderMobilePlaces() {
     const filterBar = '<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 12px;position:sticky;top:20px;background:var(--pb);z-index:1;border-bottom:1px solid var(--pb2);margin-bottom:4px">' +
         cats.map((cat, i) => {
             const active = mobileCatFilter === cat;
-            return '<button onclick="setMobileFilter(\'' + cat + '\')" style="touch-action:manipulation;font-family:var(--font);font-size:0.62rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:1px solid ' + (active ? 'var(--gold)' : '#C8BFA8') + ';background:' + (active ? 'var(--gold)' : 'transparent') + ';color:' + (active ? 'white' : 'var(--text-muted)') + ';padding:5px 10px;border-radius:20px;cursor:pointer">' + labels[i] + '</button>';
+            return '<button onclick="setMobileFilter(\'' + cat + '\')" style="touch-action:manipulation;font-family:var(--font);font-size:0.62rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:1px solid ' + (active ? 'var(--gold)' : '#C8BFA8') + ';background:' + (active ? 'var(--gold)' : 'transparent') + ';color:' + (active ? 'white' : 'var(--ink)') + ';padding:5px 10px;border-radius:20px;cursor:pointer">' + labels[i] + '</button>';
         }).join('') + '</div>';
 
     const pois = mobileCatFilter === 'all' ? POI_DATA : POI_DATA.filter(p => p.cat === mobileCatFilter);
@@ -87,7 +87,7 @@ function renderMobilePlaces() {
         return '<div onclick="mobilePoi(\'' + poi.id + '\')" style="padding:10px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer">' +
             poiBadgeHtml(poi, "poi-thumb") +
             '<div><div style="font-family:var(--font);font-size:1rem;font-weight:600;color:var(--gold)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
-            '<div style="font-size:0.65rem;color:var(--ink-muted);letter-spacing:1px;text-transform:uppercase">' + catLabelOf(poi, t) + '</div></div></div>';
+            '<div style="font-size:0.65rem;color:var(--ink);letter-spacing:1px;text-transform:uppercase">' + catLabelOf(poi, t) + '</div></div></div>';
     }).join('');
 
     inner.innerHTML = filterBar + '<div>' + list + '</div>';
