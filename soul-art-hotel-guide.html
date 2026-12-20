@@ -382,6 +382,7 @@
         .weather-day-name { font-size:0.62rem; text-transform:capitalize; color:var(--pm); }
         .weather-day-icon { font-size:1.15rem; line-height:1.3; }
         .weather-day-min { color:var(--pm); font-size:0.7rem; }
+        .weather-alerts { display:block; margin:0 0 8px; padding:8px 10px; border-radius:8px; background:rgba(0,0,0,0.05); color:inherit; font-size:0.72rem; text-decoration:none; }
         .weather-foot { font-size:0.62rem; color:var(--pm); text-align:right; }
         .weather-foot a { color:inherit; }
         @media (max-width:680px) {
@@ -414,6 +415,7 @@
         #notices { position:fixed; top:14px; left:calc(var(--panel-w) + 16px); right:16px; z-index:905; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; }
         .notice { pointer-events:auto; position:relative; display:flex; gap:8px; align-items:flex-start; max-width:520px; width:100%; box-sizing:border-box; background:#1C1C1C; color:#fff; border-left:3px solid var(--gold); border-radius:10px; padding:10px 38px 10px 12px; font-family:var(--font); font-size:0.8rem; line-height:1.4; box-shadow:0 4px 18px rgba(0,0,0,0.3); }
         .notice-icon { flex-shrink:0; }
+        .notice-link { display:block; margin-top:4px; color:#ddd; font-size:0.72rem; text-decoration:underline; }
         .notice-title { display:block; font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:2px; }
         .notice-gialla { border-left:5px solid #F2C94C; } .notice-gialla .notice-title { color:#F2C94C; }
         .notice-arancione { border-left:5px solid #F2994A; } .notice-arancione .notice-title { color:#F2994A; }
@@ -836,22 +838,22 @@ const T = {
 const WEATHER_UI = {
     en: {
         title: "Weather in Naples", today: "Today", feelsLike: "Feels like", wind: "Wind", rain: "Rain", sunset: "Sunset",
-        updated: "Updated at", source: "Based on data from", close: "Close",
+        officialAlerts: "Official weather alerts: City of Naples", updated: "Updated at", source: "Based on data from", close: "Close",
         types: { clear:"Clear", mostlyClear:"Mostly clear", partly:"Partly cloudy", overcast:"Overcast", fog:"Fog", lightRain:"Light rain", rain:"Rain", showers:"Showers", sleet:"Sleet", snow:"Snow", storm:"Thunderstorm" }
     },
     it: {
         title: "Meteo a Napoli", today: "Oggi", feelsLike: "Percepita", wind: "Vento", rain: "Pioggia", sunset: "Tramonto",
-        updated: "Aggiornato alle", source: "Elaborazione su dati", close: "Chiudi",
+        officialAlerts: "Allerte meteo ufficiali: Comune di Napoli", updated: "Aggiornato alle", source: "Elaborazione su dati", close: "Chiudi",
         types: { clear:"Sereno", mostlyClear:"Prevalentemente sereno", partly:"Parzialmente nuvoloso", overcast:"Coperto", fog:"Nebbia", lightRain:"Pioggia debole", rain:"Pioggia", showers:"Rovesci", sleet:"Nevischio", snow:"Neve", storm:"Temporale" }
     },
     fr: {
         title: "Météo à Naples", today: "Auj.", feelsLike: "Ressenti", wind: "Vent", rain: "Pluie", sunset: "Coucher",
-        updated: "Mis à jour à", source: "D'après les données de", close: "Fermer",
+        officialAlerts: "Alertes m\u00E9t\u00E9o officielles : Ville de Naples", updated: "Mis à jour à", source: "D'après les données de", close: "Fermer",
         types: { clear:"Dégagé", mostlyClear:"Plutôt dégagé", partly:"Partiellement nuageux", overcast:"Couvert", fog:"Brouillard", lightRain:"Pluie faible", rain:"Pluie", showers:"Averses", sleet:"Neige fondue", snow:"Neige", storm:"Orage" }
     },
     es: {
         title: "Tiempo en Nápoles", today: "Hoy", feelsLike: "Sensación", wind: "Viento", rain: "Lluvia", sunset: "Atardecer",
-        updated: "Actualizado a las", source: "Basado en datos de", close: "Cerrar",
+        officialAlerts: "Alertas meteorol\u00F3gicas oficiales: Ayuntamiento de N\u00E1poles", updated: "Actualizado a las", source: "Basado en datos de", close: "Cerrar",
         types: { clear:"Despejado", mostlyClear:"Mayormente despejado", partly:"Parcialmente nuboso", overcast:"Cubierto", fog:"Niebla", lightRain:"Lluvia débil", rain:"Lluvia", showers:"Chubascos", sleet:"Aguanieve", snow:"Nieve", storm:"Tormenta" }
     }
 };
@@ -867,10 +869,10 @@ const INSTALL_UI = {
 
 // ── AVVISI: titoli delle allerte meteo (data-avvisi.js, tipo:"meteo") ──
 const NOTICE_UI = {
-    en: { weather:"Weather alert", levels:{ gialla:"Yellow weather alert", arancione:"Orange weather alert", rossa:"Red weather alert" } },
-    it: { weather:"Allerta meteo", levels:{ gialla:"Allerta meteo gialla", arancione:"Allerta meteo arancione", rossa:"Allerta meteo rossa" } },
-    fr: { weather:"Alerte m\u00E9t\u00E9o", levels:{ gialla:"Alerte m\u00E9t\u00E9o jaune", arancione:"Alerte m\u00E9t\u00E9o orange", rossa:"Alerte m\u00E9t\u00E9o rouge" } },
-    es: { weather:"Alerta meteorol\u00F3gica", levels:{ gialla:"Alerta meteorol\u00F3gica amarilla", arancione:"Alerta meteorol\u00F3gica naranja", rossa:"Alerta meteorol\u00F3gica roja" } }
+    en: { details:"Details: City of Naples", weather:"Weather alert", levels:{ gialla:"Yellow weather alert", arancione:"Orange weather alert", rossa:"Red weather alert" } },
+    it: { details:"Dettagli: Comune di Napoli", weather:"Allerta meteo", levels:{ gialla:"Allerta meteo gialla", arancione:"Allerta meteo arancione", rossa:"Allerta meteo rossa" } },
+    fr: { details:"D\u00E9tails : Ville de Naples", weather:"Alerte m\u00E9t\u00E9o", levels:{ gialla:"Alerte m\u00E9t\u00E9o jaune", arancione:"Alerte m\u00E9t\u00E9o orange", rossa:"Alerte m\u00E9t\u00E9o rouge" } },
+    es: { details:"Detalles: Ayuntamiento de N\u00E1poles", weather:"Alerta meteorol\u00F3gica", levels:{ gialla:"Alerta meteorol\u00F3gica amarilla", arancione:"Alerta meteorol\u00F3gica naranja", rossa:"Alerta meteorol\u00F3gica roja" } }
 };
 
 
@@ -2050,6 +2052,10 @@ const STATION_STYLE = {
 //   tipo   — facoltativo: "meteo" per un'allerta meteo (icona temporale e titolo "Allerta meteo")
 //   livello — solo per le allerte meteo: "gialla", "arancione" o "rossa" (colore del bordo e titolo)
 // Senza avvisi la lista resta vuota e non compare nulla.
+// Sito con le allerte meteo ufficiali: link nella scheda del meteo e sotto ogni allerta meteo
+// (un'allerta può avere un suo link con  link:"https://..." )
+const ALLERTE_URL = "https://www.comune.napoli.it/";
+
 const AVVISI = [
     // { id:"sciopero-2027-01-10", dal:"2027-01-10", al:"2027-01-10",
     //   testo:{ it:"Oggi sciopero dei trasporti: metro e funicolari possono fermarsi.",
@@ -2916,6 +2922,7 @@ function renderWeather() {
             stat(u.sunset, sunsetText) +
         '</div>' +
         '<div class="weather-days">' + days + '</div>' +
+        (typeof ALLERTE_URL !== "undefined" ? '<a class="weather-alerts" href="' + ALLERTE_URL + '" target="_blank" rel="noopener">\u26A0\uFE0F ' + u.officialAlerts + ' \u2192</a>' : '') +
         '<div class="weather-foot">' + u.updated + ' ' + updatedText + '<br>' + u.source + ' <a href="https://api.met.no/doc/License" target="_blank" rel="noopener">MET Norway (CC BY 4.0)</a></div>';
 }
 
@@ -2993,7 +3000,8 @@ function renderNotices() {
         const title = meteo ? '<strong class="notice-title">' + (level ? nu.levels[level] : nu.weather) + '</strong>' : "";
         return '<div class="notice' + (meteo ? ' notice-meteo' : '') + (level ? ' notice-' + level : '') + '">'
             + '<span class="notice-icon" aria-hidden="true">' + (meteo ? '\u26C8\uFE0F' : '\u26A0\uFE0F') + '</span><span class="notice-text">' + title
-            + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it) + '</span>'
+            + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it)
+            + (meteo ? '<a class="notice-link" href="' + escapeHtml(a.link || ALLERTE_URL) + '" target="_blank" rel="noopener">' + nu.details + ' \u2192</a>' : '') + '</span>'
             + '<button type="button" class="notice-close" data-id="' + escapeHtml(a.id) + '" aria-label="' + closeLabel + '">&times;</button></div>';
     }).join("");
     box.querySelectorAll(".notice-close").forEach(btn => btn.addEventListener("click", () => {

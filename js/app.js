@@ -848,6 +848,7 @@ function renderWeather() {
             stat(u.sunset, sunsetText) +
         '</div>' +
         '<div class="weather-days">' + days + '</div>' +
+        (typeof ALLERTE_URL !== "undefined" ? '<a class="weather-alerts" href="' + ALLERTE_URL + '" target="_blank" rel="noopener">\u26A0\uFE0F ' + u.officialAlerts + ' \u2192</a>' : '') +
         '<div class="weather-foot">' + u.updated + ' ' + updatedText + '<br>' + u.source + ' <a href="https://api.met.no/doc/License" target="_blank" rel="noopener">MET Norway (CC BY 4.0)</a></div>';
 }
 
@@ -925,7 +926,8 @@ function renderNotices() {
         const title = meteo ? '<strong class="notice-title">' + (level ? nu.levels[level] : nu.weather) + '</strong>' : "";
         return '<div class="notice' + (meteo ? ' notice-meteo' : '') + (level ? ' notice-' + level : '') + '">'
             + '<span class="notice-icon" aria-hidden="true">' + (meteo ? '\u26C8\uFE0F' : '\u26A0\uFE0F') + '</span><span class="notice-text">' + title
-            + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it) + '</span>'
+            + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it)
+            + (meteo ? '<a class="notice-link" href="' + escapeHtml(a.link || ALLERTE_URL) + '" target="_blank" rel="noopener">' + nu.details + ' \u2192</a>' : '') + '</span>'
             + '<button type="button" class="notice-close" data-id="' + escapeHtml(a.id) + '" aria-label="' + closeLabel + '">&times;</button></div>';
     }).join("");
     box.querySelectorAll(".notice-close").forEach(btn => btn.addEventListener("click", () => {

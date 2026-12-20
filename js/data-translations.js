@@ -267,22 +267,22 @@ const T = {
 const WEATHER_UI = {
     en: {
         title: "Weather in Naples", today: "Today", feelsLike: "Feels like", wind: "Wind", rain: "Rain", sunset: "Sunset",
-        updated: "Updated at", source: "Based on data from", close: "Close",
+        officialAlerts: "Official weather alerts: City of Naples", updated: "Updated at", source: "Based on data from", close: "Close",
         types: { clear:"Clear", mostlyClear:"Mostly clear", partly:"Partly cloudy", overcast:"Overcast", fog:"Fog", lightRain:"Light rain", rain:"Rain", showers:"Showers", sleet:"Sleet", snow:"Snow", storm:"Thunderstorm" }
     },
     it: {
         title: "Meteo a Napoli", today: "Oggi", feelsLike: "Percepita", wind: "Vento", rain: "Pioggia", sunset: "Tramonto",
-        updated: "Aggiornato alle", source: "Elaborazione su dati", close: "Chiudi",
+        officialAlerts: "Allerte meteo ufficiali: Comune di Napoli", updated: "Aggiornato alle", source: "Elaborazione su dati", close: "Chiudi",
         types: { clear:"Sereno", mostlyClear:"Prevalentemente sereno", partly:"Parzialmente nuvoloso", overcast:"Coperto", fog:"Nebbia", lightRain:"Pioggia debole", rain:"Pioggia", showers:"Rovesci", sleet:"Nevischio", snow:"Neve", storm:"Temporale" }
     },
     fr: {
         title: "Météo à Naples", today: "Auj.", feelsLike: "Ressenti", wind: "Vent", rain: "Pluie", sunset: "Coucher",
-        updated: "Mis à jour à", source: "D'après les données de", close: "Fermer",
+        officialAlerts: "Alertes m\u00E9t\u00E9o officielles : Ville de Naples", updated: "Mis à jour à", source: "D'après les données de", close: "Fermer",
         types: { clear:"Dégagé", mostlyClear:"Plutôt dégagé", partly:"Partiellement nuageux", overcast:"Couvert", fog:"Brouillard", lightRain:"Pluie faible", rain:"Pluie", showers:"Averses", sleet:"Neige fondue", snow:"Neige", storm:"Orage" }
     },
     es: {
         title: "Tiempo en Nápoles", today: "Hoy", feelsLike: "Sensación", wind: "Viento", rain: "Lluvia", sunset: "Atardecer",
-        updated: "Actualizado a las", source: "Basado en datos de", close: "Cerrar",
+        officialAlerts: "Alertas meteorol\u00F3gicas oficiales: Ayuntamiento de N\u00E1poles", updated: "Actualizado a las", source: "Basado en datos de", close: "Cerrar",
         types: { clear:"Despejado", mostlyClear:"Mayormente despejado", partly:"Parcialmente nuboso", overcast:"Cubierto", fog:"Niebla", lightRain:"Lluvia débil", rain:"Lluvia", showers:"Chubascos", sleet:"Aguanieve", snow:"Nieve", storm:"Tormenta" }
     }
 };
@@ -298,8 +298,8 @@ const INSTALL_UI = {
 
 // ── AVVISI: titoli delle allerte meteo (data-avvisi.js, tipo:"meteo") ──
 const NOTICE_UI = {
-    en: { weather:"Weather alert", levels:{ gialla:"Yellow weather alert", arancione:"Orange weather alert", rossa:"Red weather alert" } },
-    it: { weather:"Allerta meteo", levels:{ gialla:"Allerta meteo gialla", arancione:"Allerta meteo arancione", rossa:"Allerta meteo rossa" } },
-    fr: { weather:"Alerte m\u00E9t\u00E9o", levels:{ gialla:"Alerte m\u00E9t\u00E9o jaune", arancione:"Alerte m\u00E9t\u00E9o orange", rossa:"Alerte m\u00E9t\u00E9o rouge" } },
-    es: { weather:"Alerta meteorol\u00F3gica", levels:{ gialla:"Alerta meteorol\u00F3gica amarilla", arancione:"Alerta meteorol\u00F3gica naranja", rossa:"Alerta meteorol\u00F3gica roja" } }
+    en: { details:"Details: City of Naples", weather:"Weather alert", levels:{ gialla:"Yellow weather alert", arancione:"Orange weather alert", rossa:"Red weather alert" } },
+    it: { details:"Dettagli: Comune di Napoli", weather:"Allerta meteo", levels:{ gialla:"Allerta meteo gialla", arancione:"Allerta meteo arancione", rossa:"Allerta meteo rossa" } },
+    fr: { details:"D\u00E9tails : Ville de Naples", weather:"Alerte m\u00E9t\u00E9o", levels:{ gialla:"Alerte m\u00E9t\u00E9o jaune", arancione:"Alerte m\u00E9t\u00E9o orange", rossa:"Alerte m\u00E9t\u00E9o rouge" } },
+    es: { details:"Detalles: Ayuntamiento de N\u00E1poles", weather:"Alerta meteorol\u00F3gica", levels:{ gialla:"Alerta meteorol\u00F3gica amarilla", arancione:"Alerta meteorol\u00F3gica naranja", rossa:"Alerta meteorol\u00F3gica roja" } }
 };

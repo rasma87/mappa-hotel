@@ -8,6 +8,10 @@
 //   tipo   — facoltativo: "meteo" per un'allerta meteo (icona temporale e titolo "Allerta meteo")
 //   livello — solo per le allerte meteo: "gialla", "arancione" o "rossa" (colore del bordo e titolo)
 // Senza avvisi la lista resta vuota e non compare nulla.
+// Sito con le allerte meteo ufficiali: link nella scheda del meteo e sotto ogni allerta meteo
+// (un'allerta può avere un suo link con  link:"https://..." )
+const ALLERTE_URL = "https://www.comune.napoli.it/";
+
 const AVVISI = [
     // { id:"sciopero-2027-01-10", dal:"2027-01-10", al:"2027-01-10",
     //   testo:{ it:"Oggi sciopero dei trasporti: metro e funicolari possono fermarsi.",
