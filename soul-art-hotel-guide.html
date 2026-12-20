@@ -414,6 +414,10 @@
         #notices { position:fixed; top:14px; left:calc(var(--panel-w) + 16px); right:16px; z-index:905; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; }
         .notice { pointer-events:auto; position:relative; display:flex; gap:8px; align-items:flex-start; max-width:520px; width:100%; box-sizing:border-box; background:#1C1C1C; color:#fff; border-left:3px solid var(--gold); border-radius:10px; padding:10px 38px 10px 12px; font-family:var(--font); font-size:0.8rem; line-height:1.4; box-shadow:0 4px 18px rgba(0,0,0,0.3); }
         .notice-icon { flex-shrink:0; }
+        .notice-title { display:block; font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:2px; }
+        .notice-gialla { border-left:5px solid #F2C94C; } .notice-gialla .notice-title { color:#F2C94C; }
+        .notice-arancione { border-left:5px solid #F2994A; } .notice-arancione .notice-title { color:#F2994A; }
+        .notice-rossa { border-left:5px solid #EB5757; } .notice-rossa .notice-title { color:#FF7A7A; }
         .notice-close { position:absolute; top:4px; right:4px; width:30px; height:30px; border:none; background:none; color:#bbb; font-size:1.3rem; line-height:1; cursor:pointer; }
         @media (max-width:680px) {
             #notices { top:calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 8px); left:10px; right:10px; }
@@ -859,6 +863,14 @@ const INSTALL_UI = {
     it: { title:"Tieni la guida sul telefono", ios:"Tocca {share} e poi \u00ABAggiungi alla schermata Home\u00BB: la apri come un\u2019app, anche senza Internet.", prompt:"Installala come un\u2019app: si apre con un tocco e funziona anche senza Internet.", menu:"Apri il menu \u22EE del browser e scegli \u00ABAggiungi a schermata Home\u00BB: funziona anche senza Internet.", install:"Installa", close:"Chiudi" },
     fr: { title:"Gardez le guide sur votre t\u00E9l\u00E9phone", ios:"Touchez {share} puis \u00AB\u00A0Sur l\u2019\u00E9cran d\u2019accueil\u00A0\u00BB\u00A0: il s\u2019ouvre comme une app, m\u00EAme hors ligne.", prompt:"Installez-le comme une app\u00A0: il s\u2019ouvre d\u2019un geste et fonctionne hors ligne.", menu:"Ouvrez le menu \u22EE du navigateur et choisissez \u00AB\u00A0Ajouter \u00E0 l\u2019\u00E9cran d\u2019accueil\u00A0\u00BB\u00A0: il fonctionne aussi hors ligne.", install:"Installer", close:"Fermer" },
     es: { title:"Lleva la gu\u00EDa en tu m\u00F3vil", ios:"Toca {share} y luego \u00ABA\u00F1adir a pantalla de inicio\u00BB: se abre como una app, incluso sin Internet.", prompt:"Inst\u00E1lala como una app: se abre con un toque y funciona sin Internet.", menu:"Abre el men\u00FA \u22EE del navegador y elige \u00ABA\u00F1adir a pantalla de inicio\u00BB: tambi\u00E9n funciona sin Internet.", install:"Instalar", close:"Cerrar" }
+};
+
+// ── AVVISI: titoli delle allerte meteo (data-avvisi.js, tipo:"meteo") ──
+const NOTICE_UI = {
+    en: { weather:"Weather alert", levels:{ gialla:"Yellow weather alert", arancione:"Orange weather alert", rossa:"Red weather alert" } },
+    it: { weather:"Allerta meteo", levels:{ gialla:"Allerta meteo gialla", arancione:"Allerta meteo arancione", rossa:"Allerta meteo rossa" } },
+    fr: { weather:"Alerte m\u00E9t\u00E9o", levels:{ gialla:"Alerte m\u00E9t\u00E9o jaune", arancione:"Alerte m\u00E9t\u00E9o orange", rossa:"Alerte m\u00E9t\u00E9o rouge" } },
+    es: { weather:"Alerta meteorol\u00F3gica", levels:{ gialla:"Alerta meteorol\u00F3gica amarilla", arancione:"Alerta meteorol\u00F3gica naranja", rossa:"Alerta meteorol\u00F3gica roja" } }
 };
 
 
@@ -2035,6 +2047,8 @@ const STATION_STYLE = {
 //   id     — un nome unico (se l'ospite chiude l'avviso, non lo rivede più)
 //   dal/al — date "AAAA-MM-GG", comprese; senza "al" resta finché non lo si cancella da qui
 //   testo  — nelle 4 lingue (se ne manca una si usa l'inglese)
+//   tipo   — facoltativo: "meteo" per un'allerta meteo (icona temporale e titolo "Allerta meteo")
+//   livello — solo per le allerte meteo: "gialla", "arancione" o "rossa" (colore del bordo e titolo)
 // Senza avvisi la lista resta vuota e non compare nulla.
 const AVVISI = [
     // { id:"sciopero-2027-01-10", dal:"2027-01-10", al:"2027-01-10",
@@ -2042,6 +2056,11 @@ const AVVISI = [
     //           en:"Transport strike today: metro and funiculars may stop.",
     //           fr:"Grève des transports aujourd'hui : métro et funiculaires peuvent s'arrêter.",
     //           es:"Huelga de transporte hoy: el metro y los funiculares pueden detenerse." } },
+    // { id:"allerta-2027-01-12", tipo:"meteo", livello:"arancione", dal:"2027-01-12", al:"2027-01-13",
+    //   testo:{ it:"Temporali forti e vento: evita il lungomare e i parchi; traghetti e aliscafi possono essere sospesi.",
+    //           en:"Strong storms and wind: avoid the seafront and parks; ferries and hydrofoils may be cancelled.",
+    //           fr:"Orages violents et vent : évitez le front de mer et les parcs ; ferries et hydroglisseurs peuvent être annulés.",
+    //           es:"Tormentas fuertes y viento: evita el paseo marítimo y los parques; ferris y aliscafos pueden suspenderse." } },
 ];
 
 
@@ -2959,17 +2978,24 @@ function activeNotices() {
 function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
+const NOTICE_LEVELS = ["gialla", "arancione", "rossa"];
 function renderNotices() {
     let box = document.getElementById("notices");
     const list = activeNotices();
     if (!list.length) { if (box) box.remove(); return; }
     if (!box) { box = document.createElement("div"); box.id = "notices"; box.setAttribute("role", "status"); document.body.appendChild(box); }
     const closeLabel = (INSTALL_UI[currentLang] || INSTALL_UI.en).close;
-    box.innerHTML = list.map(a =>
-        '<div class="notice"><span class="notice-icon" aria-hidden="true">\u26A0\uFE0F</span><span class="notice-text">'
-        + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it) + '</span>'
-        + '<button type="button" class="notice-close" data-id="' + escapeHtml(a.id) + '" aria-label="' + closeLabel + '">&times;</button></div>'
-    ).join("");
+    const nu = NOTICE_UI[currentLang] || NOTICE_UI.en;
+    box.innerHTML = list.map(a => {
+        // Allerta meteo: titolo con il livello (gialla/arancione/rossa) e bordo del colore dell'allerta
+        const meteo = a.tipo === "meteo";
+        const level = meteo && NOTICE_LEVELS.includes(a.livello) ? a.livello : "";
+        const title = meteo ? '<strong class="notice-title">' + (level ? nu.levels[level] : nu.weather) + '</strong>' : "";
+        return '<div class="notice' + (meteo ? ' notice-meteo' : '') + (level ? ' notice-' + level : '') + '">'
+            + '<span class="notice-icon" aria-hidden="true">' + (meteo ? '\u26C8\uFE0F' : '\u26A0\uFE0F') + '</span><span class="notice-text">' + title
+            + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it) + '</span>'
+            + '<button type="button" class="notice-close" data-id="' + escapeHtml(a.id) + '" aria-label="' + closeLabel + '">&times;</button></div>';
+    }).join("");
     box.querySelectorAll(".notice-close").forEach(btn => btn.addEventListener("click", () => {
         storeSet("localStorage", "avviso-chiuso-" + btn.dataset.id, "1");
         renderNotices();

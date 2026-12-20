@@ -24,7 +24,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 5 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 73)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 74)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -70,7 +70,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 73;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 74;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -180,7 +180,7 @@ Tutta la guida usa Helvetica Neue: la variabile `--font` in `:root` (`css/style.
 
 ## Avvisi in cima e "Tieni la guida sul telefono"
 
-- **Avvisi**: lista `AVVISI` in `js/data-avvisi.js` (id, `dal`/`al` "AAAA-MM-GG" comprese, `testo` in 4 lingue). Riquadro scuro in alto sulla mappa (`renderNotices()` in `app.js`), solo nei giorni indicati (ora di Napoli); chi lo chiude con × non lo rivede. Lista vuota = nulla.
+- **Avvisi**: lista `AVVISI` in `js/data-avvisi.js` (id, `dal`/`al` "AAAA-MM-GG" comprese, `testo` in 4 lingue). Riquadro scuro in alto sulla mappa (`renderNotices()` in `app.js`), solo nei giorni indicati (ora di Napoli); chi lo chiude con × non lo rivede. Lista vuota = nulla. **Allerta meteo**: aggiungere `tipo:"meteo"` e `livello:"gialla"|"arancione"|"rossa"` → icona temporale, titolo tradotto ("Allerta meteo arancione", testi in `NOTICE_UI`) e bordo del colore dell'allerta. Si mette a mano (allerte della Protezione Civile Campania): nessun collegamento automatico.
 - **Tieni la guida sul telefono**: riquadro bianco in basso, solo su telefono nel browser (non se aperta dall'icona), una volta per sessione dopo 25 s con la mappa libera (`INSTALL_HINT_DELAY`). iPhone: spiega Condividi → «Aggiungi alla schermata Home»; Android: tasto "Installa" se il browser lo permette, altrimenti spiega il menu ⋮. Chiuso con × non ricompare. Testi in `INSTALL_UI` (`data-translations.js`).
 
 ## Crediti della mappa

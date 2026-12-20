@@ -295,3 +295,11 @@ const INSTALL_UI = {
     fr: { title:"Gardez le guide sur votre t\u00E9l\u00E9phone", ios:"Touchez {share} puis \u00AB\u00A0Sur l\u2019\u00E9cran d\u2019accueil\u00A0\u00BB\u00A0: il s\u2019ouvre comme une app, m\u00EAme hors ligne.", prompt:"Installez-le comme une app\u00A0: il s\u2019ouvre d\u2019un geste et fonctionne hors ligne.", menu:"Ouvrez le menu \u22EE du navigateur et choisissez \u00AB\u00A0Ajouter \u00E0 l\u2019\u00E9cran d\u2019accueil\u00A0\u00BB\u00A0: il fonctionne aussi hors ligne.", install:"Installer", close:"Fermer" },
     es: { title:"Lleva la gu\u00EDa en tu m\u00F3vil", ios:"Toca {share} y luego \u00ABA\u00F1adir a pantalla de inicio\u00BB: se abre como una app, incluso sin Internet.", prompt:"Inst\u00E1lala como una app: se abre con un toque y funciona sin Internet.", menu:"Abre el men\u00FA \u22EE del navegador y elige \u00ABA\u00F1adir a pantalla de inicio\u00BB: tambi\u00E9n funciona sin Internet.", install:"Instalar", close:"Cerrar" }
 };
+
+// ── AVVISI: titoli delle allerte meteo (data-avvisi.js, tipo:"meteo") ──
+const NOTICE_UI = {
+    en: { weather:"Weather alert", levels:{ gialla:"Yellow weather alert", arancione:"Orange weather alert", rossa:"Red weather alert" } },
+    it: { weather:"Allerta meteo", levels:{ gialla:"Allerta meteo gialla", arancione:"Allerta meteo arancione", rossa:"Allerta meteo rossa" } },
+    fr: { weather:"Alerte m\u00E9t\u00E9o", levels:{ gialla:"Alerte m\u00E9t\u00E9o jaune", arancione:"Alerte m\u00E9t\u00E9o orange", rossa:"Alerte m\u00E9t\u00E9o rouge" } },
+    es: { weather:"Alerta meteorol\u00F3gica", levels:{ gialla:"Alerta meteorol\u00F3gica amarilla", arancione:"Alerta meteorol\u00F3gica naranja", rossa:"Alerta meteorol\u00F3gica roja" } }
+};

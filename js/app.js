@@ -910,17 +910,24 @@ function activeNotices() {
 function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
+const NOTICE_LEVELS = ["gialla", "arancione", "rossa"];
 function renderNotices() {
     let box = document.getElementById("notices");
     const list = activeNotices();
     if (!list.length) { if (box) box.remove(); return; }
     if (!box) { box = document.createElement("div"); box.id = "notices"; box.setAttribute("role", "status"); document.body.appendChild(box); }
     const closeLabel = (INSTALL_UI[currentLang] || INSTALL_UI.en).close;
-    box.innerHTML = list.map(a =>
-        '<div class="notice"><span class="notice-icon" aria-hidden="true">\u26A0\uFE0F</span><span class="notice-text">'
-        + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it) + '</span>'
-        + '<button type="button" class="notice-close" data-id="' + escapeHtml(a.id) + '" aria-label="' + closeLabel + '">&times;</button></div>'
-    ).join("");
+    const nu = NOTICE_UI[currentLang] || NOTICE_UI.en;
+    box.innerHTML = list.map(a => {
+        // Allerta meteo: titolo con il livello (gialla/arancione/rossa) e bordo del colore dell'allerta
+        const meteo = a.tipo === "meteo";
+        const level = meteo && NOTICE_LEVELS.includes(a.livello) ? a.livello : "";
+        const title = meteo ? '<strong class="notice-title">' + (level ? nu.levels[level] : nu.weather) + '</strong>' : "";
+        return '<div class="notice' + (meteo ? ' notice-meteo' : '') + (level ? ' notice-' + level : '') + '">'
+            + '<span class="notice-icon" aria-hidden="true">' + (meteo ? '\u26C8\uFE0F' : '\u26A0\uFE0F') + '</span><span class="notice-text">' + title
+            + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it) + '</span>'
+            + '<button type="button" class="notice-close" data-id="' + escapeHtml(a.id) + '" aria-label="' + closeLabel + '">&times;</button></div>';
+    }).join("");
     box.querySelectorAll(".notice-close").forEach(btn => btn.addEventListener("click", () => {
         storeSet("localStorage", "avviso-chiuso-" + btn.dataset.id, "1");
         renderNotices();
