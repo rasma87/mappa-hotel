@@ -1,7 +1,7 @@
 // © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
 // ── Soul Art Hotel – Service Worker ──────────────────────────────────────────
 // Incrementa CACHE_VERSION per forzare l'aggiornamento su tutti i client
-const CACHE_VERSION = 72;
+const CACHE_VERSION = 73;
 const CACHE = 'soulart-v' + CACHE_VERSION;
 
 // App shell: caricata al primo avvio e sempre servita dalla cache
@@ -13,6 +13,7 @@ const APP_SHELL = [
     './js/data-translations.js',
     './js/data-poi.js',
     './js/data-transit.js',
+    './js/data-avvisi.js',
     './js/app.js',
     './img/logo-hotel.png',
     './fonts/heros-web-regular.woff2',

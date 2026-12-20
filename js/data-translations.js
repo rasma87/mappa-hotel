@@ -286,3 +286,12 @@ const WEATHER_UI = {
         types: { clear:"Despejado", mostlyClear:"Mayormente despejado", partly:"Parcialmente nuboso", overcast:"Cubierto", fog:"Niebla", lightRain:"Lluvia débil", rain:"Lluvia", showers:"Chubascos", sleet:"Aguanieve", snow:"Nieve", storm:"Tormenta" }
     }
 };
+
+// ── SALVA LA GUIDA SUL TELEFONO (riquadro in basso, app.js → sezione INSTALLA) ──
+// {share} viene sostituito dall'icona Condividi di Safari
+const INSTALL_UI = {
+    en: { title:"Keep the guide on your phone", ios:"Tap {share} and then \u201CAdd to Home Screen\u201D: it opens like an app, even offline.", prompt:"Install it like an app: it opens with one tap and works offline.", menu:"Open the browser menu \u22EE and choose \u201CAdd to Home screen\u201D: it works offline too.", install:"Install", close:"Close" },
+    it: { title:"Tieni la guida sul telefono", ios:"Tocca {share} e poi \u00ABAggiungi alla schermata Home\u00BB: la apri come un\u2019app, anche senza Internet.", prompt:"Installala come un\u2019app: si apre con un tocco e funziona anche senza Internet.", menu:"Apri il menu \u22EE del browser e scegli \u00ABAggiungi a schermata Home\u00BB: funziona anche senza Internet.", install:"Installa", close:"Chiudi" },
+    fr: { title:"Gardez le guide sur votre t\u00E9l\u00E9phone", ios:"Touchez {share} puis \u00AB\u00A0Sur l\u2019\u00E9cran d\u2019accueil\u00A0\u00BB\u00A0: il s\u2019ouvre comme une app, m\u00EAme hors ligne.", prompt:"Installez-le comme une app\u00A0: il s\u2019ouvre d\u2019un geste et fonctionne hors ligne.", menu:"Ouvrez le menu \u22EE du navigateur et choisissez \u00AB\u00A0Ajouter \u00E0 l\u2019\u00E9cran d\u2019accueil\u00A0\u00BB\u00A0: il fonctionne aussi hors ligne.", install:"Installer", close:"Fermer" },
+    es: { title:"Lleva la gu\u00EDa en tu m\u00F3vil", ios:"Toca {share} y luego \u00ABA\u00F1adir a pantalla de inicio\u00BB: se abre como una app, incluso sin Internet.", prompt:"Inst\u00E1lala como una app: se abre con un toque y funciona sin Internet.", menu:"Abre el men\u00FA \u22EE del navegador y elige \u00ABA\u00F1adir a pantalla de inicio\u00BB: tambi\u00E9n funciona sin Internet.", install:"Instalar", close:"Cerrar" }
+};

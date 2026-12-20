@@ -12,6 +12,7 @@ js/
 ├── data-translations.js   — MOBILE_TAB_LABELS · HOTEL_STRINGS · T · WEATHER_UI (stringhe multilingua)
 ├── data-poi.js            — POI_DATA · WIKI_PAGES · PHOTO_CREDITS · CATEGORIE
 ├── data-transit.js        — TRANSIT · TRANSIT_UI · TRANSIT_STATIONS · STATION_STYLE
+├── data-avvisi.js         — AVVISI (avvisi in cima alla guida: sciopero, chiusure…)
 └── app.js                 — tutta la logica (mappa, UI, rendering, init)
 tools/
 └── smoke-test.mjs         — prova automatica in Chrome headless (node tools/smoke-test.mjs)
@@ -21,9 +22,9 @@ fonts/                     — Heros Web (gemello libero di Helvetica) + licenza
 img/
 ├── logo-hotel.png
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
-index.html                 — carica i 4 JS in ordine
+index.html                 — carica i 5 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 72)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 73)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -69,7 +70,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 72;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 73;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -176,6 +177,11 @@ Tutta la guida usa Helvetica Neue: la variabile `--font` in `:root` (`css/style.
 - La striscia del telefono con ora e batteria ha lo stesso colore della fascia (#1C1C1C): su iPhone con l'app aperta dall'icona la pagina passa sotto la striscia (`black-translucent` + `viewport-fit=cover`), quindi si vede la fascia stessa; su Android e nei browser lo fa `theme-color` (index.html e manifest.json). Con `viewport-fit=cover` la barra in basso tiene conto della linea Home dell'iPhone: altezza `--tabs-h`. Su iPhone il cambio di colore si vede dopo aver tolto e rimesso l'icona sulla schermata Home.
 
 ---
+
+## Avvisi in cima e "Tieni la guida sul telefono"
+
+- **Avvisi**: lista `AVVISI` in `js/data-avvisi.js` (id, `dal`/`al` "AAAA-MM-GG" comprese, `testo` in 4 lingue). Riquadro scuro in alto sulla mappa (`renderNotices()` in `app.js`), solo nei giorni indicati (ora di Napoli); chi lo chiude con × non lo rivede. Lista vuota = nulla.
+- **Tieni la guida sul telefono**: riquadro bianco in basso, solo su telefono nel browser (non se aperta dall'icona), una volta per sessione dopo 25 s con la mappa libera (`INSTALL_HINT_DELAY`). iPhone: spiega Condividi → «Aggiungi alla schermata Home»; Android: tasto "Installa" se il browser lo permette, altrimenti spiega il menu ⋮. Chiuso con × non ricompare. Testi in `INSTALL_UI` (`data-translations.js`).
 
 ## Crediti della mappa
 

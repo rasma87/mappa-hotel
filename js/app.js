@@ -465,6 +465,9 @@ function setLang(lang) {
         item.querySelector(".poi-cat-label").textContent = catLabelOf(poi, t);
     });
 
+    renderNotices();
+    renderInstallHint();
+
     // Re-render open card if any
     if (currentOpenPoi) openDetail(currentOpenPoi);
 
@@ -887,6 +890,93 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeWeather
 document.addEventListener("visibilitychange", refreshWeatherIfDue);
 window.addEventListener("online", loadWeather);
 setInterval(refreshWeatherIfDue, 5 * 60 * 1000);
+
+// ── AVVISI IN CIMA ───────────────────────────────────────────────────────────
+// Dati in data-avvisi.js (AVVISI). Si mostrano solo nei giorni indicati (ora di Napoli);
+// chi chiude un avviso non lo rivede (localStorage, se disponibile).
+function storeGet(storage, key) { try { return window[storage].getItem(key); } catch (e) { return null; } }
+function storeSet(storage, key, value) { try { window[storage].setItem(key, value); } catch (e) {} }
+function napoliToday() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone:"Europe/Rome", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+}
+function activeNotices() {
+    if (typeof AVVISI === "undefined") return [];
+    const today = napoliToday();
+    return AVVISI.filter(a => a && a.id && a.testo
+        && (!a.dal || a.dal <= today) && (!a.al || today <= a.al)
+        && !storeGet("localStorage", "avviso-chiuso-" + a.id));
+}
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+function renderNotices() {
+    let box = document.getElementById("notices");
+    const list = activeNotices();
+    if (!list.length) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement("div"); box.id = "notices"; box.setAttribute("role", "status"); document.body.appendChild(box); }
+    const closeLabel = (INSTALL_UI[currentLang] || INSTALL_UI.en).close;
+    box.innerHTML = list.map(a =>
+        '<div class="notice"><span class="notice-icon" aria-hidden="true">\u26A0\uFE0F</span><span class="notice-text">'
+        + escapeHtml(a.testo[currentLang] || a.testo.en || a.testo.it) + '</span>'
+        + '<button type="button" class="notice-close" data-id="' + escapeHtml(a.id) + '" aria-label="' + closeLabel + '">&times;</button></div>'
+    ).join("");
+    box.querySelectorAll(".notice-close").forEach(btn => btn.addEventListener("click", () => {
+        storeSet("localStorage", "avviso-chiuso-" + btn.dataset.id, "1");
+        renderNotices();
+    }));
+}
+
+// ── INSTALLA: "TIENI LA GUIDA SUL TELEFONO" ─────────────────────────────────
+// Solo su telefono, nel browser (non se la guida è già aperta dall'icona), una volta per sessione,
+// dopo INSTALL_HINT_DELAY sulla mappa. Chiuso con ×, o installata, non ricompare più.
+const INSTALL_HINT_DELAY = 25000;
+const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let installPromptEvent = null;
+let installHintShown = false;
+const SHARE_ICON = '<svg class="install-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Condividi"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8"/></svg>';
+function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+}
+function installHintAllowed() {
+    return window.innerWidth <= 680 && !isStandalone() && location.protocol.startsWith("http")
+        && !storeGet("localStorage", "installa-chiuso") && !storeGet("sessionStorage", "installa-visto");
+}
+function closeInstallHint(forever) {
+    const el = document.getElementById("install-hint");
+    if (el) el.remove();
+    if (forever) storeSet("localStorage", "installa-chiuso", "1");
+}
+function renderInstallHint() {
+    const el = document.getElementById("install-hint");
+    if (!el) return;
+    const u = INSTALL_UI[currentLang] || INSTALL_UI.en;
+    const text = IS_IOS ? u.ios.replace("{share}", SHARE_ICON) : (installPromptEvent ? u.prompt : u.menu);
+    el.innerHTML = '<button type="button" class="install-close" aria-label="' + u.close + '">&times;</button>'
+        + '<div class="install-title">' + u.title + '</div><div class="install-text">' + text + '</div>'
+        + (!IS_IOS && installPromptEvent ? '<button type="button" class="install-btn">' + u.install + '</button>' : '');
+    el.querySelector(".install-close").addEventListener("click", () => closeInstallHint(true));
+    const btn = el.querySelector(".install-btn");
+    if (btn) btn.addEventListener("click", () => {
+        const ev = installPromptEvent; installPromptEvent = null;
+        ev.prompt();
+        ev.userChoice.then(c => { if (c && c.outcome === "accepted") closeInstallHint(true); else renderInstallHint(); }).catch(() => {});
+    });
+}
+function showInstallHint() {
+    if (installHintShown || !installHintAllowed()) return;
+    // Non coprire ciò che l'ospite sta guardando: solo con la mappa libera
+    if (currentMobileTab !== "map" || currentOpenPoi || document.getElementById("weather-card").classList.contains("open")) { setTimeout(showInstallHint, 10000); return; }
+    installHintShown = true;
+    storeSet("sessionStorage", "installa-visto", "1");
+    const el = document.createElement("div");
+    el.id = "install-hint"; el.setAttribute("role", "dialog");
+    document.body.appendChild(el);
+    renderInstallHint();
+}
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPromptEvent = e; renderInstallHint(); });
+window.addEventListener("appinstalled", () => closeInstallHint(true));
+setTimeout(showInstallHint, INSTALL_HINT_DELAY);
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 hotelMarker.bindPopup('<b style="font-family:var(--font)">Soul Art Hotel</b><br><small style="color:#888">' + T.it.youAreHere + '</small>');

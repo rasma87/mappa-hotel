@@ -381,6 +381,8 @@
             /* Zoom e "i" spariscono quando un pannello o una scheda copre la parte bassa della mappa */
             .leaflet-bottom { transition:opacity 0.2s; }
             body:has(#mobile-panel.open) .leaflet-bottom, body:has(#detail-card.open) .leaflet-bottom { opacity:0; visibility:hidden; pointer-events:none; }
+            /* Il riquadro "Tieni la guida sul telefono" sta sopra lo zoom ma sotto pannelli e schede */
+            body:has(#mobile-panel.open) #install-hint, body:has(#detail-card.open) #install-hint, body:has(#weather-card.open) #install-hint { display:none; }
             /* Lingue a menu: si vede solo la lingua attiva, toccandola compaiono le altre */
             #mobile-lang.menu { flex-direction:column; transform:none; top:calc(env(safe-area-inset-top, 0px) + (var(--bar-h) - 24px) / 2); }
             #mobile-lang.menu .lang-btn:not(.active) { display:none; background:rgba(26,26,26,0.94); }
@@ -388,6 +390,25 @@
             #mobile-lang.menu .lang-btn.active::after { content:" \25BE"; }
             #mobile-lang.menu.open .lang-btn.active::after { content:" \25B4"; }
         }
+
+        /* ── Avvisi in cima (data-avvisi.js) ───────────────────────────── */
+        #notices { position:fixed; top:14px; left:calc(var(--panel-w) + 16px); right:16px; z-index:905; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; }
+        .notice { pointer-events:auto; position:relative; display:flex; gap:8px; align-items:flex-start; max-width:520px; width:100%; box-sizing:border-box; background:#1C1C1C; color:#fff; border-left:3px solid var(--gold); border-radius:10px; padding:10px 38px 10px 12px; font-family:var(--font); font-size:0.8rem; line-height:1.4; box-shadow:0 4px 18px rgba(0,0,0,0.3); }
+        .notice-icon { flex-shrink:0; }
+        .notice-close { position:absolute; top:4px; right:4px; width:30px; height:30px; border:none; background:none; color:#bbb; font-size:1.3rem; line-height:1; cursor:pointer; }
+        @media (max-width:680px) {
+            #notices { top:calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 8px); left:10px; right:10px; }
+        }
+
+        /* ── Tieni la guida sul telefono (app.js → INSTALLA) ───────────── */
+        #install-hint { position:fixed; left:10px; right:10px; bottom:calc(var(--tabs-h) + 10px); z-index:1001; background:#fff; color:var(--dark); border-radius:14px; padding:14px 40px 14px 16px; font-family:var(--font); box-shadow:0 6px 28px rgba(0,0,0,0.28); animation:installIn 0.35s ease-out; }
+        .install-title { font-weight:700; font-size:0.9rem; margin-bottom:4px; }
+        .install-text { font-size:0.8rem; line-height:1.45; color:#444; }
+        .install-share { width:17px; height:17px; vertical-align:-3px; color:#007AFF; }
+        .install-close { position:absolute; top:6px; right:6px; width:32px; height:32px; border:none; background:none; color:#888; font-size:1.4rem; line-height:1; cursor:pointer; }
+        .install-btn { margin-top:10px; border:none; border-radius:50px; background:var(--dark); color:#fff; font-family:var(--font); font-size:0.78rem; letter-spacing:1px; text-transform:uppercase; padding:9px 20px; cursor:pointer; }
+        @keyframes installIn { from { transform:translateY(20px); opacity:0; } to { transform:none; opacity:1; } }
+        @media (prefers-reduced-motion: reduce) { #install-hint { animation:none; } }
 
         /* ── Banner offline ──────────────────────────────────────────── */
         #offline-banner {
