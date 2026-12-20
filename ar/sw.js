@@ -1,7 +1,7 @@
 // © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
 // ── Art Resort Galleria Umberto – Service Worker ──────────────────────────────────────────
 // Incrementa CACHE_VERSION per forzare l'aggiornamento su tutti i client
-const CACHE_VERSION = 1;
+const CACHE_VERSION = 2;
 const CACHE = 'artresort-v' + CACHE_VERSION;
 
 // App shell: caricata al primo avvio e sempre servita dalla cache
@@ -18,9 +18,10 @@ const APP_SHELL = [
     './js/app.js',
     './img/logo-galleria.png',
     './img/marker-galleria.png',
-    './fonts/heros-web-regular.woff2',
-    './fonts/heros-web-bold.woff2',
-    './fonts/heros-web-italic.woff2',
+    './fonts/lato-300.woff2',
+    './fonts/lato-400.woff2',
+    './fonts/lato-700.woff2',
+    './fonts/pinyon-script.woff2',
     'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
     'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
     'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css',

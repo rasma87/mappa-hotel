@@ -86,8 +86,8 @@ function renderMobilePlaces() {
     const list = pois.map(poi => {
         return '<div onclick="mobilePoi(\'' + poi.id + '\')" style="padding:10px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer">' +
             poiBadgeHtml(poi, "poi-thumb") +
-            '<div><div style="font-family:var(--font);font-size:1rem;font-weight:600;color:var(--dark)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
-            '<div style="font-size:0.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase">' + catLabelOf(poi, t) + '</div></div></div>';
+            '<div><div style="font-family:var(--font);font-size:1rem;font-weight:600;color:var(--gold)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
+            '<div style="font-size:0.65rem;color:var(--ink-muted);letter-spacing:1px;text-transform:uppercase">' + catLabelOf(poi, t) + '</div></div></div>';
     }).join('');
 
     inner.innerHTML = filterBar + '<div>' + list + '</div>';
@@ -498,7 +498,7 @@ function setLang(lang) {
     document.getElementById("f-daytrip").textContent = t.daytrip;
 
     // Hotel popup
-    hotelMarker.setPopupContent(hotelNameHtml() + '<br><small style="color:#888">' + t.youAreHere + '</small>');
+    hotelMarker.setPopupContent(hotelNameHtml() + '<br><small style="color:var(--ink-muted)">' + t.youAreHere + '</small>');
 
     // List items
     document.querySelectorAll(".poi-item").forEach(item => {
@@ -584,7 +584,7 @@ function renderTransit(lang) {
             }
             html += '<div class="transit-freq">' + (l.freq[lang]||l.freq.en) + '</div>';
             if (l.closureNote) html += '<div style="font-size:0.7rem;font-weight:600;color:#b71c1c;background:#fdecea;border-left:3px solid #b71c1c;border-radius:4px;padding:5px 8px;margin-top:7px">\u26A0\uFE0F ' + (l.closureNote[lang]||l.closureNote.en) + '</div>';
-            if (l.note) html += '<div style="font-size:0.65rem;color:#888;margin-top:5px;font-style:italic">\u2139\uFE0F ' + (l.note[lang]||l.note.en) + '</div>';
+            if (l.note) html += '<div style="font-size:0.65rem;color:var(--ink-muted);margin-top:5px;font-style:italic">\u2139\uFE0F ' + (l.note[lang]||l.note.en) + '</div>';
             // Fermate: clic centra la mappa sulla stazione
             const lineStops = TRANSIT_STATIONS.filter(s => s.type === l.icon);
             if (lineStops.length) {
@@ -1040,7 +1040,7 @@ window.addEventListener("appinstalled", () => closeInstallHint(true));
 setTimeout(showInstallHint, INSTALL_HINT_DELAY);
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
-hotelMarker.bindPopup(hotelNameHtml() + '<br><small style="color:#888">' + T.it.youAreHere + '</small>');
+hotelMarker.bindPopup(hotelNameHtml() + '<br><small style="color:var(--ink-muted)">' + T.it.youAreHere + '</small>');
 switchTab('places');
 setLang("it");
 if (introPlaying && window.innerWidth <= 680) {

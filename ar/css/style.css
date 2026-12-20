@@ -1,10 +1,11 @@
 /* © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE. */
 
-        :root { --gold:#C9A84C; --gold-light:#E8D5A3; --dark:#1A1A1A; --charcoal:#2D2D2D; --cream:#F9F5EE; --white:#FFFFFF; --text-muted:#888; --panel-w:360px; --tabs-h:calc(56px + env(safe-area-inset-bottom, 0px)); --font:"Helvetica Neue","Heros Web",Helvetica,Arial,sans-serif; }
-        /* Heros Web: gemello libero di Helvetica, scaricato solo dove Helvetica Neue non c'è (Android, Windows) */
-        @font-face { font-family:"Heros Web"; src:url("../fonts/heros-web-regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
-        @font-face { font-family:"Heros Web"; src:url("../fonts/heros-web-bold.woff2") format("woff2"); font-weight:700; font-style:normal; font-display:swap; }
-        @font-face { font-family:"Heros Web"; src:url("../fonts/heros-web-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+        :root { --gold:#C9A84C; --gold-light:#E8D5A3; --dark:#1A1A1A; --charcoal:#2D2D2D; --cream:#F9F5EE; --white:#FFFFFF; --text-muted:#888; --panel-w:360px; --tabs-h:calc(56px + env(safe-area-inset-bottom, 0px)); --font:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif; --font-title:"Pinyon Script","Lato",cursive; --ink:#1A1A1A; --ink-muted:#808080; }
+        /* Caratteri dell'Art Resort, come il sito ufficiale: Lato per i testi, Pinyon Script per i titoli (Google Fonts, licenza OFL) */
+        @font-face { font-family:"Lato"; src:url("../fonts/lato-300.woff2") format("woff2"); font-weight:300; font-style:normal; font-display:swap; }
+        @font-face { font-family:"Lato"; src:url("../fonts/lato-400.woff2") format("woff2"); font-weight:400 500; font-style:normal; font-display:swap; }
+        @font-face { font-family:"Lato"; src:url("../fonts/lato-700.woff2") format("woff2"); font-weight:600 900; font-style:normal; font-display:swap; }
+        @font-face { font-family:"Pinyon Script"; src:url("../fonts/pinyon-script.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
         * { margin:0; padding:0; box-sizing:border-box; }
         /* Un solo carattere per tutto: anche tasti, campi e mappa, che altrimenti usano quello di sistema */
         button, input, select, textarea, .leaflet-container { font-family:var(--font); }
@@ -18,17 +19,17 @@
 
         /* LANGUAGE SWITCHER */
         #lang-switcher { display:flex; justify-content:center; gap:6px; padding:10px 16px 8px; background:var(--dark); flex-shrink:0; }
-        .lang-btn { font-family:var(--font); font-size:0.6rem; font-weight:500; letter-spacing:1px; text-transform:uppercase; border:1px solid #444; background:transparent; color:#888; padding:4px 10px; border-radius:20px; cursor:pointer; transition:all 0.2s; }
+        .lang-btn { font-family:var(--font); font-size:0.6rem; font-weight:500; letter-spacing:1px; text-transform:uppercase; border:1px solid #444; background:transparent; color:var(--ink-muted); padding:4px 10px; border-radius:20px; cursor:pointer; transition:all 0.2s; }
         .lang-btn.active { background:var(--gold); border-color:var(--gold); color:var(--white); }
         .lang-btn:hover:not(.active) { border-color:#777; color:#ccc; }
 
         #filters { padding:12px 16px 10px; display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid #E0D8CC; flex-shrink:0; background:var(--cream); }
-        .filter-btn { font-family:var(--font); font-size:0.62rem; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; border:1px solid #C8BFA8; background:transparent; color:var(--text-muted); padding:5px 10px; border-radius:20px; cursor:pointer; transition:all 0.2s; }
+        .filter-btn { font-family:var(--font); font-size:0.62rem; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; border:1px solid #C8BFA8; background:transparent; color:var(--ink-muted); padding:5px 10px; border-radius:20px; cursor:pointer; transition:all 0.2s; }
         .filter-btn.active,.filter-btn:hover { background:var(--gold); border-color:var(--gold); color:var(--white); }
 
         /* PANEL TABS */
         #panel-tabs { display:flex; flex-shrink:0; border-bottom:2px solid #E0D8CC; background:var(--cream); }
-        .panel-tab { flex:1; padding:10px 0; font-family:var(--font); font-size:0.62rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; text-align:center; cursor:pointer; color:var(--text-muted); border:none; background:transparent; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all 0.2s; }
+        .panel-tab { flex:1; padding:10px 0; font-family:var(--font); font-size:0.62rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; text-align:center; cursor:pointer; color:var(--ink-muted); border:none; background:transparent; border-bottom:2px solid transparent; margin-bottom:-2px; transition:all 0.2s; }
         .panel-tab.active { color:var(--gold); border-bottom-color:var(--gold); }
         #panel-tab-places { display:flex; flex-direction:column; flex:1; overflow:hidden; }
         #panel-tab-transit { display:none; flex:1; overflow-y:auto; padding:16px 14px 20px; }
@@ -41,23 +42,23 @@
         .hotel-info-title { font-size:0.58rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid #E8DFC8; }
         .hotel-info-card { background:white; border-radius:12px; padding:14px 16px; border:1px solid #EDE6D8; margin-bottom:10px; }
         .hotel-info-row { display:flex; align-items:center; gap:12px; }
-        .hotel-info-icon { font-size:1.4rem; flex-shrink:0; width:36px; text-align:center; color:var(--dark); }
+        .hotel-info-icon { font-size:1.4rem; flex-shrink:0; width:36px; text-align:center; color:var(--ink); }
         .hotel-info-icon svg { display:block; margin:auto; }
-        .hotel-info-text h4 { font-family:var(--font); font-size:1rem; font-weight:400; color:var(--dark); margin-bottom:2px; }
-        .hotel-info-text p { font-size:0.75rem; color:#666; line-height:1.5; }
+        .hotel-info-text h4 { font-family:var(--font); font-size:1rem; font-weight:400; color:var(--ink); margin-bottom:2px; }
+        .hotel-info-text p { font-size:0.75rem; color:var(--ink-muted); line-height:1.5; }
         .hotel-code-box { background:var(--dark); border-radius:12px; padding:16px; text-align:center; margin-bottom:10px; }
         .hotel-code-label { font-size:0.58rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); margin-bottom:8px; }
         .hotel-code-value { font-family:var(--font); font-size:2.2rem; font-weight:400; color:var(--gold); letter-spacing:6px; }
-        .hotel-code-sub { font-size:0.65rem; color:#888; margin-top:6px; }
+        .hotel-code-sub { font-size:0.65rem; color:var(--ink-muted); margin-top:6px; }
         .hotel-contact-btn { display:flex; align-items:center; gap:12px; background:white; border-radius:12px; padding:13px 16px; border:1px solid #EDE6D8; margin-bottom:8px; text-decoration:none; transition:all 0.2s; cursor:pointer; width:100%; }
         .hotel-contact-btn:hover { border-color:var(--gold); background:#FFFDF7; }
-        .hotel-contact-icon { width:36px; height:36px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; color:var(--dark); }   /* icone a linea nera, come Reception e Wi-Fi */
+        .hotel-contact-icon { width:36px; height:36px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; color:var(--ink); }   /* icone a linea nera, come Reception e Wi-Fi */
                 .hotel-contact-text { flex:1; }
-        .hotel-contact-text span { font-size:0.58rem; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:2px; }
-        .hotel-contact-text strong { font-size:0.9rem; color:var(--dark); }
+        .hotel-contact-text span { font-size:0.58rem; letter-spacing:1px; text-transform:uppercase; color:var(--ink-muted); display:block; margin-bottom:2px; }
+        .hotel-contact-text strong { font-size:0.9rem; color:var(--ink); }
         .hotel-contact-arrow { color:#CCC; font-size:0.8rem; }
         .hotel-badge { display:inline-flex; align-items:center; gap:6px; background:#F0FAF0; border:1px solid #C8E6C9; border-radius:20px; padding:5px 12px; font-size:0.7rem; color:#2E7D32; font-weight:500; }
-        .hotel-credits { margin-top:6px; font-size:0.7rem; color:#888; }
+        .hotel-credits { margin-top:6px; font-size:0.7rem; color:var(--ink-muted); }
         .hotel-credits summary { cursor:pointer; font-size:0.58rem; letter-spacing:2px; text-transform:uppercase; padding:6px 0; }
         .hotel-credits p { margin:4px 0 8px; }
         .hotel-credits ul { margin:0; padding-left:1.1em; display:grid; gap:3px; line-height:1.45; }
@@ -65,25 +66,25 @@
 
         /* TRANSIT INFOGRAPHIC */
         .transit-section { margin-bottom:20px; }
-        .transit-section-title { font-family:var(--font); font-size:1.1rem; font-weight:400; color:var(--dark); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+        .transit-section-title { font-family:var(--font); font-size:1.1rem; font-weight:400; color:var(--ink); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
         .transit-badge { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:6px; font-size:0.7rem; font-weight:400; color:white; flex-shrink:0; }
         .transit-line { background:var(--cream); border:1px solid #E0D8CC; border-radius:12px; padding:12px 14px; margin-bottom:8px; }
         .transit-line-header { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
-        .transit-line-name { font-size:0.78rem; font-weight:500; color:var(--dark); }
-        .transit-line-sub { font-size:0.65rem; color:var(--text-muted); margin-top:1px; }
+        .transit-line-name { font-size:0.78rem; font-weight:500; color:var(--ink); }
+        .transit-line-sub { font-size:0.65rem; color:var(--ink-muted); margin-top:1px; }
         .transit-hours { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
         .transit-hour-item { background:white; border-radius:8px; padding:7px 10px; }
-        .transit-hour-label { font-size:0.55rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:2px; }
-        .transit-hour-value { font-size:0.8rem; font-weight:500; color:var(--dark); }
+        .transit-hour-label { font-size:0.55rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-muted); display:block; margin-bottom:2px; }
+        .transit-hour-value { font-size:0.8rem; font-weight:500; color:var(--ink); }
         .transit-schedule { display:flex; flex-direction:column; gap:6px; }
         .transit-sched-group { background:white; border-radius:8px; padding:7px 10px; }
         .transit-sched-head, .transit-sched-row { display:grid; grid-template-columns:1fr 3.6rem 3.6rem; gap:4px; align-items:baseline; }
-        .transit-sched-head { font-size:0.55rem; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:3px; }
-        .transit-sched-head span:first-child { color:var(--dark); font-weight:600; }
+        .transit-sched-head { font-size:0.55rem; letter-spacing:1px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:3px; }
+        .transit-sched-head span:first-child { color:var(--ink); font-weight:600; }
         .transit-sched-head span:not(:first-child), .transit-sched-row span:not(:first-child) { text-align:right; }
-        .transit-sched-row { font-size:0.74rem; color:var(--dark); padding:2px 0; }
+        .transit-sched-row { font-size:0.74rem; color:var(--ink); padding:2px 0; }
         .transit-sched-row span:not(:first-child) { font-weight:500; font-variant-numeric:tabular-nums; }
-        .transit-freq { margin-top:6px; font-size:0.68rem; color:#666; display:flex; align-items:center; gap:5px; }
+        .transit-freq { margin-top:6px; font-size:0.68rem; color:var(--ink-muted); display:flex; align-items:center; gap:5px; }
         .transit-freq::before { content:""; display:block; width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
         .transit-tip { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); border-radius:10px; padding:10px 12px; margin-top:14px; font-size:0.72rem; color:#6B5B2E; line-height:1.55; }
         .transit-tip strong { display:block; font-size:0.6rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
@@ -97,13 +98,13 @@
         .poi-thumb { position:relative; width:36px; height:36px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:#D9D6CF center / cover no-repeat; box-shadow:0 1px 4px rgba(0,0,0,0.2); }
         .poi-thumb svg { width:17px; height:17px; fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
         .poi-thumb.photo i { position:absolute; right:-3px; bottom:-3px; width:12px; height:12px; border-radius:50%; background:var(--c); border:2px solid #FFFFFF; }
-        .poi-info h3 { font-family:var(--font); font-size:1rem; font-weight:400; color:var(--dark); line-height:1.2; }
-        .poi-info span { font-size:0.65rem; color:var(--text-muted); letter-spacing:1px; text-transform:uppercase; }
+        .poi-info h3 { font-family:var(--font); font-size:1rem; font-weight:400; color:var(--ink); line-height:1.2; }
+        .poi-info span { font-size:0.65rem; color:var(--ink-muted); letter-spacing:1px; text-transform:uppercase; }
         #map { flex:1; height:100vh; }
         #detail-card { position:absolute; bottom:0; left:var(--panel-w); right:0; background:var(--white); border-radius:20px 20px 0 0; box-shadow:0 -8px 40px rgba(0,0,0,0.2); z-index:800; transform:translateY(100%); transition:transform 0.4s cubic-bezier(0.32,0.72,0,1); max-height:70vh; display:flex; flex-direction:column; overflow:hidden; }
         #detail-card.open { transform:translateY(0); }
         #detail-drag { width:40px; height:4px; background:#DDD; border-radius:2px; margin:12px auto 0; flex-shrink:0; }
-        #detail-close { position:absolute; top:14px; right:18px; width:28px; height:28px; border-radius:50%; border:1px solid #EEE; background:white; cursor:pointer; font-size:14px; color:#999; display:flex; align-items:center; justify-content:center; transition:all 0.2s; z-index:1; }
+        #detail-close { position:absolute; top:14px; right:18px; width:28px; height:28px; border-radius:50%; border:1px solid #EEE; background:white; cursor:pointer; font-size:14px; color:var(--ink-muted); display:flex; align-items:center; justify-content:center; transition:all 0.2s; z-index:1; }
         #detail-close:hover { background:var(--dark); color:white; border-color:var(--dark); }
         #detail-img-wrap { position:relative; width:100%; height:190px; overflow:hidden; flex-shrink:0; background:#E8E0D4; }
         #detail-img { width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity 0.5s ease; }
@@ -115,42 +116,42 @@
         #detail-content::-webkit-scrollbar-thumb { background:#EEE; }
         #detail-category { font-size:0.62rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:5px; }
         #detail-category::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--c, var(--gold)); margin-right:8px; vertical-align:1px; }
-        #detail-name { font-family:var(--font); font-size:1.8rem; font-weight:400; color:var(--dark); line-height:1.1; margin-bottom:12px; }
-        #detail-desc { font-size:0.85rem; color:#555; line-height:1.75; margin-bottom:16px; }
+        #detail-name { font-family:var(--font); font-size:1.8rem; font-weight:400; color:var(--ink); line-height:1.1; margin-bottom:12px; }
+        #detail-desc { font-size:0.85rem; color:var(--ink); line-height:1.75; margin-bottom:16px; }
         .detail-meta { display:flex; gap:20px; margin-bottom:16px; flex-wrap:wrap; }
         .meta-item { display:flex; align-items:flex-start; gap:7px; }
         .meta-icon { font-size:13px; margin-top:1px; color:var(--gold); flex-shrink:0; }
-        .meta-label { font-size:0.6rem; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); display:block; }
-        .meta-value { font-size:0.8rem; color:var(--dark); font-weight:500; }
+        .meta-label { font-size:0.6rem; letter-spacing:1px; text-transform:uppercase; color:var(--ink-muted); display:block; }
+        .meta-value { font-size:0.8rem; color:var(--ink); font-weight:500; }
         .ticket-box { background:#F9F5EE; border:1px solid #E8DFC8; border-radius:12px; padding:14px 16px; margin-bottom:18px; }
         .ticket-box-title { font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:10px; }
         .ticket-section { display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-bottom:8px; }
-        .ticket-col-label { font-size:0.58rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:5px; }
+        .ticket-col-label { font-size:0.58rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:5px; }
         .ticket-row { display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid #EDE6D8; font-size:0.76rem; }
         .ticket-row:last-child { border-bottom:none; }
-        .ticket-row-label { color:#555; }
-        .ticket-row-value { font-weight:500; color:var(--dark); }
+        .ticket-row-label { color:var(--ink); }
+        .ticket-row-value { font-weight:500; color:var(--ink); }
         .ticket-row-value.free { color:#4A8C6F; }
-        .ticket-note { font-size:0.7rem; color:#888; line-height:1.5; padding-top:8px; border-top:1px solid #EDE6D8; font-style:italic; }
+        .ticket-note { font-size:0.7rem; color:var(--ink-muted); line-height:1.5; padding-top:8px; border-top:1px solid #EDE6D8; font-style:italic; }
         #detail-travel-tip { display:none; background:#FFF8E7; border:1px solid #E8D5A3; border-left:3px solid var(--gold); border-radius:8px; padding:9px 12px; margin-bottom:14px; font-size:0.78rem; color:#5C4A1E; line-height:1.55; }
         #detail-directions { display:inline-flex; align-items:center; gap:8px; background:var(--dark); color:white; padding:11px 20px; border-radius:50px; font-size:0.72rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; text-decoration:none; transition:background 0.2s; }
         #detail-directions:hover { background:var(--gold); }
-        #detail-website { display:none; align-items:center; gap:8px; background:transparent; color:var(--dark); border:1.5px solid var(--dark); padding:11px 20px; border-radius:50px; font-size:0.72rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; text-decoration:none; transition:background 0.2s,color 0.2s; }
+        #detail-website { display:none; align-items:center; gap:8px; background:transparent; color:var(--ink); border:1.5px solid var(--dark); padding:11px 20px; border-radius:50px; font-size:0.72rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; text-decoration:none; transition:background 0.2s,color 0.2s; }
         #detail-website:hover { background:var(--dark); color:white; }
         #detail-website { margin-left:8px; }
         /* Solo su iPhone/iPad: le indicazioni aprono Apple Mappe, questo è il ripiego su Google Maps */
-        #detail-directions-alt { display:none; margin-top:12px; font-size:0.75rem; color:var(--text-muted); text-decoration:underline; text-underline-offset:3px; }
-        .hotel-maps-alt { display:block; margin:2px 0 4px 4px; font-size:0.72rem; color:var(--text-muted); text-decoration:underline; text-underline-offset:3px; }
+        #detail-directions-alt { display:none; margin-top:12px; font-size:0.75rem; color:var(--ink-muted); text-decoration:underline; text-underline-offset:3px; }
+        .hotel-maps-alt { display:block; margin:2px 0 4px 4px; font-size:0.72rem; color:var(--ink-muted); text-decoration:underline; text-underline-offset:3px; }
         .custom-marker { width:32px; height:32px; border-radius:50%; border:2.5px solid white; display:flex; align-items:center; justify-content:center; font-size:13px; box-shadow:0 3px 12px rgba(0,0,0,0.3); cursor:pointer; }
         .custom-marker svg { width:17px; height:17px; fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
         /* Le foto sotto i 40px non si riconoscono; il pallino in basso porta il colore della categoria */
         .custom-marker.photo { position:relative; width:40px; height:40px; background-color:#D9D6CF; background-size:cover; background-position:center; }
         .map-credit { display:flex; align-items:center; gap:6px; font:400 11px/1 var(--font); }
-        .map-credit-btn { width:22px; height:22px; border-radius:50%; border:none; background:rgba(255,255,255,0.85); color:#555; font:italic 400 13px/22px var(--font); padding:0; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.25); }
-        .map-credit-text { display:none; background:rgba(255,255,255,0.9); padding:5px 8px; border-radius:11px; color:#555; }
-        .map-credit-text a { color:#555; }
+        .map-credit-btn { width:22px; height:22px; border-radius:50%; border:none; background:rgba(255,255,255,0.85); color:var(--ink); font:italic 400 13px/22px var(--font); padding:0; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.25); }
+        .map-credit-text { display:none; background:rgba(255,255,255,0.9); padding:5px 8px; border-radius:11px; color:var(--ink); }
+        .map-credit-text a { color:var(--ink); }
         .map-credit.open .map-credit-text { display:inline; }
-        .custom-marker.cluster { width:44px; height:44px; background:#FFFFFF; color:var(--dark); border:none; font:400 16px/1 var(--font); box-shadow:0 0 0 5px rgba(46,46,46,0.22), 0 3px 12px rgba(0,0,0,0.3); }
+        .custom-marker.cluster { width:44px; height:44px; background:#FFFFFF; color:var(--ink); border:none; font:400 16px/1 var(--font); box-shadow:0 0 0 5px rgba(46,46,46,0.22), 0 3px 12px rgba(0,0,0,0.3); }
         /* Luogo scelto dalla lista (telefono): anello nero fisso e uno che pulsa per qualche secondo */
         .poi-selected { position:relative; }
         .poi-selected .custom-marker { box-shadow:0 0 0 3px #1A1A1A, 0 4px 14px rgba(0,0,0,0.45); }
@@ -184,7 +185,7 @@
 
         /* MOBILE TAB BAR */
         #mobile-tabs { display:none; position:fixed; bottom:0; left:0; right:0; z-index:950; background:var(--dark); border-top:1px solid #333; height:var(--tabs-h); padding-bottom:env(safe-area-inset-bottom, 0px); align-items:stretch; }
-        .mob-tab { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; border:none; background:transparent; color:#777; transition:color 0.2s; padding:0; }
+        .mob-tab { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; border:none; background:transparent; color:var(--ink-muted); transition:color 0.2s; padding:0; }
         .mob-tab.active { color:var(--gold); }
         .mob-tab svg { width:20px; height:20px; }
         .mob-tab span { font-family:var(--font); font-size:0.55rem; letter-spacing:1px; text-transform:uppercase; }
@@ -195,7 +196,7 @@
         #mobile-panel.half-open { height:50dvh; height:50vh; }
         #mobile-panel-handle { display:flex; align-items:center; justify-content:center; padding:10px 12px 6px; position:sticky; top:0; background:inherit; z-index:2; flex-shrink:0; }
         #mobile-panel-bar { width:38px; height:4px; background:var(--pb2); border-radius:2px; }
-        #mobile-panel-close { position:absolute; right:10px; background:none; border:none; font-size:1.3rem; line-height:1; color:var(--pm); cursor:pointer; padding:4px 10px; }
+        #mobile-panel-close { position:absolute; right:10px; background:none; border:none; font-size:1.3rem; line-height:1; color:var(--ink-muted); cursor:pointer; padding:4px 10px; }
         #mobile-panel-inner { padding:4px 14px 80px; }
 
         /* ── TEMA PANNELLO BIANCO / SCALE DI GRIGI ─────────────────────────── */
@@ -219,72 +220,72 @@
         /* Header: logo orizzontale SoulArt, solo "Guest Guide" sotto */
         #panel-header                   { background: #FFFFFF; border-bottom: 1px solid var(--pb2); padding: 32px 28px 24px; }
         #panel-header::after            { display: none; }
-        #panel-header p                 { color: var(--pm); font-size: 0.65rem; letter-spacing: 4px; margin-top: 14px; }
+        #panel-header p                 { color: var(--ink-muted); font-size: 0.65rem; letter-spacing: 4px; margin-top: 14px; }
         .hotel-logo-img                 { width: 200px; height: auto; border-radius: 0; border: none; margin: 0 auto; }
 
         /* Lang switcher */
         #lang-switcher                  { background: #F0F0F0; border-bottom: 1px solid var(--pb2); }
-        .lang-btn                       { border-color: #CCCCCC; color: var(--pm); }
+        .lang-btn                       { border-color: #CCCCCC; color: var(--ink-muted); }
         .lang-btn.active                { background: var(--pa); border-color: var(--pa); color: #FFF; }
-        .lang-btn:hover:not(.active)    { border-color: #999; color: var(--pt); }
+        .lang-btn:hover:not(.active)    { border-color: #999; color: var(--ink); }
 
         /* Filter buttons */
-        .filter-btn                     { border-color: #CCCCCC; color: var(--pm); }
+        .filter-btn                     { border-color: #CCCCCC; color: var(--ink-muted); }
         .filter-btn.active,
         .filter-btn:hover               { background: var(--pa); border-color: var(--pa); color: #FFF; }
 
         /* Tab labels */
-        .panel-tab                      { color: var(--pm); }
-        .panel-tab.active               { color: var(--pa); border-bottom-color: var(--pa); }
+        .panel-tab                      { color: var(--ink-muted); }
+        .panel-tab.active               { color: var(--ink); border-bottom-color: var(--pa); }
 
         /* POI list */
         .poi-item                       { border-bottom-color: rgba(0,0,0,0.06); }
         .poi-item:hover                 { background: rgba(0,0,0,0.04); }
         .poi-item.active                { background: rgba(0,0,0,0.08); }
-        .poi-info h3                    { color: var(--pt); }
-        .poi-info span                  { color: var(--pm); }
+        .poi-info h3                    { color: var(--ink); }
+        .poi-info span                  { color: var(--ink-muted); }
         #poi-list::-webkit-scrollbar-thumb,
         #panel-tab-transit::-webkit-scrollbar-thumb,
         #panel-tab-hotel::-webkit-scrollbar-thumb { background: #CCCCCC; }
 
         /* Hotel info tab */
-        .hotel-info-title               { color: var(--pa); border-bottom-color: var(--pb2); }
+        .hotel-info-title               { color: var(--ink); border-bottom-color: var(--pb2); }
         .hotel-info-card                { background: var(--ps); border-color: var(--pb2); }
-        .hotel-info-text h4             { color: var(--pt); }
-        .hotel-info-icon                { color: var(--pt); }   /* icone a linea (campanello, chiave, Wi-Fi) */
-        .hotel-info-text p              { color: var(--pm); }
+        .hotel-info-text h4             { color: var(--ink); }
+        .hotel-info-icon                { color: var(--ink); }   /* icone a linea (campanello, chiave, Wi-Fi) */
+        .hotel-info-text p              { color: var(--ink-muted); }
         .hotel-code-box                 { background: var(--pa); }
-        .hotel-code-label               { color: #AAAAAA; }
+        .hotel-code-label               { color: var(--ink-muted); }
         .hotel-code-value               { color: #FFFFFF; }
-        .hotel-code-sub                 { color: #AAAAAA; }
+        .hotel-code-sub                 { color: var(--ink-muted); }
         .hotel-contact-btn              { background: var(--pb); border-color: var(--pb2); }
         .hotel-contact-btn:hover        { background: var(--ps); border-color: #AAAAAA; }
-        .hotel-contact-text span        { color: var(--pm); }
-        .hotel-contact-text strong      { color: var(--pt); }
-        .hotel-contact-icon             { color: var(--pt); }
+        .hotel-contact-text span        { color: var(--ink-muted); }
+        .hotel-contact-text strong      { color: var(--ink); }
+        .hotel-contact-icon             { color: var(--ink); }
         .hotel-contact-arrow            { color: #BBBBBB; }
-        .hotel-badge                    { background: #EFEFEF; border-color: #CCCCCC; color: #555; }
+        .hotel-badge                    { background: #EFEFEF; border-color: #CCCCCC; color: var(--ink); }
 
         /* Transit tab */
-        .transit-section-title          { color: var(--pt); }
+        .transit-section-title          { color: var(--ink); }
         .transit-line                   { background: var(--ps); border-color: var(--pb2); }
-        .transit-line-name              { color: var(--pt); }
-        .transit-line-sub               { color: var(--pm); }
+        .transit-line-name              { color: var(--ink); }
+        .transit-line-sub               { color: var(--ink-muted); }
         .transit-hour-item              { background: var(--pb); border: 1px solid var(--pb2); }
-        .transit-hour-label             { color: var(--pm); }
-        .transit-hour-value             { color: var(--pt); }
+        .transit-hour-label             { color: var(--ink-muted); }
+        .transit-hour-value             { color: var(--ink); }
         .transit-sched-group            { background: var(--pb); border: 1px solid var(--pb2); }
-        .transit-sched-head             { color: var(--pm); }
-        .transit-sched-head span:first-child, .transit-sched-row { color: var(--pt); }
-        .transit-freq                   { color: var(--pm); }
+        .transit-sched-head             { color: var(--ink-muted); }
+        .transit-sched-head span:first-child, .transit-sched-row { color: var(--ink); }
+        .transit-freq                   { color: var(--ink-muted); }
         .transit-freq::before           { background: var(--pa); }
-        .transit-tip                    { background: #F4F4F4; border-color: #CCCCCC; color: #555; }
-        .transit-tip strong             { color: var(--pa); }
+        .transit-tip                    { background: #F4F4F4; border-color: #CCCCCC; color: var(--ink); }
+        .transit-tip strong             { color: var(--ink); }
         .transit-divider                { background: var(--pb2); }
 
         /* Mobile panel e tab bar */
         #mobile-panel                   { background: var(--pb); }
-        .mob-tab.active                 { color: var(--pa); }
+        .mob-tab.active                 { color: var(--gold); }
 
         /* ── Transit bottom sheet ────────────────────────────────────── */
         /* Quando attivo, il pannello occupa solo il 50% inferiore
@@ -346,25 +347,25 @@
         /* ── Meteo ───────────────────────────────────────────────────── */
         #weather-chip { display:none; position:absolute; top:14px; right:14px; z-index:900; align-items:center; gap:6px; background:rgba(26,26,26,0.88); color:#FFF; border:1px solid #555; border-radius:20px; padding:7px 12px; font-family:var(--font); font-size:0.8rem; font-weight:500; cursor:pointer; backdrop-filter:blur(8px); }
         #weather-chip.ready { display:inline-flex; }
-        #weather-card { display:none; position:absolute; top:54px; right:14px; width:310px; z-index:945; background:var(--white); color:var(--pt); border-radius:14px; box-shadow:0 8px 30px rgba(0,0,0,0.25); padding:14px 16px 12px; }
+        #weather-card { display:none; position:absolute; top:54px; right:14px; width:310px; z-index:945; background:var(--white); color:var(--ink); border-radius:14px; box-shadow:0 8px 30px rgba(0,0,0,0.25); padding:14px 16px 12px; }
         #weather-card.open { display:block; }
-        .weather-close { position:absolute; top:8px; right:8px; width:30px; height:30px; background:none; border:none; font-size:1.3rem; line-height:1; color:var(--pm); cursor:pointer; }
-        .weather-title { font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; color:var(--pm); font-weight:500; margin-bottom:8px; padding-right:24px; }
+        .weather-close { position:absolute; top:8px; right:8px; width:30px; height:30px; background:none; border:none; font-size:1.3rem; line-height:1; color:var(--ink-muted); cursor:pointer; }
+        .weather-title { font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; color:var(--ink-muted); font-weight:500; margin-bottom:8px; padding-right:24px; }
         .weather-now { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
         .weather-now-icon { font-size:2.4rem; line-height:1; }
         .weather-now-temp { font-size:1.8rem; font-weight:300; line-height:1.1; }
-        .weather-now-desc { font-size:0.78rem; color:var(--pm); }
+        .weather-now-desc { font-size:0.78rem; color:var(--ink-muted); }
         .weather-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:10px 0; border-top:1px solid var(--pb2); border-bottom:1px solid var(--pb2); }
-        .weather-stat span { display:block; font-size:0.55rem; letter-spacing:0.5px; text-transform:uppercase; color:var(--pm); margin-bottom:2px; }
+        .weather-stat span { display:block; font-size:0.55rem; letter-spacing:0.5px; text-transform:uppercase; color:var(--ink-muted); margin-bottom:2px; }
         .weather-stat strong { font-size:0.78rem; font-weight:500; white-space:nowrap; }
         .weather-days { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; padding:10px 0 8px; text-align:center; }
         .weather-day { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:0.76rem; }
         .weather-day strong { font-weight:500; }
-        .weather-day-name { font-size:0.62rem; text-transform:capitalize; color:var(--pm); }
+        .weather-day-name { font-size:0.62rem; text-transform:capitalize; color:var(--ink-muted); }
         .weather-day-icon { font-size:1.15rem; line-height:1.3; }
-        .weather-day-min { color:var(--pm); font-size:0.7rem; }
+        .weather-day-min { color:var(--ink-muted); font-size:0.7rem; }
         .weather-alerts { display:block; margin:0 0 8px; padding:8px 10px; border-radius:8px; background:rgba(0,0,0,0.05); color:inherit; font-size:0.72rem; text-decoration:none; }
-        .weather-foot { font-size:0.62rem; color:var(--pm); text-align:right; }
+        .weather-foot { font-size:0.62rem; color:var(--ink-muted); text-align:right; }
         .weather-foot a { color:inherit; }
         @media (max-width:680px) {
             #weather-card { top:calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 8px); left:14px; right:14px; width:auto; }
@@ -409,11 +410,11 @@
         }
 
         /* ── Tieni la guida sul telefono (app.js → INSTALLA) ───────────── */
-        #install-hint { position:fixed; left:10px; right:10px; bottom:calc(var(--tabs-h) + 10px); z-index:1001; background:#fff; color:var(--dark); border-radius:14px; padding:14px 40px 14px 16px; font-family:var(--font); box-shadow:0 6px 28px rgba(0,0,0,0.28); animation:installIn 0.35s ease-out; }
+        #install-hint { position:fixed; left:10px; right:10px; bottom:calc(var(--tabs-h) + 10px); z-index:1001; background:#fff; color:var(--ink); border-radius:14px; padding:14px 40px 14px 16px; font-family:var(--font); box-shadow:0 6px 28px rgba(0,0,0,0.28); animation:installIn 0.35s ease-out; }
         .install-title { font-weight:700; font-size:0.9rem; margin-bottom:4px; }
-        .install-text { font-size:0.8rem; line-height:1.45; color:#444; }
+        .install-text { font-size:0.8rem; line-height:1.45; color:var(--ink); }
         .install-share { width:17px; height:17px; vertical-align:-3px; color:#007AFF; }
-        .install-close { position:absolute; top:6px; right:6px; width:32px; height:32px; border:none; background:none; color:#888; font-size:1.4rem; line-height:1; cursor:pointer; }
+        .install-close { position:absolute; top:6px; right:6px; width:32px; height:32px; border:none; background:none; color:var(--ink-muted); font-size:1.4rem; line-height:1; cursor:pointer; }
         .install-btn { margin-top:10px; border:none; border-radius:50px; background:var(--dark); color:#fff; font-family:var(--font); font-size:0.78rem; letter-spacing:1px; text-transform:uppercase; padding:9px 20px; cursor:pointer; }
         @keyframes installIn { from { transform:translateY(20px); opacity:0; } to { transform:none; opacity:1; } }
         @media (prefers-reduced-motion: reduce) { #install-hint { animation:none; } }
@@ -439,3 +440,15 @@
         @media (max-width: 680px) {
             #offline-banner { bottom: var(--tabs-h); border-radius: 8px 8px 0 0; }
         }
+
+        /* ── Art Resort: scritte "Guest Guide" nel corsivo del sito ufficiale (Pinyon Script) ── */
+        /* Titoli in oro, come il sito ufficiale; testi, orari e numeri restano scuri */
+        #mobile-header > div, .poi-info h3, #detail-name, .hotel-info-title, .hotel-info-text h4,
+        .transit-section-title, .transit-line-name { color:var(--gold); }
+        #panel-header p, #splash-tagline, #mobile-header span {
+            font-family:var(--font-title); text-transform:none; letter-spacing:0.5px; font-weight:400;
+        }
+        #panel-header p { font-size:1.35rem; margin-top:8px; color:var(--gold); }
+        #splash-tagline { font-size:1.6rem; }
+        #mobile-header span { font-size:1.05rem; letter-spacing:0.5px; }
+        @media (max-width: 680px) { #mobile-header span { font-size:1rem; letter-spacing:0.5px; } }

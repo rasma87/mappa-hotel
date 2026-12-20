@@ -1,5 +1,5 @@
-Heros Web: sottoinsieme latino (it/en/fr/es) in formato WOFF2 di TeX Gyre Heros,
-carattere libero simile a Helvetica (GUST e-foundry, GUST Font License / LPPL 1.3c,
-vedi GUST-FONT-LICENSE.txt). Rinominato come chiede la licenza per le versioni modificate.
-Usato dalla guida solo dove Helvetica Neue non c'è (Android, Windows).
-Originale: https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros
+Caratteri della guida dell'Art Resort, gli stessi del sito ufficiale dell'hotel:
+- Lato (Łukasz Dziedzic) per i testi: lato-300/400/700.woff2
+- Pinyon Script (Nicole Fally) per le scritte "Guest Guide": pinyon-script.woff2
+Entrambi da Google Fonts, sottoinsieme latino, licenza SIL Open Font License 1.1
+(https://openfontlicense.org): uso libero, anche commerciale, incorporati nella guida.
