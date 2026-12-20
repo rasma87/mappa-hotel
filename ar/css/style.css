@@ -443,12 +443,12 @@
 
         /* ── Art Resort: scritte "Guest Guide" nel corsivo del sito ufficiale (Pinyon Script) ── */
         /* Titoli in oro, come il sito ufficiale; testi, orari e numeri restano scuri */
-        #mobile-header > div, .poi-info h3, #detail-name, .hotel-info-title, .hotel-info-text h4,
+        #mobile-header > div, #detail-name, .hotel-info-title, .hotel-info-text h4,
         .transit-section-title, .transit-line-name { color:var(--gold); }
         .hotel-info-icon, .hotel-contact-icon { color:var(--gold); }
         /* Schede Hotel e Luoghi: le scritte grigie diventano nere (scelta dell'utente) */
         .hotel-info-text p, .hotel-code-sub, .hotel-contact-text span, .hotel-credits, .hotel-maps-alt,
-        .poi-info span, .filter-btn:not(.active) { color:var(--ink); }   /* simboli della scheda Hotel (campanello, chiave, telefono, WhatsApp, indirizzo, Wi-Fi) */
+        .poi-info h3, .poi-info span, .filter-btn:not(.active) { color:var(--ink); }   /* lista Luoghi: nomi neri (scelta dell'utente) */   /* simboli della scheda Hotel (campanello, chiave, telefono, WhatsApp, indirizzo, Wi-Fi) */
         #panel-header p, #splash-tagline, #mobile-header span {
             font-family:var(--font-title); text-transform:none; letter-spacing:0.5px; font-weight:400;
         }
