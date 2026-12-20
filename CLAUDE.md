@@ -9,6 +9,7 @@ PWA interattiva per ospiti dell'hotel: mappa Leaflet di Napoli con POI, trasport
 
 ```
 js/
+├── data-hotels.js         — HOTELS (un hotel per ?hotel=<id>: nome, logo, contatti, colore)
 ├── data-translations.js   — MOBILE_TAB_LABELS · HOTEL_STRINGS · T · WEATHER_UI (stringhe multilingua)
 ├── data-poi.js            — POI_DATA · WIKI_PAGES · PHOTO_CREDITS · CATEGORIE
 ├── data-transit.js        — TRANSIT · TRANSIT_UI · TRANSIT_STATIONS · STATION_STYLE
@@ -22,9 +23,9 @@ fonts/                     — Heros Web (gemello libero di Helvetica) + licenza
 img/
 ├── logo-hotel.png
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
-index.html                 — carica i 5 JS in ordine
+index.html                 — carica i 6 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 77)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 78)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -70,7 +71,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 77;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 78;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -190,7 +191,7 @@ Su telefono zoom e "i" si nascondono mentre è aperto un pannello (Hotel, Luoghi
 
 ---
 
-## Più hotel con la stessa guida (BOZZA, non ancora su master)
+## Più hotel con la stessa guida
 
 - Gli hotel sono in `js/data-hotels.js` (`HOTELS`): il link sceglie l'hotel con `?hotel=<id>`, es. `index.html?hotel=galleria`. Senza `?hotel`, o con un id sconosciuto, si apre il Soul Art: i link già distribuiti non cambiano.
 - Per ogni hotel: nome, logo (`img/logo-<id>.png`, 420×120 su bianco), coordinate, contatti, indirizzo, codice portone. Un campo a `null`/`false` nasconde quella parte della scheda Hotel.
