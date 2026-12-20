@@ -25,6 +25,7 @@ const HOTEL_STRINGS = {
         address_value: "Piazza Carit\u00E0 32, Naples",
         wifi_title: "Wi-Fi",
         wifi_desc: "Free Wi-Fi throughout the hotel. Ask at reception for the password.",
+        wifi_free: "Free Wi-Fi throughout the hotel.", wifi_network: "Network", wifi_password: "Password",
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in from 14:00 \u2022 Check-out by 11:00",
         credits_title: "Photo credits",
@@ -43,6 +44,7 @@ const HOTEL_STRINGS = {
         address_value: "Piazza Carit\u00E0 32, Napoli",
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuito in tutto l\u2019hotel. Chiedere la password in reception.",
+        wifi_free: "Wi-Fi gratuito in tutto l\u2019hotel.", wifi_network: "Rete", wifi_password: "Password",
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in dalle 14:00 \u2022 Check-out entro le 11:00",
         credits_title: "Crediti foto",
@@ -61,6 +63,7 @@ const HOTEL_STRINGS = {
         address_value: "Piazza Carit\u00E0 32, Naples",
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuit dans tout l\u2019h\u00F4tel. Demandez le mot de passe \u00E0 la r\u00E9ception.",
+        wifi_free: "Wi-Fi gratuit dans tout l\u2019h\u00F4tel.", wifi_network: "R\u00E9seau", wifi_password: "Mot de passe",
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in \u00E0 partir de 14h00 \u2022 Check-out avant 11h00",
         credits_title: "Cr\u00E9dits photo",
@@ -79,6 +82,7 @@ const HOTEL_STRINGS = {
         address_value: "Piazza Carit\u00E0 32, N\u00E1poles",
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuito en todo el hotel. Pide la contrase\u00F1a en recepci\u00F3n.",
+        wifi_free: "Wi-Fi gratuito en todo el hotel.", wifi_network: "Red", wifi_password: "Contrase\u00F1a",
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in desde las 14:00 \u2022 Check-out antes de las 11:00",
         credits_title: "Cr\u00e9ditos de las fotos",
@@ -181,7 +185,9 @@ function renderHotelInfo(lang) {
                     </div>
                     <div class="hotel-info-text">
                         <h4>${s.wifi_title}</h4>
-                        <p>${s.wifi_desc}</p>
+                        ${ typeof h.wifi === 'object'
+                            ? `<p>${s.wifi_free}</p><p>${s.wifi_network}: <strong>${h.wifi.name}</strong><br>${s.wifi_password}: <strong style="user-select:all">${h.wifi.password}</strong></p>`
+                            : `<p>${s.wifi_desc}</p>` }
                     </div>
                 </div>
             </div>

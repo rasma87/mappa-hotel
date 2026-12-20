@@ -5,6 +5,7 @@
 // Per aggiungere un hotel: una voce qui, il logo in img/logo-<id>.png (420×120, sfondo bianco)
 // e un manifest-<id>.json (nome e start_url con ?hotel=<id>, per l'icona sul telefono).
 // Un campo a null nasconde la sezione corrispondente nella scheda Hotel.
+// wifi: true = "chiedere la password in reception"; { name, password } = rete e password scritte nella scheda.
 // marker: immagine quadrata del segnaposto (senza, si usa il logo); gold: colore oro della guida (senza, quello del Soul Art).
 
 const HOTELS = {
@@ -36,7 +37,9 @@ const HOTELS = {
         address: { it: "Galleria Umberto I, 83 \u2013 Napoli", en: "Galleria Umberto I, 83 \u2013 Naples",
                    fr: "Galleria Umberto I, 83 \u2013 Naples", es: "Galleria Umberto I, 83 \u2013 N\u00E1poles" },
         doorCode: null,
-        reception: false, checkin: false, wifi: false
+        reception: true,        // reception 24 ore (stesso testo del Soul Art)
+        checkin: false,         // orari di check-in/check-out da chiedere
+        wifi: { name: "Hotel Art Resort", password: "ArtResort2016" }
     }
 };
 
