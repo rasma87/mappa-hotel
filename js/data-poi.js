@@ -703,6 +703,19 @@ const POI_DATA = [
         }
     },
     {
+        id: "caserta", cat: "daytrip", catLabel: { en:"Royal Palace", it:"Reggia", fr:"Palais royal", es:"Palacio real" }, coor: [41.07306, 14.32694], dirTo: [40.85314, 14.26879],
+        dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
+        travelTip: { en:"🚆 From Napoli Centrale take a regional train to 'Caserta' (about 40 min): the palace is right opposite the station.", it:"🚆 Da Napoli Centrale prendi un treno regionale fino a 'Caserta' (circa 40 min): la Reggia è proprio di fronte alla stazione.", fr:"🚆 Depuis Napoli Centrale, prenez un train régional jusqu'à « Caserta » (environ 40 min) : le palais est juste en face de la gare.", es:"🚆 Desde Napoli Centrale toma un tren regional hasta 'Caserta' (unos 40 min): el palacio está justo enfrente de la estación." },
+        nome: { en:"Royal Palace of Caserta", it:"Reggia di Caserta", fr:"Palais royal de Caserte", es:"Palacio Real de Caserta" },
+        desc: {
+            en: "The palace of the Bourbon kings of Naples, designed by Luigi Vanvitelli and one of the largest royal residences in the world: over 1,200 rooms, a monumental staircase and the royal apartments. Behind it, a 3 km park of fountains leads up to the great waterfall, and there is also the English Garden. UNESCO World Heritage Site. Allow at least half a day.",
+            it: "Il palazzo dei re Borbone di Napoli, progettato da Luigi Vanvitelli e tra le residenze reali più grandi del mondo: oltre 1.200 stanze, lo scalone monumentale e gli appartamenti reali. Dietro, un parco di 3 km tra fontane sale fino alla grande cascata, e c'è anche il Giardino Inglese. Patrimonio UNESCO. Calcola almeno mezza giornata.",
+            fr: "Le palais des rois Bourbons de Naples, conçu par Luigi Vanvitelli et l'une des plus grandes résidences royales au monde : plus de 1 200 pièces, un escalier monumental et les appartements royaux. Derrière, un parc de 3 km jalonné de fontaines monte jusqu'à la grande cascade, sans oublier le Jardin anglais. Patrimoine de l'UNESCO. Comptez au moins une demi-journée.",
+            es: "El palacio de los reyes Borbones de Nápoles, proyectado por Luigi Vanvitelli y una de las residencias reales más grandes del mundo: más de 1.200 salas, la escalinata monumental y los apartamentos reales. Detrás, un parque de 3 km entre fuentes sube hasta la gran cascada, y también está el Jardín Inglés. Patrimonio de la UNESCO. Calcula al menos medio día."
+        },
+        distanza: { en:"~40 min by train from Napoli Centrale", it:"~40 min in treno da Napoli Centrale", fr:"~40 min en train depuis Napoli Centrale", es:"~40 min en tren desde Napoli Centrale" }
+    },
+    {
         id: "anfiteatro", cat: "daytrip", catLabel: { en:"Phlegraean Fields", it:"Campi Flegrei", fr:"Champs Phl\u00E9gr\u00E9ens", es:"Campos Fl\u00E9greos" }, coor: [40.82587, 14.12508], dirTo: [40.84773663565816, 14.244148539531599],
         dirLabel: { en:"→ Montesanto", it:"→ Montesanto", fr:"→ Montesanto", es:"→ Montesanto" },
         travelTip: { en:"🚇 From Montesanto take Metro Line 2 to 'Pozzuoli' (~25 min), then a 5-minute walk uphill.", it:"🚇 Da Montesanto prendi la Metro Linea 2 fino a 'Pozzuoli' (~25 min), poi 5 minuti a piedi in salita.", fr:"🚇 Depuis Montesanto, prenez la ligne 2 du métro jusqu'à « Pozzuoli » (~25 min), puis 5 minutes à pied en montée.", es:"🚇 Desde Montesanto toma la Línea 2 del metro hasta 'Pozzuoli' (~25 min) y luego 5 minutos a pie cuesta arriba." },
@@ -922,6 +935,8 @@ const PHOTO_CREDITS = {
         photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Corricella_2016%2C_Procida_%282%29.jpg/960px-Corricella_2016%2C_Procida_%282%29.jpg" },
     acqua: { author:"Berthold Werner", license:"CC BY-SA 3.0", page:"https://commons.wikimedia.org/wiki/File:Napoli_BW_2013-05-16_11-51-52_DxO.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0",
         photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Napoli_BW_2013-05-16_11-51-52_DxO.jpg/960px-Napoli_BW_2013-05-16_11-51-52_DxO.jpg" },
+    caserta: { author:"Carsten Steger", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Aerial_image_of_the_Palace_of_Caserta_(view_from_the_south).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+        photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Aerial_image_of_the_Palace_of_Caserta_%28view_from_the_south%29.jpg/960px-Aerial_image_of_the_Palace_of_Caserta_%28view_from_the_south%29.jpg" },
     anfiteatro: { author:"ho visto nina volare from Italy", license:"CC BY-SA 2.0", page:"https://commons.wikimedia.org/wiki/File:Pozzuoli,_anfiteatro_Flavio_(17391941444).jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0",
         photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pozzuoli%2C_anfiteatro_Flavio_%2817391941444%29.jpg/960px-Pozzuoli%2C_anfiteatro_Flavio_%2817391941444%29.jpg" },
     macellum: { author:"Vojtěch Dostál", license:"CC BY-SA 4.0", page:"https://commons.wikimedia.org/wiki/File:Macellum,_Pozzuoli.jpg", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0",

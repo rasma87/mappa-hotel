@@ -23,7 +23,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 4 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 68)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 69)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ```
 
@@ -69,7 +69,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 68;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 69;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -153,10 +153,10 @@ Per la foto del segnaposto: creare `img/thumbs/<id>.jpg` e aggiungere la voce in
 
 - **POI normali**: dal hotel al POI (`poi.coor`)
 - **Gite (daytrip)**: dal hotel a `poi.dirTo`
-  - Pompei, Ercolano → Napoli Centrale `[40.85314, 14.26879]`
+  - Pompei, Ercolano, Reggia di Caserta → Napoli Centrale `[40.85314, 14.26879]`
   - Capri, Ischia, Procida → Molo Beverello `[40.83820, 14.25479]`
   - Campi Flegrei (Anfiteatro Flavio, Macellum, Baia, Castello di Baia, Cuma) → stazione Montesanto (Cumana / Metro 2)
-- La categoria `daytrip` si chiama "Fuori città" (Out of Town / Hors de la ville / Fuera de la ciudad); ogni luogo ha la sua etichetta `catLabel`: Isola, Scavi, Campi Flegrei. Niente orari o prezzi inventati per i Campi Flegrei, e nessun link (scelta dell'utente: niente tasto "Sito web").
+- La categoria `daytrip` si chiama "Fuori città" (Out of Town / Hors de la ville / Fuera de la ciudad); ogni luogo ha la sua etichetta `catLabel`: Isola, Scavi, Reggia, Campi Flegrei. Niente orari o prezzi inventati per i Campi Flegrei, e nessun link (scelta dell'utente: niente tasto "Sito web").
 
 ---
 
