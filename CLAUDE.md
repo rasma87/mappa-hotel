@@ -198,7 +198,8 @@ Su telefono zoom e "i" si nascondono mentre è aperto un pannello (Hotel, Luoghi
 - Il luogo in cui si trova l'hotel (meno di 60 m) resta nella lista con "L'hotel è qui" ma non ha segnaposto.
 - Icona sul telefono: `manifest-<id>.json` con `start_url` che contiene `?hotel=<id>`, altrimenti l'icona riaprirebbe il Soul Art.
 - L'anteprima del link (WhatsApp) e il file unico restano del Soul Art.
-- Art Resort Galleria Umberto (`galleria`): coordinate esatte `[40.838388446730654, 14.249294962354945]`; il logo è PROVVISORIO (scritta al posto del logo); colori oro da fare; mancano telefono, WhatsApp, orari, Wi-Fi.
+- Campi `marker` (immagine quadrata del segnaposto) e `gold` (colore oro di tutta la guida, variabile CSS `--gold`).
+- Art Resort Galleria Umberto (`galleria`): coordinate esatte `[40.838388446730654, 14.249294962354945]`; logo e colore oro `#B68300` presi dal sito ufficiale (artresortgalleriaumberto.com); segnaposto = corona del logo (`marker`); telefono +39 081-4976224 dal sito. Mancano WhatsApp (il sito non lo indica), orari, Wi-Fi, codice portone.
 
 ---
 

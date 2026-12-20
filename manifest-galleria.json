@@ -13,7 +13,7 @@
     "categories": ["travel", "navigation"],
     "icons": [
         {
-            "src": "img/logo-galleria.png",
+            "src": "img/marker-galleria.png",
             "sizes": "any",
             "type": "image/png",
             "purpose": "any"

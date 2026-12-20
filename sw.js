@@ -19,6 +19,7 @@ const APP_SHELL = [
     './js/app.js',
     './img/logo-hotel.png',
     './img/logo-galleria.png',
+    './img/marker-galleria.png',
     './manifest-galleria.json',
     './fonts/heros-web-regular.woff2',
     './fonts/heros-web-bold.woff2',

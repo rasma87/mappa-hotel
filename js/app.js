@@ -144,13 +144,14 @@ const hotelNameHtml = () => '<b style="font-family:var(--font)">' + CURRENT_HOTE
     if (mob && mob.firstChild && mob.firstChild.nodeType === 3) mob.firstChild.nodeValue = h.name + " ";
     if (mob) mob.classList.toggle("long-name", h.name.length > 18);
     document.querySelectorAll("#panel-header .hotel-logo-img").forEach(img => { img.src = h.logo; img.alt = h.name; });
+    if (h.gold) document.documentElement.style.setProperty("--gold", h.gold);
     if (HOTEL_ID !== "soulart") {
         const manifest = document.querySelector('link[rel="manifest"]');
         if (manifest) manifest.href = "manifest-" + HOTEL_ID + ".json";
         const appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
         if (appTitle) appTitle.content = h.short;
         const touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
-        if (touchIcon) touchIcon.href = h.logo;
+        if (touchIcon) touchIcon.href = h.marker || h.logo;
     }
 })();
 
@@ -222,7 +223,7 @@ L.Control.MapCredit = L.Control.extend({
 new L.Control.MapCredit({ position:"bottomright" }).addTo(map);
 
 const hotelIcon = L.divIcon({
-    html:'<div class="hotel-marker-wrap"><img src="' + CURRENT_HOTEL.logo + '" alt="' + CURRENT_HOTEL.short + '"></div>',
+    html:'<div class="hotel-marker-wrap"><img src="' + (CURRENT_HOTEL.marker || CURRENT_HOTEL.logo) + '" alt="' + CURRENT_HOTEL.short + '"></div>',
     className:"", iconSize:[44,44], iconAnchor:[22,22], popupAnchor:[0,-26]
 });
 // zIndexOffset: l'hotel resta sopra i cerchi dei luoghi vicini

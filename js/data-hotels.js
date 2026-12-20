@@ -5,6 +5,7 @@
 // Per aggiungere un hotel: una voce qui, il logo in img/logo-<id>.png (420×120, sfondo bianco)
 // e un manifest-<id>.json (nome e start_url con ?hotel=<id>, per l'icona sul telefono).
 // Un campo a null nasconde la sezione corrispondente nella scheda Hotel.
+// marker: immagine quadrata del segnaposto (senza, si usa il logo); gold: colore oro della guida (senza, quello del Soul Art).
 
 const HOTELS = {
     soulart: {
@@ -24,11 +25,13 @@ const HOTELS = {
     galleria: {
         name: "Art Resort Galleria Umberto",
         short: "Art Resort",
-        logo: "img/logo-galleria.png",   // PROVVISORIO: scritta al posto del logo vero
+        logo: "img/logo-galleria.png",   // logo del sito ufficiale (artresortgalleriaumberto.com), oro su bianco
+        marker: "img/marker-galleria.png", // la corona del logo, per il segnaposto rotondo
+        gold: "#B68300",                   // oro del sito ufficiale: sostituisce l'oro del Soul Art in tutta la guida
         coor: [40.838388446730654, 14.249294962354945],   // posizione esatta data da Raffaele
         handDistances: false,             // distanze a piedi calcolate dalla posizione dell'hotel
-        phone: null,
-        whatsapp: null,
+        phone: { href: "tel:+390814976224", label: "+39 081-4976224" },   // dal sito ufficiale
+        whatsapp: null,                                                   // il sito non ne indica uno
         addressQuery: "Galleria Umberto I 83 Napoli",
         address: { it: "Galleria Umberto I, 83 \u2013 Napoli", en: "Galleria Umberto I, 83 \u2013 Naples",
                    fr: "Galleria Umberto I, 83 \u2013 Naples", es: "Galleria Umberto I, 83 \u2013 N\u00E1poles" },
