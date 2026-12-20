@@ -704,6 +704,7 @@ const POI_DATA = [
     },
     {
         id: "caserta", cat: "daytrip", catLabel: { en:"Royal Palace", it:"Reggia", fr:"Palais royal", es:"Palacio real" }, coor: [41.07306, 14.32694], dirTo: [40.85314, 14.26879],
+        url: "https://reggiadicaserta.cultura.gov.it/",
         dirLabel: { en:"→ Napoli Centrale", it:"→ Napoli Centrale", fr:"→ Napoli Centrale", es:"→ Napoli Centrale" },
         travelTip: { en:"🚆 From Napoli Centrale take a regional train to 'Caserta' (about 40 min): the palace is right opposite the station.", it:"🚆 Da Napoli Centrale prendi un treno regionale fino a 'Caserta' (circa 40 min): la Reggia è proprio di fronte alla stazione.", fr:"🚆 Depuis Napoli Centrale, prenez un train régional jusqu'à « Caserta » (environ 40 min) : le palais est juste en face de la gare.", es:"🚆 Desde Napoli Centrale toma un tren regional hasta 'Caserta' (unos 40 min): el palacio está justo enfrente de la estación." },
         nome: { en:"Royal Palace of Caserta", it:"Reggia di Caserta", fr:"Palais royal de Caserte", es:"Palacio Real de Caserta" },
