@@ -445,6 +445,7 @@
         /* Titoli in oro, come il sito ufficiale; testi, orari e numeri restano scuri */
         #mobile-header > div, .poi-info h3, #detail-name, .hotel-info-title, .hotel-info-text h4,
         .transit-section-title, .transit-line-name { color:var(--gold); }
+        .hotel-info-icon, .hotel-contact-icon { color:var(--gold); }   /* simboli della scheda Hotel (campanello, chiave, telefono, WhatsApp, indirizzo, Wi-Fi) */
         #panel-header p, #splash-tagline, #mobile-header span {
             font-family:var(--font-title); text-transform:none; letter-spacing:0.5px; font-weight:400;
         }
