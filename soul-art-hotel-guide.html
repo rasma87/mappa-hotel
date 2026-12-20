@@ -3327,7 +3327,7 @@ const tipUi = () => TIPS_UI[currentLang] || TIPS_UI.en;
 
 function renderTips(target) {
     const ui = tipUi();
-    const wa = "https://wa.me/393939124682";
+    const wa = CURRENT_HOTEL.whatsapp ? CURRENT_HOTEL.whatsapp.href : null;
     const cards = TIPS.map(tip => {
         const open = tip.id === tipOpenId;
         let body = '<p class="tip-lead">' + tipText(tip.lead) + '</p>';
@@ -3346,14 +3346,14 @@ function renderTips(target) {
         }
         body += '<div class="tip-actions">';
         if (tip.stops) body += '<button type="button" class="tip-btn dark" onclick="showTipOnMap(\'' + tip.id + '\')">' + (tipShownId === tip.id ? ui.hideMap : ui.showMap) + '</button>';
-        body += '<a class="tip-btn" href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a></div>';
+        body += (wa ? '<a class="tip-btn" href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a>' : '') + '</div>';
         return '<div class="tip' + (open ? ' open' : '') + '"><button type="button" class="tip-q" onclick="toggleTip(\'' + tip.id + '\')">' +
             '<span>' + tipText(tip.q) + '</span><span class="tip-sign">' + (open ? '\u2212' : '+') + '</span></button>' +
             (open ? '<div class="tip-body">' + body + '</div>' : '') + '</div>';
     }).join("");
     target.innerHTML = '<div class="tips"><div class="tips-draft">' + ui.draft + '</div>' +
         '<div class="tips-title">' + ui.title + '</div>' + cards +
-        '<div class="tips-foot">' + ui.notFound + ' <a href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a>' +
+        '<div class="tips-foot">' + (wa ? ui.notFound + ' <a href="' + wa + '" target="_blank" rel="noopener">' + ui.ask + '</a>' : '') +
         '<div class="tips-updated">' + tipText(TIPS_UPDATED) + '</div></div></div>';
 }
 

@@ -15,6 +15,7 @@ const APP_SHELL = [
     './js/data-poi.js',
     './js/data-transit.js',
     './js/data-avvisi.js',
+    './js/data-tips.js',
     './js/app.js',
     './img/logo-hotel.png',
     './img/logo-galleria.png',
