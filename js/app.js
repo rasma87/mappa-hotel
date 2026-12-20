@@ -33,9 +33,9 @@ function mobileTab(tab, force) {
         return;
     }
 
-    // Chiudi la scheda dettaglio se è aperta
-    document.getElementById('detail-card').classList.remove('open');
-    currentOpenPoi = null;
+    // Aprendo un pannello si chiude il luogo scelto: scheda dettaglio e anello sulla mappa
+    closeDetail();
+    clearPoiHighlight();
 
     const inner = document.getElementById('mobile-panel-inner');
 
@@ -596,6 +596,8 @@ function switchTab(tab) {
     document.getElementById('panel-tab-hotel').style.display   = isHotel   ? 'block' : 'none';
     if (isTransit) renderTransit(currentLang);
     if (isHotel)   renderHotelInfo(currentLang);
+    // Su computer, passando a Hotel o Trasporti si chiude il luogo aperto
+    if (!isPlaces && typeof currentOpenPoi !== 'undefined' && currentOpenPoi) closeDetail();
     if (typeof transitMarkers !== 'undefined') {
         transitMarkers.forEach(m => {
             if (isTransit) { if (!map.hasLayer(m)) m.addTo(map); }
