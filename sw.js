@@ -1,7 +1,7 @@
 // © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
 // ── Soul Art Hotel – Service Worker ──────────────────────────────────────────
 // Incrementa CACHE_VERSION per forzare l'aggiornamento su tutti i client
-const CACHE_VERSION = 78;
+const CACHE_VERSION = 80;
 const CACHE = 'soulart-v' + CACHE_VERSION;
 
 // App shell: caricata al primo avvio e sempre servita dalla cache
@@ -10,16 +10,12 @@ const APP_SHELL = [
     './index.html',
     './manifest.json',
     './css/style.css',
-    './js/data-hotels.js',
     './js/data-translations.js',
     './js/data-poi.js',
     './js/data-transit.js',
     './js/data-avvisi.js',
     './js/app.js',
     './img/logo-hotel.png',
-    './img/logo-galleria.png',
-    './img/marker-galleria.png',
-    './manifest-galleria.json',
     './fonts/heros-web-regular.woff2',
     './fonts/heros-web-bold.woff2',
     './fonts/heros-web-italic.woff2',
@@ -61,7 +57,7 @@ self.addEventListener('activate', event => {
     event.waitUntil(
         caches.keys()
             .then(keys => Promise.all(
-                keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+                keys.filter(k => k.startsWith('soulart-') && k !== CACHE).map(k => caches.delete(k))
             ))
             .then(() => self.clients.claim())
     );
@@ -73,6 +69,8 @@ self.addEventListener('fetch', event => {
     const url = new URL(req.url);
 
     if (req.method !== 'GET') return;
+    // La guida dell'Art Resort (cartella ar/) ha il suo Service Worker: qui non si tocca
+    if (url.origin === self.location.origin && url.pathname.includes('/ar/')) return;
     if (!url.protocol.startsWith('http')) return;
 
     // 1. TILE DELLA MAPPA (OpenStreetMap) → cache-first con gestione opaque

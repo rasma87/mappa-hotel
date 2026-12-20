@@ -25,7 +25,6 @@ const HOTEL_STRINGS = {
         address_value: "Piazza Carit\u00E0 32, Naples",
         wifi_title: "Wi-Fi",
         wifi_desc: "Free Wi-Fi throughout the hotel. Ask at reception for the password.",
-        wifi_free: "Free Wi-Fi throughout the hotel.", wifi_network: "Network", wifi_password: "Password",
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in from 14:00 \u2022 Check-out by 11:00",
         credits_title: "Photo credits",
@@ -44,7 +43,6 @@ const HOTEL_STRINGS = {
         address_value: "Piazza Carit\u00E0 32, Napoli",
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuito in tutto l\u2019hotel. Chiedere la password in reception.",
-        wifi_free: "Wi-Fi gratuito in tutto l\u2019hotel.", wifi_network: "Rete", wifi_password: "Password",
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in dalle 14:00 \u2022 Check-out entro le 11:00",
         credits_title: "Crediti foto",
@@ -63,7 +61,6 @@ const HOTEL_STRINGS = {
         address_value: "Piazza Carit\u00E0 32, Naples",
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuit dans tout l\u2019h\u00F4tel. Demandez le mot de passe \u00E0 la r\u00E9ception.",
-        wifi_free: "Wi-Fi gratuit dans tout l\u2019h\u00F4tel.", wifi_network: "R\u00E9seau", wifi_password: "Mot de passe",
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in \u00E0 partir de 14h00 \u2022 Check-out avant 11h00",
         credits_title: "Cr\u00E9dits photo",
@@ -82,7 +79,6 @@ const HOTEL_STRINGS = {
         address_value: "Piazza Carit\u00E0 32, N\u00E1poles",
         wifi_title: "Wi-Fi",
         wifi_desc: "Wi-Fi gratuito en todo el hotel. Pide la contrase\u00F1a en recepci\u00F3n.",
-        wifi_free: "Wi-Fi gratuito en todo el hotel.", wifi_network: "Red", wifi_password: "Contrase\u00F1a",
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in desde las 14:00 \u2022 Check-out antes de las 11:00",
         credits_title: "Cr\u00e9ditos de las fotos",
@@ -92,21 +88,19 @@ const HOTEL_STRINGS = {
 
 function renderHotelInfo(lang) {
     const s = HOTEL_STRINGS[lang] || HOTEL_STRINGS.en;
-    const h = CURRENT_HOTEL;
-    const address = h.address ? (h.address[lang] || h.address.en) : s.address_value;
     const el = document.getElementById("panel-tab-hotel");
     el.innerHTML = `
         <div style="padding:0 0 20px">
-            <img src="${h.logo}" alt="${h.name}" style="width:100%;height:auto;display:block;object-fit:contain">
+            <img src="img/logo-hotel.png" style="width:100%;height:auto;display:block;object-fit:contain">
         </div>
 
         <div style="display:flex;justify-content:center;gap:8px;padding:0 0 20px">
             ${ ['it','en','fr','es'].map(l => `<button onclick="setLang('${l}')" class="lang-btn${l===lang?' active':''}" style="touch-action:manipulation">${l.toUpperCase()}</button>`).join('') }
         </div>
 
-        ${ h.reception || h.checkin ? `<div class="hotel-info-section">
+        <div class="hotel-info-section">
             <div class="hotel-info-title">${s.reception_title}</div>
-            ${ h.reception ? `<div class="hotel-info-card">
+            <div class="hotel-info-card">
                 <div class="hotel-info-row">
                     <div class="hotel-info-icon">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M2.5 17h19"/><path d="M4 20.5h16"/><path d="M12 9V7"/><path d="M10 6.5h4"/></svg>
@@ -116,8 +110,8 @@ function renderHotelInfo(lang) {
                         <p>${s.reception_desc}</p>
                     </div>
                 </div>
-            </div>` : '' }
-            ${ h.checkin ? `<div class="hotel-info-card">
+            </div>
+            <div class="hotel-info-card">
                 <div class="hotel-info-row">
                     <div class="hotel-info-icon">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5L20 3"/><path d="M16.5 6.5l2.5 2.5"/><path d="M14 9l2 2"/></svg>
@@ -127,30 +121,30 @@ function renderHotelInfo(lang) {
                         <p>${s.checkin_desc}</p>
                     </div>
                 </div>
-            </div>` : '' }
-        </div>` : '' }
+            </div>
+        </div>
 
-        ${ h.doorCode ? `<div class="hotel-info-section">
+        <div class="hotel-info-section">
             <div class="hotel-info-title">${s.door_title}</div>
             <div class="hotel-code-box" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px">
                 <div class="hotel-code-sub" style="margin-top:0;color:#aaa;font-size:0.7rem;flex:1">${s.door_sub}</div>
-                <div class="hotel-code-value" style="font-size:1.5rem;letter-spacing:4px;flex-shrink:0">${h.doorCode}</div>
+                <div class="hotel-code-value" style="font-size:1.5rem;letter-spacing:4px;flex-shrink:0">44+ok</div>
             </div>
-        </div>` : '' }
+        </div>
 
         <div class="hotel-info-section">
             <div class="hotel-info-title">${s.contacts_title}</div>
-            ${ h.phone ? `<a class="hotel-contact-btn" href="${h.phone.href}">
+            <a class="hotel-contact-btn" href="tel:+390811847088">
                 <div class="hotel-contact-icon phone">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 </div>
                 <div class="hotel-contact-text">
                     <span>${s.phone_label}</span>
-                    <strong>${h.phone.label}</strong>
+                    <strong>+39 081-18470880</strong>
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
-            </a>` : '' }
-            ${ h.whatsapp ? `<a class="hotel-contact-btn" href="${h.whatsapp.href}" target="_blank">
+            </a>
+            <a class="hotel-contact-btn" href="https://wa.me/393939124682" target="_blank">
                 <div class="hotel-contact-icon whatsapp">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="currentColor"/>
@@ -159,24 +153,24 @@ function renderHotelInfo(lang) {
                 </div>
                 <div class="hotel-contact-text">
                     <span>${s.whatsapp_label}</span>
-                    <strong>${h.whatsapp.label}</strong>
+                    <strong>+39 393-9124682</strong>
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
-            </a>` : '' }
-            <a class="hotel-contact-btn" href="${hotelPlaceUrl(h.name, h.coor, h.addressQuery)}" target="_blank" style="margin-top:4px">
+            </a>
+            <a class="hotel-contact-btn" href="${hotelPlaceUrl("Soul Art Hotel", HOTEL.coor, "Piazza Carit\u00E0 32 Napoli")}" target="_blank" style="margin-top:4px">
                 <div class="hotel-contact-icon">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
                 </div>
                 <div class="hotel-contact-text">
                     <span>${s.address_title}</span>
-                    <strong>${address}</strong>
+                    <strong>${s.address_value}</strong>
                 </div>
                 <span class="hotel-contact-arrow">&#x203A;</span>
             </a>
-            ${ USE_APPLE_MAPS ? `<a class="hotel-maps-alt" href="${googlePlaceUrl(h.addressQuery)}" target="_blank" rel="noopener">${(T[lang] || T.en).openInGoogle}</a>` : '' }
+            ${ USE_APPLE_MAPS ? `<a class="hotel-maps-alt" href="${googlePlaceUrl("Piazza Carit\u00E0 32 Napoli")}" target="_blank" rel="noopener">${(T[lang] || T.en).openInGoogle}</a>` : '' }
         </div>
 
-        ${ h.wifi ? `<div class="hotel-info-section">
+        <div class="hotel-info-section">
             <div class="hotel-info-title">${s.wifi_title}</div>
             <div class="hotel-info-card">
                 <div class="hotel-info-row">
@@ -185,13 +179,11 @@ function renderHotelInfo(lang) {
                     </div>
                     <div class="hotel-info-text">
                         <h4>${s.wifi_title}</h4>
-                        ${ typeof h.wifi === 'object'
-                            ? `<p>${s.wifi_free}</p><p>${s.wifi_network}: <strong>${h.wifi.name}</strong><br>${s.wifi_password}: <strong style="user-select:all">${h.wifi.password}</strong></p>`
-                            : `<p>${s.wifi_desc}</p>` }
+                        <p>${s.wifi_desc}</p>
                     </div>
                 </div>
             </div>
-        </div>` : '' }
+        </div>
 
         <details class="hotel-credits">
             <summary>${s.credits_title}</summary>

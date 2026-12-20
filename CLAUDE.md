@@ -9,7 +9,6 @@ PWA interattiva per ospiti dell'hotel: mappa Leaflet di Napoli con POI, trasport
 
 ```
 js/
-├── data-hotels.js         — HOTELS (un hotel per ?hotel=<id>: nome, logo, contatti, colore)
 ├── data-translations.js   — MOBILE_TAB_LABELS · HOTEL_STRINGS · T · WEATHER_UI (stringhe multilingua)
 ├── data-poi.js            — POI_DATA · WIKI_PAGES · PHOTO_CREDITS · CATEGORIE
 ├── data-transit.js        — TRANSIT · TRANSIT_UI · TRANSIT_STATIONS · STATION_STYLE
@@ -23,10 +22,11 @@ fonts/                     — Heros Web (gemello libero di Helvetica) + licenza
 img/
 ├── logo-hotel.png
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
-index.html                 — carica i 6 JS in ordine
+index.html                 — carica i 5 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 78)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 80)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
+ar/                        — guida dell'Art Resort Galleria Umberto, copia separata (vedi sotto)
 ```
 
 ---
@@ -71,7 +71,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 78;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 80;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -191,16 +191,14 @@ Su telefono zoom e "i" si nascondono mentre è aperto un pannello (Hotel, Luoghi
 
 ---
 
-## Più hotel con la stessa guida
+## Art Resort Galleria Umberto ("AR", cartella `ar/`)
 
-- Gli hotel sono in `js/data-hotels.js` (`HOTELS`): il link sceglie l'hotel con `?hotel=<id>`, es. `index.html?hotel=galleria`. Senza `?hotel`, o con un id sconosciuto, si apre il Soul Art: i link già distribuiti non cambiano.
-- Per ogni hotel: nome, logo (`img/logo-<id>.png`, 420×120 su bianco), coordinate, contatti, indirizzo, codice portone. Un campo a `null`/`false` nasconde quella parte della scheda Hotel.
-- Distanze: il Soul Art usa quelle scritte a mano in `data-poi.js` (`handDistances: true`); gli altri hotel calcolano i tragitti a piedi dalla posizione (`poiDistanceText()` in `app.js`, 0,014 min per metro in linea d'aria). Treni, aliscafi, funicolari e autobus restano come scritti.
-- Il luogo in cui si trova l'hotel (meno di 60 m) resta nella lista con "L'hotel è qui" ma non ha segnaposto.
-- Icona sul telefono: `manifest-<id>.json` con `start_url` che contiene `?hotel=<id>`, altrimenti l'icona riaprirebbe il Soul Art.
-- L'anteprima del link (WhatsApp) e il file unico restano del Soul Art.
-- Campi `marker` (immagine quadrata del segnaposto) e `gold` (colore oro di tutta la guida, variabile CSS `--gold`).
-- Art Resort Galleria Umberto (`galleria`): coordinate esatte `[40.838388446730654, 14.249294962354945]`; logo e colore oro `#B68300` presi dal sito ufficiale (artresortgalleriaumberto.com); segnaposto = corona del logo (`marker`); telefono +39 081-4976224 dal sito; WhatsApp +39 393-9124002, reception 24 ore, nessun codice portone, Wi-Fi "Hotel Art Resort" / ArtResort2016 scritti nella scheda (`wifi: { name, password }`) (dati da Raffaele). Check-in dalle 14, check-out entro le 11 (stesso testo del Soul Art).
+- Guida separata dal Soul Art, scelta dell'utente per non andare in conflitto: **una modifica all'AR si fa solo dentro `ar/`, una al Soul Art solo fuori da `ar/`**. Le due copie non condividono file.
+- Link: https://rasma87.github.io/mappa-hotel/ar/
+- Stessa struttura del Soul Art (`ar/index.html`, `ar/js/`, `ar/css/`, `ar/img/`, `ar/fonts/`, `ar/sw.js`, `ar/manifest.json`). Dati dell'hotel in `ar/js/data-hotels.js`.
+- Service Worker suo: `ar/sw.js`, cache `artresort-v<N>`, con il suo `CACHE_VERSION` (da aumentare quando si cambiano JS o CSS dell'AR). Il SW del Soul Art usa `soulart-v<N>`, ignora gli indirizzi `/ar/` e ognuno cancella solo le proprie cache vecchie: non toccare queste regole, altrimenti una guida svuota la cache dell'altra.
+- Niente file unico per l'AR (build.py e la prova automatica sono del Soul Art): prima di pubblicare l'AR aprirla in Chrome headless (Playwright) e guardarla.
+- Dati: coordinate `[40.838388446730654, 14.249294962354945]`; logo e oro `#B68300` dal sito ufficiale (artresortgalleriaumberto.com); segnaposto = corona del logo; telefono +39 081-4976224; WhatsApp +39 393-9124002; reception 24 ore; nessun codice portone; Wi-Fi "Hotel Art Resort" / ArtResort2016 scritti nella scheda; check-in dalle 14, check-out entro le 11 (dati da Raffaele). Distanze a piedi calcolate dalla posizione (0,014 min per metro); la Galleria Umberto I è "L'hotel è qui" senza segnaposto.
 
 ---
 

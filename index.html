@@ -23,7 +23,6 @@
 
 <div id="splash">
     <img src="img/logo-hotel.png" alt="Soul Art Hotel">
-    <script>(function(){try{var h=new URLSearchParams(location.search).get('hotel'),i=document.currentScript.previousElementSibling;if(h&&/^[a-z0-9-]+$/.test(h)&&h!=='soulart'){i.onerror=function(){i.onerror=null;i.src='img/logo-hotel.png';};i.src='img/logo-'+h+'.png';}}catch(e){}})();</script>
     <span id="splash-tagline">Guest Guide</span>
 </div>
 <script>if(sessionStorage.getItem('splashed')){document.getElementById('splash').style.display='none';}else{sessionStorage.setItem('splashed','1');document.documentElement.classList.add('intro');}</script>
@@ -127,7 +126,6 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/data-hotels.js"></script>
 <script src="js/data-translations.js"></script>
 <script src="js/data-poi.js"></script>
 <script src="js/data-transit.js"></script>
