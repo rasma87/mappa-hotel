@@ -27,6 +27,7 @@ build.py                   — crea soul-art-hotel-guide.html (python build.py)
 sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 80)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ar/                        — guida dell'Art Resort Galleria Umberto, copia separata (vedi sotto)
+scegli.html                — pagina di lavoro con lo switch Soul Art / AR (vedi sotto)
 ```
 
 ---
@@ -200,6 +201,13 @@ Su telefono zoom e "i" si nascondono mentre è aperto un pannello (Hotel, Luoghi
 - Niente file unico per l'AR (build.py e la prova automatica sono del Soul Art): prima di pubblicare l'AR aprirla in Chrome headless (Playwright) e guardarla.
 - Aspetto come il sito ufficiale: **solo i titoli in oro** (titoli delle sezioni e delle schede, nome dell'hotel nella barra, "Guest Guide", tasto attivo in basso, simboli della scheda Hotel; regola "Titoli in oro" in fondo a `ar/css/style.css`). Testi, orari e numeri restano scuri (`--ink` #1A1A1A, `--ink-muted` #808080); nelle schede Hotel e Luoghi anche le scritte che sarebbero grigie sono nere (stessa regola); i nomi dei luoghi sono neri, nella lista Luoghi e nella scheda del luogo: tutto in oro era "troppo oro" (scelta dell'utente). Carattere **Lato** per i testi e **Pinyon Script** per le scritte "Guest Guide" (`--font`, `--font-title`; file in `ar/fonts/`, Google Fonts, licenza OFL).
 - Dati: coordinate `[40.838388446730654, 14.249294962354945]`; logo e oro `#B68300` dal sito ufficiale (artresortgalleriaumberto.com); segnaposto = corona del logo; telefono +39 081-4976224; WhatsApp +39 393-9124002; reception 24 ore; nessun codice portone; Wi-Fi "Hotel Art Resort" / ArtResort2016 scritti nella scheda; check-in dalle 14, check-out entro le 11 (dati da Raffaele). Distanze a piedi calcolate dalla posizione (0,014 min per metro); la Galleria Umberto I è "L'hotel è qui" senza segnaposto.
+
+---
+
+## Pagina di lavoro con lo switch (`scegli.html`)
+
+- https://rasma87.github.io/mappa-hotel/scegli.html — solo per Raffaele, non collegata dalle guide (meta `noindex`): in alto uno switch Soul Art / Art Resort, sotto la guida scelta a tutto schermo (due `iframe`, ognuno con la sua guida: passando dall'una all'altra si ritrova il punto in cui si era). Ricorda l'ultima scelta (`localStorage` "guida-scelta"); `#ar` o `#soul` in fondo al link la forzano.
+- Non fa parte delle guide: non è nella cache dei Service Worker e non cambia né il Soul Art né l'AR.
 
 ---
 

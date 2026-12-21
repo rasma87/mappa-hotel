@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE. -->
+<!-- Pagina di lavoro di Raffaele (non collegata dalle guide): uno switch per vedere
+     la guida del Soul Art o quella dell'Art Resort. Le due guide restano indipendenti. -->
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Guide – Soul Art / Art Resort</title>
+    <meta name="theme-color" content="#1C1C1C">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Guide">
+    <link rel="apple-touch-icon" href="img/logo-hotel.png">
+    <style>
+        :root { --bar:52px; --gold:#B68300; }
+        html, body { margin:0; height:100%; background:#1C1C1C; overflow:hidden;
+            font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; }
+        #bar { position:fixed; top:0; left:0; right:0; z-index:10; background:#1C1C1C;
+            padding:env(safe-area-inset-top, 0px) 10px 0; height:var(--bar);
+            display:flex; align-items:center; justify-content:center; box-sizing:content-box; }
+        #switch { position:relative; display:flex; width:min(100%, 360px); height:36px;
+            border-radius:18px; background:#2E2E2E; padding:3px; box-sizing:border-box; }
+        #switch button { flex:1; position:relative; z-index:1; border:none; background:none; cursor:pointer;
+            font-size:0.72rem; font-weight:500; line-height:1; font-family:inherit; letter-spacing:1.5px; text-transform:uppercase;
+            color:#AAA; border-radius:15px; transition:color 0.25s; -webkit-tap-highlight-color:transparent; }
+        #switch button.on { color:#1C1C1C; }
+        #knob { position:absolute; top:3px; bottom:3px; left:3px; width:calc(50% - 3px); border-radius:15px;
+            background:#FFFFFF; transition:transform 0.25s ease, background 0.25s; }
+        #switch.ar #knob { transform:translateX(100%); background:var(--gold); }
+        #switch.ar button.on { color:#FFFFFF; }
+        iframe { position:fixed; left:0; right:0; bottom:0; width:100%; border:0; background:#FFF;
+            top:calc(var(--bar) + env(safe-area-inset-top, 0px)); height:calc(100% - var(--bar) - env(safe-area-inset-top, 0px)); }
+        iframe[hidden] { display:none; }
+    </style>
+</head>
+<body>
+    <div id="bar">
+        <div id="switch" role="tablist" aria-label="Guida">
+            <span id="knob"></span>
+            <button type="button" data-g="soul" role="tab">Soul Art</button>
+            <button type="button" data-g="ar" role="tab">Art Resort</button>
+        </div>
+    </div>
+    <!-- Le due guide restano caricate: passando dall'una all'altra si ritrova il punto in cui si era -->
+    <iframe id="g-soul" title="Soul Art Hotel – Guest Guide" hidden></iframe>
+    <iframe id="g-ar" title="Art Resort Galleria Umberto – Guest Guide" hidden></iframe>
+    <script>
+        (function () {
+            const SRC = { soul: "./", ar: "./ar/" };
+            const sw = document.getElementById("switch");
+            function show(g) {
+                for (const k of Object.keys(SRC)) {
+                    const f = document.getElementById("g-" + k);
+                    if (k === g && !f.src) f.src = SRC[k];   // la guida si carica la prima volta che si sceglie
+                    f.hidden = k !== g;
+                }
+                sw.classList.toggle("ar", g === "ar");
+                sw.querySelectorAll("button").forEach(b => {
+                    b.classList.toggle("on", b.dataset.g === g);
+                    b.setAttribute("aria-selected", b.dataset.g === g);
+                });
+                document.title = (g === "ar" ? "Art Resort" : "Soul Art") + " – Guide";
+                try { localStorage.setItem("guida-scelta", g); } catch (e) {}
+            }
+            sw.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.g); });
+            let start = "soul";
+            try { if (localStorage.getItem("guida-scelta") === "ar") start = "ar"; } catch (e) {}
+            if (location.hash === "#ar") start = "ar";
+            if (location.hash === "#soul") start = "soul";
+            show(start);
+        })();
+    </script>
+</body>
+</html>
