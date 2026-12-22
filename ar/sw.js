@@ -1,7 +1,7 @@
 // © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE.
 // ── Art Resort Galleria Umberto – Service Worker ──────────────────────────────────────────
 // Incrementa CACHE_VERSION per forzare l'aggiornamento su tutti i client
-const CACHE_VERSION = 11;
+const CACHE_VERSION = 12;
 const CACHE = 'artresort-v' + CACHE_VERSION;
 
 // App shell: caricata al primo avvio e sempre servita dalla cache

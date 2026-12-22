@@ -213,7 +213,7 @@ Su telefono zoom e "i" si nascondono mentre è aperto un pannello (Hotel, Luoghi
 
 - In fondo alla scheda Hotel, sopra i crediti foto, la sezione «Suggerimenti» con il tasto «Lascia un suggerimento» (5 lingue, testi `suggest_*` in `HOTEL_STRINGS`). Apre un modulo Google in una nuova scheda.
 - Un modulo per hotel (scelta dell'utente), creati da Raffaele con l'account Google r.vatiero e condivisi con rasma87 (l'account collegato a Claude); le risposte finiscono nel foglio Google di ciascun modulo, nell'account r.vatiero.
-- Soul Art: `SUGGEST_URL` in `js/data-translations.js`. AR: `suggestUrl` in `ar/js/data-hotels.js` (`null` = nessun tasto).
+- Soul Art: `SUGGEST_URL` in `js/data-translations.js` (vuoto = nessun tasto). AR: `suggestUrl` in `ar/js/data-hotels.js` (`null` = nessun tasto). Usare il link che dà Google (Pubblica → Copia link per chi risponde, tipo forms.gle/…): quello costruito dall'id del modulo (`/d/<id>/viewform`) dava «documento non pubblicato».
 - Se un modulo non è pubblicato gli ospiti vedono «modulo non disponibile»: va pubblicato da Google Moduli (tasto Pubblica).
 
 ---
