@@ -121,7 +121,7 @@ const HOTEL_STRINGS = {
 };
 
 // Modulo Google per i suggerimenti degli ospiti (account r.vatiero, risposte nel suo foglio Google)
-const SUGGEST_URL = "https://docs.google.com/forms/d/1wC5WbF2sISbsUpbdlMDRzB_FYXrYQpM44TEjBYcUl5E/viewform";
+const SUGGEST_URL = "";   // vuoto = tasto nascosto (il link /d/<id>/viewform dava "documento non pubblicato": serve il link da Pubblica → Copia link)
 
 function renderHotelInfo(lang) {
     const s = HOTEL_STRINGS[lang] || HOTEL_STRINGS.en;

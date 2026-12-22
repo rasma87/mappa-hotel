@@ -25,7 +25,7 @@ const HOTELS = {
         reception: true,        // reception 24 ore (stesso testo del Soul Art)
         checkin: true,          // check-in dalle 14, check-out entro le 11 (come il Soul Art)
         wifi: { name: "Hotel Art Resort", password: "ArtResort2016" },
-        suggestUrl: "https://docs.google.com/forms/d/1Ml4As1oUfNrovUuMROVD-pNZbTii89oovWBoJTb3lC4/viewform"   // modulo Google dei suggerimenti degli ospiti (tasto in fondo alla scheda Hotel); null = nessun tasto
+        suggestUrl: null   // modulo Google dei suggerimenti degli ospiti (tasto in fondo alla scheda Hotel); null = nessun tasto
     }
 };
 
