@@ -456,3 +456,5 @@
         @media (max-width: 680px) { #mobile-header span { font-size:1rem; letter-spacing:0.5px; } }
 /* Carattere Cormorant Garamond (come il logo): titoli e nomi dei luoghi in semi-grassetto, un po' più grandi */
 #mobile-header > div, .hotel-info-title, .hotel-info-text h4, .transit-section-title, .transit-line-name, .poi-info h3, #detail-name { font-weight:600; font-size:1.12em; }
+/* Suggerimenti degli ospiti (scheda Hotel) */
+.hotel-suggest-desc { font-size:0.85rem; line-height:1.45; color:var(--ink); margin:0 0 10px; }

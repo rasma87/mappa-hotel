@@ -437,3 +437,5 @@
         @media (max-width: 680px) {
             #offline-banner { bottom: var(--tabs-h); border-radius: 8px 8px 0 0; }
         }
+/* Suggerimenti degli ospiti (scheda Hotel) */
+.hotel-suggest-desc { font-size:0.8rem; line-height:1.45; color:var(--pm, #777); margin:0 0 10px; }

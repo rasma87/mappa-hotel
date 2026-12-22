@@ -30,7 +30,10 @@ const HOTEL_STRINGS = {
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in from 14:00 \u2022 Check-out by 11:00",
         credits_title: "Photo credits",
-        credits_intro: "Map photos from Wikimedia Commons. Tap a place to see the original."
+        credits_intro: "Map photos from Wikimedia Commons. Tap a place to see the original.",
+        suggest_title: "Suggestions",
+        suggest_desc: "How can we improve this guide? Leave us a suggestion: it only takes a few seconds.",
+        suggest_btn: "Leave a suggestion"
     },
     it: {
         reception_title: "Reception",
@@ -49,7 +52,10 @@ const HOTEL_STRINGS = {
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in dalle 14:00 \u2022 Check-out entro le 11:00",
         credits_title: "Crediti foto",
-        credits_intro: "Foto dei segnaposto da Wikimedia Commons. Tocca un luogo per vedere l\u2019originale."
+        credits_intro: "Foto dei segnaposto da Wikimedia Commons. Tocca un luogo per vedere l\u2019originale.",
+        suggest_title: "Suggerimenti",
+        suggest_desc: "Come possiamo migliorare questa guida? Lasciaci un consiglio: bastano pochi secondi.",
+        suggest_btn: "Lascia un suggerimento"
     },
     fr: {
         reception_title: "R\u00E9ception",
@@ -68,7 +74,10 @@ const HOTEL_STRINGS = {
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in \u00E0 partir de 14h00 \u2022 Check-out avant 11h00",
         credits_title: "Cr\u00E9dits photo",
-        credits_intro: "Photos des rep\u00E8res\u00A0: Wikimedia Commons. Touchez un lieu pour voir l\u2019original."
+        credits_intro: "Photos des rep\u00E8res\u00A0: Wikimedia Commons. Touchez un lieu pour voir l\u2019original.",
+        suggest_title: "Suggestions",
+        suggest_desc: "Comment am\u00E9liorer ce guide\u00A0? Laissez-nous une suggestion\u00A0: quelques secondes suffisent.",
+        suggest_btn: "Laisser une suggestion"
     },
     es: {
         reception_title: "Recepci\u00F3n",
@@ -87,7 +96,10 @@ const HOTEL_STRINGS = {
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in desde las 14:00 \u2022 Check-out antes de las 11:00",
         credits_title: "Cr\u00e9ditos de las fotos",
-        credits_intro: "Fotos de los marcadores: Wikimedia Commons. Toca un lugar para ver el original."
+        credits_intro: "Fotos de los marcadores: Wikimedia Commons. Toca un lugar para ver el original.",
+        suggest_title: "Sugerencias",
+        suggest_desc: "\u00BFC\u00F3mo podemos mejorar esta gu\u00EDa? D\u00E9janos una sugerencia: solo te llevar\u00E1 unos segundos.",
+        suggest_btn: "Dejar una sugerencia"
     },
     de: {
         reception_title: "Rezeption",
@@ -106,7 +118,10 @@ const HOTEL_STRINGS = {
         checkin_title: "Check-in / Check-out",
         checkin_desc: "Check-in ab 14:00 \u2022 Check-out bis 11:00",
         credits_title: "Fotonachweis",
-        credits_intro: "Fotos der Karte von Wikimedia Commons. Tippen Sie auf einen Ort, um das Original zu sehen."
+        credits_intro: "Fotos der Karte von Wikimedia Commons. Tippen Sie auf einen Ort, um das Original zu sehen.",
+        suggest_title: "Vorschl\u00E4ge",
+        suggest_desc: "Wie k\u00F6nnen wir diesen Guide verbessern? Hinterlassen Sie uns einen Vorschlag: Es dauert nur wenige Sekunden.",
+        suggest_btn: "Vorschlag senden"
     }
 };
 
@@ -211,6 +226,20 @@ function renderHotelInfo(lang) {
                     </div>
                 </div>
             </div>
+        </div>` : '' }
+
+        ${ CURRENT_HOTEL.suggestUrl ? `<div class="hotel-info-section">
+            <div class="hotel-info-title">${s.suggest_title}</div>
+            <p class="hotel-suggest-desc">${s.suggest_desc}</p>
+            <a class="hotel-contact-btn" href="${CURRENT_HOTEL.suggestUrl}" target="_blank" rel="noopener">
+                <div class="hotel-contact-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>
+                </div>
+                <div class="hotel-contact-text">
+                    <strong>${s.suggest_btn}</strong>
+                </div>
+                <span class="hotel-contact-arrow">&#x203A;</span>
+            </a>
         </div>` : '' }
 
         <details class="hotel-credits">

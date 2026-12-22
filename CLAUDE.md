@@ -24,7 +24,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 5 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 82)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 83)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ar/                        — guida dell'Art Resort Galleria Umberto, copia separata (vedi sotto)
 scegli.html                — pagina di lavoro con lo switch Soul Art / AR (vedi sotto)
@@ -72,7 +72,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 82;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 83;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -208,6 +208,13 @@ Su telefono zoom e "i" si nascondono mentre è aperto un pannello (Hotel, Luoghi
 
 - https://rasma87.github.io/mappa-hotel/scegli.html — solo per Raffaele, non collegata dalle guide (meta `noindex`): in alto uno switch Soul Art / Art Resort, sotto la guida scelta a tutto schermo (due `iframe`, ognuno con la sua guida: passando dall'una all'altra si ritrova il punto in cui si era). Ricorda l'ultima scelta (`localStorage` "guida-scelta"); `#ar` o `#soul` in fondo al link la forzano.
 - Non fa parte delle guide: non è nella cache dei Service Worker e non cambia né il Soul Art né l'AR.
+
+## Suggerimenti degli ospiti (moduli Google)
+
+- In fondo alla scheda Hotel, sopra i crediti foto, la sezione «Suggerimenti» con il tasto «Lascia un suggerimento» (5 lingue, testi `suggest_*` in `HOTEL_STRINGS`). Apre un modulo Google in una nuova scheda.
+- Un modulo per hotel (scelta dell'utente), creati da Raffaele con l'account Google r.vatiero e condivisi con rasma87 (l'account collegato a Claude); le risposte finiscono nel foglio Google di ciascun modulo, nell'account r.vatiero.
+- Soul Art: `SUGGEST_URL` in `js/data-translations.js`. AR: `suggestUrl` in `ar/js/data-hotels.js` (`null` = nessun tasto).
+- Se un modulo non è pubblicato gli ospiti vedono «modulo non disponibile»: va pubblicato da Google Moduli (tasto Pubblica).
 
 ---
 
