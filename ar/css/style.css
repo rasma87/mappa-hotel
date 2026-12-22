@@ -1,10 +1,8 @@
 /* © 2026 Raffaele Vatiero – Tutti i diritti riservati / All rights reserved. Vedi LICENSE. */
 
-        :root { --gold:#C9A84C; --gold-light:#E8D5A3; --dark:#1A1A1A; --charcoal:#2D2D2D; --cream:#F9F5EE; --white:#FFFFFF; --text-muted:#888; --panel-w:360px; --tabs-h:calc(56px + env(safe-area-inset-bottom, 0px)); --font:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif; --font-title:"Pinyon Script","Lato",cursive; --ink:#1A1A1A; --ink-muted:#808080; }
-        /* Caratteri dell'Art Resort, come il sito ufficiale: Lato per i testi, Pinyon Script per i titoli (Google Fonts, licenza OFL) */
-        @font-face { font-family:"Lato"; src:url("../fonts/lato-300.woff2") format("woff2"); font-weight:300; font-style:normal; font-display:swap; }
-        @font-face { font-family:"Lato"; src:url("../fonts/lato-400.woff2") format("woff2"); font-weight:400 500; font-style:normal; font-display:swap; }
-        @font-face { font-family:"Lato"; src:url("../fonts/lato-700.woff2") format("woff2"); font-weight:600 900; font-style:normal; font-display:swap; }
+        :root { --gold:#C9A84C; --gold-light:#E8D5A3; --dark:#1A1A1A; --charcoal:#2D2D2D; --cream:#F9F5EE; --white:#FFFFFF; --text-muted:#888; --panel-w:360px; --tabs-h:calc(56px + env(safe-area-inset-bottom, 0px)); --font:"Cormorant Garamond",Georgia,"Times New Roman",serif; --font-title:"Pinyon Script","Cormorant Garamond",cursive; --ink:#1A1A1A; --ink-muted:#808080; }
+        /* Caratteri dell'Art Resort: Cormorant Garamond per i testi (in tema con il logo), Pinyon Script per "Guest Guide" (Google Fonts, licenza OFL) */
+        @font-face { font-family:"Cormorant Garamond"; src:url("../fonts/cormorant-garamond.woff2") format("woff2"); font-weight:300 700; font-style:normal; font-display:swap; }
         @font-face { font-family:"Pinyon Script"; src:url("../fonts/pinyon-script.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
         * { margin:0; padding:0; box-sizing:border-box; }
         /* Un solo carattere per tutto: anche tasti, campi e mappa, che altrimenti usano quello di sistema */
@@ -456,3 +454,5 @@
         #splash-tagline { font-size:1.6rem; }
         #mobile-header span { font-size:1.05rem; letter-spacing:0.5px; }
         @media (max-width: 680px) { #mobile-header span { font-size:1rem; letter-spacing:0.5px; } }
+/* Carattere Cormorant Garamond (come il logo): titoli e nomi dei luoghi in semi-grassetto, un po' più grandi */
+#mobile-header > div, .hotel-info-title, .hotel-info-text h4, .transit-section-title, .transit-line-name, .poi-info h3, #detail-name { font-weight:600; font-size:1.12em; }
