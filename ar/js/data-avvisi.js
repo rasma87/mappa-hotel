@@ -17,10 +17,10 @@ const AVVISI = [
     //   testo:{ it:"Oggi sciopero dei trasporti: metro e funicolari possono fermarsi.",
     //           en:"Transport strike today: metro and funiculars may stop.",
     //           fr:"Grève des transports aujourd'hui : métro et funiculaires peuvent s'arrêter.",
-    //           es:"Huelga de transporte hoy: el metro y los funiculares pueden detenerse." } },
+    //           es:"Huelga de transporte hoy: el metro y los funiculares pueden detenerse.", de:"Heute Streik im Nahverkehr: Metro und Standseilbahnen können ausfallen." } },
     // { id:"allerta-2027-01-12", tipo:"meteo", livello:"arancione", dal:"2027-01-12", al:"2027-01-13",
     //   testo:{ it:"Temporali forti e vento: evita il lungomare e i parchi; traghetti e aliscafi possono essere sospesi.",
     //           en:"Strong storms and wind: avoid the seafront and parks; ferries and hydrofoils may be cancelled.",
     //           fr:"Orages violents et vent : évitez le front de mer et les parcs ; ferries et hydroglisseurs peuvent être annulés.",
-    //           es:"Tormentas fuertes y viento: evita el paseo marítimo y los parques; ferris y aliscafos pueden suspenderse." } },
+    //           es:"Tormentas fuertes y viento: evita el paseo marítimo y los parques; ferris y aliscafos pueden suspenderse.", de:"Starke Gewitter und Wind: Uferpromenade und Parks meiden; Fähren und Tragflügelboote können ausfallen." } },
 ];

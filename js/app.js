@@ -610,7 +610,8 @@ const TAB_LABELS = {
     en: { places:"\uD83D\uDDFA Places",   transit:"\uD83D\uDE87 Transport", hotel:"\uD83C\uDFE8 Hotel" },
     it: { places:"\uD83D\uDDFA Luoghi",   transit:"\uD83D\uDE87 Trasporti", hotel:"\uD83C\uDFE8 Hotel" },
     fr: { places:"\uD83D\uDDFA Lieux",    transit:"\uD83D\uDE87 Transports", hotel:"\uD83C\uDFE8 H\u00F4tel" },
-    es: { places:"\uD83D\uDDFA Lugares",  transit:"\uD83D\uDE87 Transportes", hotel:"\uD83C\uDFE8 Hotel" }
+    es: { places:"\uD83D\uDDFA Lugares",  transit:"\uD83D\uDE87 Transportes", hotel:"\uD83C\uDFE8 Hotel" },
+    de: { places:"\uD83D\uDDFA Orte",      transit:"\uD83D\uDE87 Verkehr",   hotel:"\uD83C\uDFE8 Hotel" }
 };
 
 // Bind lang buttons
@@ -680,7 +681,8 @@ const OFFLINE_MSG = {
     it: "📡 Modalità offline — la mappa e i contenuti in cache sono disponibili",
     en: "📡 Offline mode — map and cached content are available",
     fr: "📡 Mode hors ligne — la carte et le contenu en cache sont disponibles",
-    es: "📡 Modo sin conexión — el mapa y el contenido en caché están disponibles"
+    es: "📡 Modo sin conexión — el mapa y el contenido en caché están disponibles",
+    de: "📡 Offline-Modus — Karte und gespeicherte Inhalte sind verfügbar"
 };
 
 (function () {

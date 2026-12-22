@@ -24,7 +24,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 5 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 80)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 81)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ar/                        — guida dell'Art Resort Galleria Umberto, copia separata (vedi sotto)
 scegli.html                — pagina di lavoro con lo switch Soul Art / AR (vedi sotto)
@@ -72,7 +72,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 80;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 81;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -127,10 +127,10 @@ In `js/data-poi.js`, aggiungere un oggetto a `POI_DATA`:
     img: "https://...",       // fallback immagine
     dirTo: [40.xxx, 14.xxx],  // opzionale: destinazione indicazioni (default: coor del POI)
     url: "https://...",       // opzionale: tasto "Sito web" nella scheda
-    urlLabel: { en:"...", it:"...", fr:"...", es:"..." }, // opzionale: nome del tasto se il link non è il sito ufficiale (es. "Orari traghetti")
-    nome: { en:"Name", it:"Nome", fr:"Nom", es:"Nombre" },
-    desc: { en:"...", it:"...", fr:"...", es:"..." },
-    distanza: { en:"10 min walk", it:"10 min a piedi", fr:"10 min à pied", es:"10 min a pie" },
+    urlLabel: { en:"...", it:"...", fr:"...", es:"...", de:"..." }, // opzionale: nome del tasto se il link non è il sito ufficiale (es. "Orari traghetti")
+    nome: { en:"Name", it:"Nome", fr:"Nom", es:"Nombre", de:"..." },
+    desc: { en:"...", it:"...", fr:"...", es:"...", de:"..." },
+    distanza: { en:"10 min walk", it:"10 min a piedi", fr:"10 min à pied", es:"10 min a pie", de:"..." },
     sempreAperto: true,       // omettere se ha orari/biglietti
     ticketInfo: { ... }       // opzionale
 }
@@ -182,7 +182,7 @@ Tutta la guida usa Helvetica Neue: la variabile `--font` in `:root` (`css/style.
 
 ## Avvisi in cima e "Tieni la guida sul telefono"
 
-- **Avvisi**: lista `AVVISI` in `js/data-avvisi.js` (id, `dal`/`al` "AAAA-MM-GG" comprese, `testo` in 4 lingue). Riquadro scuro in alto sulla mappa (`renderNotices()` in `app.js`), solo nei giorni indicati (ora di Napoli); chi lo chiude con × non lo rivede. Lista vuota = nulla. **Allerta meteo**: aggiungere `tipo:"meteo"` e `livello:"gialla"|"arancione"|"rossa"` → icona temporale, titolo tradotto ("Allerta meteo arancione", testi in `NOTICE_UI`) e bordo del colore dell'allerta. Si mette a mano (allerte della Protezione Civile Campania): nessun collegamento automatico. Sotto ogni allerta meteo e nella scheda del meteo c'è il link alle allerte ufficiali del Comune di Napoli (`ALLERTE_URL` in `data-avvisi.js`; un'allerta può avere il suo `link`).
+- **Avvisi**: lista `AVVISI` in `js/data-avvisi.js` (id, `dal`/`al` "AAAA-MM-GG" comprese, `testo` in 5 lingue). Riquadro scuro in alto sulla mappa (`renderNotices()` in `app.js`), solo nei giorni indicati (ora di Napoli); chi lo chiude con × non lo rivede. Lista vuota = nulla. **Allerta meteo**: aggiungere `tipo:"meteo"` e `livello:"gialla"|"arancione"|"rossa"` → icona temporale, titolo tradotto ("Allerta meteo arancione", testi in `NOTICE_UI`) e bordo del colore dell'allerta. Si mette a mano (allerte della Protezione Civile Campania): nessun collegamento automatico. Sotto ogni allerta meteo e nella scheda del meteo c'è il link alle allerte ufficiali del Comune di Napoli (`ALLERTE_URL` in `data-avvisi.js`; un'allerta può avere il suo `link`).
 - **Tieni la guida sul telefono**: riquadro bianco in basso, solo su telefono nel browser (non se aperta dall'icona), una volta per sessione dopo 25 s con la mappa libera (`INSTALL_HINT_DELAY`). iPhone: spiega Condividi → «Aggiungi alla schermata Home»; Android: tasto "Installa" se il browser lo permette, altrimenti spiega il menu ⋮. Chiuso con × non ricompare. Testi in `INSTALL_UI` (`data-translations.js`).
 
 ## Crediti della mappa
@@ -219,8 +219,9 @@ La guida è di **Raffaele Vatiero**, fatta di sua iniziativa e concessa in uso a
 
 ## Lingue supportate
 
-`it` · `en` · `fr` · `es`
+`it` · `en` · `fr` · `es` · `de` (tedesco aggiunto a dicembre 2026, in entrambe le guide: Soul Art e AR)
 Lingua default: `it`
+Ogni testo multilingua ha le 5 chiavi; un testo nuovo va scritto anche in tedesco (`de`), altrimenti compare in inglese. In tedesco si dà del Lei ("Sie").
 Traduzione UI in `js/data-translations.js` → oggetto `T`
 
 ---

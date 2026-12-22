@@ -88,7 +88,7 @@ try {
             for (const poi of POI_DATA) { openDetail(poi); if (document.getElementById('detail-name').textContent) out.details++;
                 if (document.getElementById('detail-img').src.startsWith('https://upload.wikimedia.org/')) out.freePhotos++; }
             closeDetail();
-            for (const lang of ['en', 'fr', 'es', 'it']) { setLang(lang); if (document.getElementById('f-all').textContent === T[lang].all) out.langs++; }
+            for (const lang of ['en', 'fr', 'es', 'de', 'it']) { setLang(lang); if (document.getElementById('f-all').textContent === T[lang].all) out.langs++; }
             mobileTab('places'); out.placesItems = document.querySelectorAll('#mobile-panel-inner .poi-thumb').length;
             mobileTab('transit'); out.transitLines = document.querySelectorAll('#mobile-panel-inner .transit-line').length;
             mobileTab('hotel'); out.creditItems = document.querySelectorAll('#mobile-panel-inner .hotel-credits li').length;
@@ -104,7 +104,7 @@ try {
         check(app.photos === app.credits && app.photosLoaded === app.photos, "foto dei segnaposto caricate", app.photosLoaded + " su " + app.credits);
         check(app.details === app.pois, "schede dei luoghi", app.details + " su " + app.pois);
         check(app.freePhotos === app.pois, "foto grandi delle schede da Wikimedia Commons", app.freePhotos + " su " + app.pois);
-        check(app.langs === 4, "cambio lingua", app.langs + " su 4");
+        check(app.langs === 5, "cambio lingua", app.langs + " su 5");
         check(app.placesItems === app.pois, "lista Luoghi su telefono", app.placesItems + " voci");
         check(app.transitLines > 0, "pannello Trasporti", app.transitLines + " linee");
         check(app.creditItems === app.credits, "crediti foto nella scheda Hotel", app.creditItems + " voci");

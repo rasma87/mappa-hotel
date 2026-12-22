@@ -20,7 +20,7 @@ const HOTELS = {
         whatsapp: { href: "https://wa.me/393939124002", label: "+39 393-9124002" },
         addressQuery: "Galleria Umberto I 83 Napoli",
         address: { it: "Galleria Umberto I, 83 \u2013 Napoli", en: "Galleria Umberto I, 83 \u2013 Naples",
-                   fr: "Galleria Umberto I, 83 \u2013 Naples", es: "Galleria Umberto I, 83 \u2013 N\u00E1poles" },
+                   fr: "Galleria Umberto I, 83 \u2013 Naples", es: "Galleria Umberto I, 83 \u2013 N\u00E1poles", de:"Galleria Umberto I, 83 – Neapel" },
         doorCode: null,
         reception: true,        // reception 24 ore (stesso testo del Soul Art)
         checkin: true,          // check-in dalle 14, check-out entro le 11 (come il Soul Art)

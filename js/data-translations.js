@@ -7,7 +7,8 @@ const MOBILE_TAB_LABELS = {
     en: { map:"Map", places:"Places", transit:"Transport", hotel:"Hotel" },
     it: { map:"Mappa", places:"Luoghi", transit:"Trasporti", hotel:"Hotel" },
     fr: { map:"Carte", places:"Lieux", transit:"Transports", hotel:"H\u00F4tel" },
-    es: { map:"Mapa", places:"Lugares", transit:"Transportes", hotel:"Hotel" }
+    es: { map:"Mapa", places:"Lugares", transit:"Transportes", hotel:"Hotel" },
+    de: { map:"Karte", places:"Orte", transit:"Verkehr", hotel:"Hotel" }
 };
 
 
@@ -83,6 +84,24 @@ const HOTEL_STRINGS = {
         checkin_desc: "Check-in desde las 14:00 \u2022 Check-out antes de las 11:00",
         credits_title: "Cr\u00e9ditos de las fotos",
         credits_intro: "Fotos de los marcadores: Wikimedia Commons. Toca un lugar para ver el original."
+    },
+    de: {
+        reception_title: "Rezeption",
+        reception_desc: "Rund um die Uhr geöffnet, 7 Tage die Woche",
+        reception_badge: "24/7",
+        door_title: "Code der Haustür",
+        door_sub: "Geben Sie den Code am Tastenfeld ein, um die Tür zu öffnen",
+        contacts_title: "Kontakt",
+        phone_label: "Telefon",
+        whatsapp_label: "WhatsApp",
+        address_title: "Adresse",
+        address_value: "Piazza Carità 32, Neapel",
+        wifi_title: "WLAN",
+        wifi_desc: "Kostenloses WLAN im ganzen Hotel. Das Passwort erhalten Sie an der Rezeption.",
+        checkin_title: "Check-in / Check-out",
+        checkin_desc: "Check-in ab 14:00 \u2022 Check-out bis 11:00",
+        credits_title: "Fotonachweis",
+        credits_intro: "Fotos der Karte von Wikimedia Commons. Tippen Sie auf einen Ort, um das Original zu sehen."
     }
 };
 
@@ -95,7 +114,7 @@ function renderHotelInfo(lang) {
         </div>
 
         <div style="display:flex;justify-content:center;gap:8px;padding:0 0 20px">
-            ${ ['it','en','fr','es'].map(l => `<button onclick="setLang('${l}')" class="lang-btn${l===lang?' active':''}" style="touch-action:manipulation">${l.toUpperCase()}</button>`).join('') }
+            ${ ['it','en','fr','es','de'].map(l => `<button onclick="setLang('${l}')" class="lang-btn${l===lang?' active':''}" style="touch-action:manipulation">${l.toUpperCase()}</button>`).join('') }
         </div>
 
         <div class="hotel-info-section">
@@ -260,6 +279,20 @@ const T = {
         youAreHere: "Est\u00E1is aqu\u00ED \u2736",
         free: "Gratis",
         closed: "Cerrado"
+    },
+    de: {
+        subtitle: "Guest Guide",
+        all: "Alle", monument: "Denkmäler", museum: "Museen",
+        transport: "Verkehr", nature: "Aussicht", daytrip: "Ausflüge",
+        catLabel: { monument:"Denkmal", museum:"Museum", transport:"Verkehr", nature:"Aussichtspunkt", daytrip:"Tagesausflug" },
+        fromHotel: "Vom Hotel",
+        hours: "Öffnungszeiten", tickets: "Tickets",
+        ticketTitle: "\u{1F550} Öffnungszeiten & Tickets",
+        directions: "Route", openInGoogle: "In Google Maps öffnen",
+        website: "Website",
+        youAreHere: "Sie sind hier \u2736",
+        free: "Kostenlos",
+        closed: "Geschlossen"
     }
 };
 
@@ -284,6 +317,11 @@ const WEATHER_UI = {
         title: "Tiempo en Nápoles", today: "Hoy", feelsLike: "Sensación", wind: "Viento", rain: "Lluvia", sunset: "Atardecer",
         officialAlerts: "Alertas meteorol\u00F3gicas oficiales: Ayuntamiento de N\u00E1poles", updated: "Actualizado a las", source: "Basado en datos de", close: "Cerrar",
         types: { clear:"Despejado", mostlyClear:"Mayormente despejado", partly:"Parcialmente nuboso", overcast:"Cubierto", fog:"Niebla", lightRain:"Lluvia débil", rain:"Lluvia", showers:"Chubascos", sleet:"Aguanieve", snow:"Nieve", storm:"Tormenta" }
+    },
+    de: {
+        title: "Wetter in Neapel", today: "Heute", feelsLike: "Gefühlt", wind: "Wind", rain: "Regen", sunset: "Sonnenunterg.",
+        officialAlerts: "Offizielle Wetterwarnungen: Stadt Neapel", updated: "Aktualisiert um", source: "Auf Grundlage von Daten von", close: "Schließen",
+        types: { clear:"Klar", mostlyClear:"Überwiegend klar", partly:"Teilweise bewölkt", overcast:"Bedeckt", fog:"Nebel", lightRain:"Leichter Regen", rain:"Regen", showers:"Schauer", sleet:"Schneeregen", snow:"Schnee", storm:"Gewitter" }
     }
 };
 
@@ -293,7 +331,8 @@ const INSTALL_UI = {
     en: { title:"Keep the guide on your phone", ios:"Tap {share} and then \u201CAdd to Home Screen\u201D: it opens like an app, even offline.", prompt:"Install it like an app: it opens with one tap and works offline.", menu:"Open the browser menu \u22EE and choose \u201CAdd to Home screen\u201D: it works offline too.", install:"Install", close:"Close" },
     it: { title:"Tieni la guida sul telefono", ios:"Tocca {share} e poi \u00ABAggiungi alla schermata Home\u00BB: la apri come un\u2019app, anche senza Internet.", prompt:"Installala come un\u2019app: si apre con un tocco e funziona anche senza Internet.", menu:"Apri il menu \u22EE del browser e scegli \u00ABAggiungi a schermata Home\u00BB: funziona anche senza Internet.", install:"Installa", close:"Chiudi" },
     fr: { title:"Gardez le guide sur votre t\u00E9l\u00E9phone", ios:"Touchez {share} puis \u00AB\u00A0Sur l\u2019\u00E9cran d\u2019accueil\u00A0\u00BB\u00A0: il s\u2019ouvre comme une app, m\u00EAme hors ligne.", prompt:"Installez-le comme une app\u00A0: il s\u2019ouvre d\u2019un geste et fonctionne hors ligne.", menu:"Ouvrez le menu \u22EE du navigateur et choisissez \u00AB\u00A0Ajouter \u00E0 l\u2019\u00E9cran d\u2019accueil\u00A0\u00BB\u00A0: il fonctionne aussi hors ligne.", install:"Installer", close:"Fermer" },
-    es: { title:"Lleva la gu\u00EDa en tu m\u00F3vil", ios:"Toca {share} y luego \u00ABA\u00F1adir a pantalla de inicio\u00BB: se abre como una app, incluso sin Internet.", prompt:"Inst\u00E1lala como una app: se abre con un toque y funciona sin Internet.", menu:"Abre el men\u00FA \u22EE del navegador y elige \u00ABA\u00F1adir a pantalla de inicio\u00BB: tambi\u00E9n funciona sin Internet.", install:"Instalar", close:"Cerrar" }
+    es: { title:"Lleva la gu\u00EDa en tu m\u00F3vil", ios:"Toca {share} y luego \u00ABA\u00F1adir a pantalla de inicio\u00BB: se abre como una app, incluso sin Internet.", prompt:"Inst\u00E1lala como una app: se abre con un toque y funciona sin Internet.", menu:"Abre el men\u00FA \u22EE del navegador y elige \u00ABA\u00F1adir a pantalla de inicio\u00BB: tambi\u00E9n funciona sin Internet.", install:"Instalar", close:"Cerrar" },
+    de: { title:"Den Guide aufs Handy holen", ios:"Tippen Sie auf {share} und dann auf „Zum Home-Bildschirm“: Er öffnet sich wie eine App, auch offline.", prompt:"Installieren Sie ihn wie eine App: Er öffnet sich mit einem Tipp und funktioniert auch offline.", menu:"Öffnen Sie das Browsermenü \u22EE und wählen Sie „Zum Startbildschirm hinzufügen“: Er funktioniert auch offline.", install:"Installieren", close:"Schließen" }
 };
 
 // ── AVVISI: titoli delle allerte meteo (data-avvisi.js, tipo:"meteo") ──
@@ -301,5 +340,6 @@ const NOTICE_UI = {
     en: { details:"Details: City of Naples", weather:"Weather alert", levels:{ gialla:"Yellow weather alert", arancione:"Orange weather alert", rossa:"Red weather alert" } },
     it: { details:"Dettagli: Comune di Napoli", weather:"Allerta meteo", levels:{ gialla:"Allerta meteo gialla", arancione:"Allerta meteo arancione", rossa:"Allerta meteo rossa" } },
     fr: { details:"D\u00E9tails : Ville de Naples", weather:"Alerte m\u00E9t\u00E9o", levels:{ gialla:"Alerte m\u00E9t\u00E9o jaune", arancione:"Alerte m\u00E9t\u00E9o orange", rossa:"Alerte m\u00E9t\u00E9o rouge" } },
-    es: { details:"Detalles: Ayuntamiento de N\u00E1poles", weather:"Alerta meteorol\u00F3gica", levels:{ gialla:"Alerta meteorol\u00F3gica amarilla", arancione:"Alerta meteorol\u00F3gica naranja", rossa:"Alerta meteorol\u00F3gica roja" } }
+    es: { details:"Detalles: Ayuntamiento de N\u00E1poles", weather:"Alerta meteorol\u00F3gica", levels:{ gialla:"Alerta meteorol\u00F3gica amarilla", arancione:"Alerta meteorol\u00F3gica naranja", rossa:"Alerta meteorol\u00F3gica roja" } },
+    de: { details:"Details: Stadt Neapel", weather:"Wetterwarnung", levels:{ gialla:"Wetterwarnung Gelb", arancione:"Wetterwarnung Orange", rossa:"Wetterwarnung Rot" } }
 };

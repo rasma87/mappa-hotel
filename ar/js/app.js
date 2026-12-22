@@ -161,8 +161,8 @@ const hotelNameHtml = () => '<b style="font-family:var(--font)">' + CURRENT_HOTE
 // e autobus restano come scritti in data-poi.js.
 const WALK_MIN_PER_M = 0.014;
 const POI_HERE_M = 60;   // un luogo così vicino è l'hotel stesso (es. la Galleria per l'Art Resort)
-const WALK_UNIT = { en:"walk", it:"a piedi", fr:"\u00E0 pied", es:"a pie" };
-const HERE_TEXT = { en:"The hotel is here", it:"L'hotel \u00E8 qui", fr:"L'h\u00F4tel est ici", es:"El hotel est\u00E1 aqu\u00ED" };
+const WALK_UNIT = { en:"walk", it:"a piedi", fr:"\u00E0 pied", es:"a pie", de:"zu Fu\u00DF" };
+const HERE_TEXT = { en:"The hotel is here", it:"L'hotel \u00E8 qui", fr:"L'h\u00F4tel est ici", es:"El hotel est\u00E1 aqu\u00ED", de:"Das Hotel ist hier" };
 function poiDistanceText(poi) {
     const written = typeof poi.distanza === "object" ? (poi.distanza[currentLang] || poi.distanza.en) : poi.distanza;
     if (CURRENT_HOTEL.handDistances) return written;
@@ -653,7 +653,8 @@ const TAB_LABELS = {
     en: { places:"\uD83D\uDDFA Places",   transit:"\uD83D\uDE87 Transport", hotel:"\uD83C\uDFE8 Hotel" },
     it: { places:"\uD83D\uDDFA Luoghi",   transit:"\uD83D\uDE87 Trasporti", hotel:"\uD83C\uDFE8 Hotel" },
     fr: { places:"\uD83D\uDDFA Lieux",    transit:"\uD83D\uDE87 Transports", hotel:"\uD83C\uDFE8 H\u00F4tel" },
-    es: { places:"\uD83D\uDDFA Lugares",  transit:"\uD83D\uDE87 Transportes", hotel:"\uD83C\uDFE8 Hotel" }
+    es: { places:"\uD83D\uDDFA Lugares",  transit:"\uD83D\uDE87 Transportes", hotel:"\uD83C\uDFE8 Hotel" },
+    de: { places:"\uD83D\uDDFA Orte",      transit:"\uD83D\uDE87 Verkehr",   hotel:"\uD83C\uDFE8 Hotel" }
 };
 
 // Bind lang buttons
@@ -723,7 +724,8 @@ const OFFLINE_MSG = {
     it: "📡 Modalità offline — la mappa e i contenuti in cache sono disponibili",
     en: "📡 Offline mode — map and cached content are available",
     fr: "📡 Mode hors ligne — la carte et le contenu en cache sont disponibles",
-    es: "📡 Modo sin conexión — el mapa y el contenido en caché están disponibles"
+    es: "📡 Modo sin conexión — el mapa y el contenido en caché están disponibles",
+    de: "📡 Offline-Modus — Karte und gespeicherte Inhalte sind verfügbar"
 };
 
 (function () {
