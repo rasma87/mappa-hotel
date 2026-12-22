@@ -24,7 +24,7 @@ img/
 └── thumbs/                — miniature 96×96 dei segnaposto (<id>.jpg)
 index.html                 — carica i 5 JS in ordine
 build.py                   — crea soul-art-hotel-guide.html (python build.py)
-sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 81)
+sw.js                      — Service Worker PWA (CACHE_VERSION attuale: 82)
 soul-art-hotel-guide.html  — file standalone con tutto inlined (per distribuzione diretta)
 ar/                        — guida dell'Art Resort Galleria Umberto, copia separata (vedi sotto)
 scegli.html                — pagina di lavoro con lo switch Soul Art / AR (vedi sotto)
@@ -72,7 +72,7 @@ git add -A && git commit -m "descrizione" && git push origin master
 
 ```js
 // sw.js – riga 3
-const CACHE_VERSION = 81;  // incrementare ad ogni deploy con modifiche
+const CACHE_VERSION = 82;  // incrementare ad ogni deploy con modifiche
 ```
 
 Dopo il bump l'utente deve: aprire l'app → aspettare 10 sec → chiudere e riaprire la scheda.
@@ -221,7 +221,7 @@ La guida è di **Raffaele Vatiero**, fatta di sua iniziativa e concessa in uso a
 
 `it` · `en` · `fr` · `es` · `de` (tedesco aggiunto a dicembre 2026, in entrambe le guide: Soul Art e AR)
 Lingua default: `it`
-Ogni testo multilingua ha le 5 chiavi; un testo nuovo va scritto anche in tedesco (`de`), altrimenti compare in inglese. In tedesco si dà del Lei ("Sie").
+Ogni testo multilingua ha le 5 chiavi; un testo nuovo va scritto anche in tedesco (`de`), altrimenti compare in inglese. In tedesco si dà del Lei ("Sie"). I nomi dei luoghi in tedesco restano quelli italiani (`nome.de` = `nome.it`, anche Pompei, Sorrento, Campi Flegrei, Costiera Amalfitana): scelta dell'utente.
 Traduzione UI in `js/data-translations.js` → oggetto `T`
 
 ---
