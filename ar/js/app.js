@@ -86,7 +86,7 @@ function renderMobilePlaces() {
     const list = pois.map(poi => {
         return '<div onclick="mobilePoi(\'' + poi.id + '\')" style="padding:10px 4px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(0,0,0,0.06);cursor:pointer">' +
             poiBadgeHtml(poi, "poi-thumb") +
-            '<div><div style="font-family:var(--font);font-size:1.12rem;font-weight:600;color:var(--ink)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
+            '<div><div style="font-family:var(--font);font-size:1rem;font-weight:600;color:var(--ink)">' + (poi.nome[currentLang] || poi.nome.en) + '</div>' +
             '<div style="font-size:0.65rem;color:var(--ink);letter-spacing:1px;text-transform:uppercase">' + catLabelOf(poi, t) + '</div></div></div>';
     }).join('');
 
