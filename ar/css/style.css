@@ -465,3 +465,5 @@
     #mobile-lang .lang-btn.active { background:#FFFFFF; border-color:#FFFFFF; color:var(--gold); }
     #mobile-lang.menu .lang-btn:not(.active) { background:var(--gold); border-color:#FFFFFF; color:#FFFFFF; }
 }
+/* Numeri dritti (tutti della stessa altezza): Cormorant di base li ha "all'antica", con l'1 simile a una I. Scelta dell'utente */
+html, body, button, input, .leaflet-container { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
