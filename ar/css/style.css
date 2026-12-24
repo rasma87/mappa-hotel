@@ -458,3 +458,10 @@
 #mobile-header > div, .hotel-info-title, .hotel-info-text h4, .transit-section-title, .transit-line-name, .poi-info h3, #detail-name { font-weight:600; font-size:1.12em; }
 /* Suggerimenti degli ospiti (scheda Hotel) */
 .hotel-suggest-desc { font-size:0.85rem; line-height:1.45; color:var(--ink); margin:0 0 10px; }
+/* Barra in alto dorata con scritte bianche (telefono), scelta dell'utente */
+@media (max-width: 680px) {
+    #mobile-header { background:var(--gold); backdrop-filter:none; }
+    #mobile-header > div, #mobile-header span, #weather-chip { color:#FFFFFF; }
+    #mobile-lang .lang-btn.active { background:#FFFFFF; border-color:#FFFFFF; color:var(--gold); }
+    #mobile-lang.menu .lang-btn:not(.active) { background:var(--gold); border-color:#FFFFFF; color:#FFFFFF; }
+}
